@@ -29,6 +29,8 @@ import { formatFactor } from '../lib/scale';
 import type { Recipe, RecipeIngredient } from '../types';
 import { IngredientList, IngredientRow } from '../components/IngredientList';
 import { TimerDock } from '../components/Timers';
+import { ComparePanel } from '../components/Compare';
+import { PHOTOS, photoUrl } from '../data/photos';
 import { UnitToggle } from '../components/UnitToggle';
 import { Button, IconButton, buttonClass, cn } from '../components/ui';
 
@@ -65,6 +67,16 @@ function Baking({ recipe }: { recipe: Recipe }) {
     const map = new Map<string, RecipeIngredient>();
     recipe.groups.forEach((g) => g.items.forEach((i) => map.set(ingredientId(i), i)));
     return map;
+  }, [recipe]);
+
+  // Warm the cache with this recipe's large photos so they still show if Wi-Fi drops mid-bake.
+  useEffect(() => {
+    if (!navigator.onLine) return;
+    const ids = [recipe.photo, ...recipe.steps.map((s) => s.photo)].filter((x): x is string => !!x);
+    for (const id of new Set(ids)) {
+      const p = PHOTOS[id];
+      if (p) void fetch(photoUrl(p, 'lg')).catch(() => {});
+    }
   }, [recipe]);
 
   // Save progress so "Resume" works, and move focus to the new step for screen readers.
@@ -129,13 +141,16 @@ function Baking({ recipe }: { recipe: Recipe }) {
 
   if (finished) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-bg px-6 text-center">
-        <PartyPopper className="size-20 text-accent" aria-hidden />
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-bg px-4 py-8 text-center">
+        <PartyPopper className="size-16 text-accent" aria-hidden />
         <div>
           <h1 className="font-display text-4xl font-extrabold">{recipe.name} complete!</h1>
           <p className="mt-2 text-lg text-muted">
-            Let it cool completely before slicing. Enjoy every crumb.
+            Snap your finished cake and see how it compares. Let it cool completely before slicing.
           </p>
+        </div>
+        <div className="w-full max-w-xl text-left">
+          <ComparePanel recipe={recipe} step={-1} photoId={recipe.photo} look={recipe.look} large />
         </div>
         <TimerDock className="w-full max-w-xl justify-center" />
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -263,6 +278,8 @@ function Baking({ recipe }: { recipe: Recipe }) {
             </div>
           </section>
         )}
+
+        <ComparePanel key={step} recipe={recipe} step={step} photoId={current.photo} look={current.look} large />
 
         {current.tip && (
           <p className="flex gap-3 rounded-3xl bg-warn/10 p-4 text-lg text-warn">

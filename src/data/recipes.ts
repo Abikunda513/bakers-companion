@@ -5,6 +5,7 @@
 // user's chosen units at display time.
 
 import type { Recipe } from '../types';
+import { VISUALS } from './visuals';
 
 export const RECIPES: Recipe[] = [
   // ───────────────────────────────────────────── Victoria sponge
@@ -1042,6 +1043,20 @@ export const RECIPES: Recipe[] = [
     ],
   },
 ];
+
+// Layer on the visual guide (reference photos + "look for" cues).
+for (const recipe of RECIPES) {
+  const v = VISUALS[recipe.id];
+  if (!v) continue;
+  recipe.photo ??= v.photo;
+  recipe.look ??= v.look;
+  for (const step of recipe.steps) {
+    const sv = v.steps[step.title];
+    if (!sv) continue;
+    step.photo ??= sv.photo;
+    step.look ??= sv.look;
+  }
+}
 
 export function getRecipe(id: string | undefined): Recipe | undefined {
   return RECIPES.find((r) => r.id === id);

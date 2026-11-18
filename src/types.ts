@@ -43,6 +43,10 @@ export interface RecipeStep {
   /** Oven temperature for this step, in °C. */
   ovenC?: number;
   tip?: string;
+  /** Reference photo id (src/data/photos.ts) showing what this step should look like. */
+  photo?: string;
+  /** Visual cue to compare against: what "done right" looks like at this step. */
+  look?: string;
 }
 
 export interface PanRef {
@@ -57,8 +61,12 @@ export interface Recipe {
   difficulty: Difficulty;
   description: string;
   flavors: string[];
-  /** Two colours for the card gradient. */
+  /** Two colours for the card gradient (shown while/if the photo can't load). */
   color: [string, string];
+  /** Photo of the finished cake (id in src/data/photos.ts). */
+  photo?: string;
+  /** What the finished cake should look like inside and out. */
+  look?: string;
   servings: number;
   prepMin: number;
   bakeMin: number;

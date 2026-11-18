@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, Check, ChefHat, Clock, Flame, ShoppingBasket, Timer as TimerIcon, Users } from 'lucide-react';
+import { ArrowLeft, Check, ChefHat, Clock, Flame, ShoppingBasket, Target, Timer as TimerIcon, Users } from 'lucide-react';
 import { getRecipe } from '../data/recipes';
 import { INGREDIENTS, pantryKey } from '../data/ingredients';
 import { panLabel } from '../data/pans';
@@ -17,6 +17,8 @@ import { FavoriteButton, RecipeHero } from '../components/RecipeCard';
 import { ScalePicker } from '../components/ScalePicker';
 import { UnitToggle } from '../components/UnitToggle';
 import { Button, Card, IconButton, SectionTitle, buttonClass } from '../components/ui';
+import { MyBakesGallery } from '../components/Compare';
+import { PhotoCredit, PhotoImg } from '../components/Photo';
 import NotFound from './NotFound';
 
 export default function CakeDetail() {
@@ -53,7 +55,7 @@ function Detail({ recipe }: { recipe: Recipe }) {
     <article className="space-y-5">
       {/* Hero */}
       <div className="relative -mx-4 -mt-5 sm:mx-0 sm:mt-0 sm:overflow-hidden sm:rounded-3xl">
-        <RecipeHero recipe={recipe} className="h-40 sm:h-48" />
+        <RecipeHero recipe={recipe} size="lg" className="h-64 sm:h-80" />
         <IconButton
           label="Back"
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
@@ -76,7 +78,18 @@ function Detail({ recipe }: { recipe: Recipe }) {
         </div>
         <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{recipe.name}</h1>
         <p className="text-lg text-muted">{recipe.description}</p>
+        {recipe.photo && <PhotoCredit id={recipe.photo} />}
       </header>
+
+      {recipe.look && (
+        <p className="flex gap-3 rounded-3xl bg-accent-soft p-4">
+          <Target className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
+          <span>
+            <strong className="text-accent">Your goal: </strong>
+            {recipe.look}
+          </span>
+        </p>
+      )}
 
       {/* Quick facts */}
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -160,6 +173,9 @@ function Detail({ recipe }: { recipe: Recipe }) {
                 <div className="min-w-0">
                   <h3 className="font-bold">{step.title}</h3>
                   <p className="text-muted">{renderTokens(step.text, units)}</p>
+                  {step.photo && (
+                    <PhotoImg id={step.photo} size="sm" className="mt-2 aspect-[4/3] w-44 rounded-xl" />
+                  )}
                   {step.timers && (
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {step.timers.map((t) => (
@@ -178,6 +194,8 @@ function Detail({ recipe }: { recipe: Recipe }) {
           </Button>
         </Card>
       </div>
+
+      <MyBakesGallery recipe={recipe} />
     </article>
   );
 }

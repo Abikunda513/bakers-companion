@@ -40,10 +40,21 @@ export default defineConfig({
       workbox: {
         // Precache the whole app shell (recipes are bundled into the JS, so
         // every built-in recipe works offline after the first visit).
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,txt}'],
+        // Small (480px) photos are precached so every recipe has pictures
+        // offline; the large versions are cached on first view (see below).
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,txt}', 'images/*-sm.webp'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            // Large reference photos: cache-first once seen (Baking Mode prefetches them).
+            urlPattern: ({ url }) => url.pathname.startsWith('/images/') && !url.pathname.endsWith('-sm.webp'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'photos-lg',
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
           {
             // Optional online recipe ideas from TheMealDB.
             urlPattern: /^https:\/\/www\.themealdb\.com\/api\/.*/i,

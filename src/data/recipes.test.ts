@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { RECIPES, ingredientId } from './recipes';
 import { INGREDIENTS } from './ingredients';
 import { getPan } from './pans';
+import { PHOTOS } from './photos';
+import { VISUALS } from './visuals';
 
 describe('recipe dataset', () => {
   it('has unique recipe ids', () => {
@@ -10,8 +12,21 @@ describe('recipe dataset', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('visual guide refers only to real recipes and step titles', () => {
+    for (const [id, v] of Object.entries(VISUALS)) {
+      const recipe = RECIPES.find((r) => r.id === id);
+      expect(recipe, `visuals for unknown recipe ${id}`).toBeDefined();
+      const titles = recipe!.steps.map((s) => s.title);
+      for (const title of Object.keys(v.steps)) expect(titles, `${id}: unknown step "${title}"`).toContain(title);
+    }
+  });
+
   it.each(RECIPES.map((r) => [r.id, r] as const))('%s is internally consistent', (_id, recipe) => {
     expect(getPan(recipe.pan.id), `pan ${recipe.pan.id}`).toBeDefined();
+    if (recipe.photo) expect(PHOTOS[recipe.photo], `photo ${recipe.photo}`).toBeDefined();
+    for (const step of recipe.steps) {
+      if (step.photo) expect(PHOTOS[step.photo], `step photo ${step.photo}`).toBeDefined();
+    }
     expect(recipe.steps.length).toBeGreaterThan(2);
 
     const ids = recipe.groups.flatMap((g) => g.items.map(ingredientId));

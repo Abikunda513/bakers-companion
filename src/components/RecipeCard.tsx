@@ -1,18 +1,36 @@
 import { Link } from 'react-router';
 import { Cake, CakeSlice, Clock, Heart, Users } from 'lucide-react';
 import { useStore } from '../store/useStore';
+import { PHOTOS } from '../data/photos';
+import { PhotoImg } from './Photo';
 import { formatMinutes } from '../lib/time';
 import type { Recipe } from '../types';
 import { DifficultyBadge, TypeBadge } from './badges';
 import { cn } from './ui';
 
-export function RecipeHero({ recipe, className }: { recipe: Recipe; className?: string }) {
+export function RecipeHero({
+  recipe,
+  className,
+  size = 'sm',
+}: {
+  recipe: Recipe;
+  className?: string;
+  size?: 'sm' | 'lg';
+}) {
   const Icon = recipe.type === 'layer' || recipe.type === 'sponge' ? Cake : CakeSlice;
+  const gradient = `linear-gradient(135deg, ${recipe.color[0]}, ${recipe.color[1]})`;
+  if (recipe.photo && PHOTOS[recipe.photo]) {
+    return (
+      <div className={cn('relative overflow-hidden', className)} style={{ background: gradient }}>
+        <PhotoImg id={recipe.photo} size={size} className="absolute inset-0 size-full" />
+      </div>
+    );
+  }
   return (
     <div
       aria-hidden
       className={cn('flex items-center justify-center', className)}
-      style={{ background: `linear-gradient(135deg, ${recipe.color[0]}, ${recipe.color[1]})` }}
+      style={{ background: gradient }}
     >
       <Icon className="size-14 text-[#3b2417]/55" strokeWidth={1.5} />
     </div>
@@ -46,7 +64,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         to={`/cake/${recipe.id}`}
         className="block rounded-3xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <RecipeHero recipe={recipe} className="h-28" />
+        <RecipeHero recipe={recipe} className="h-44" />
         <div className="space-y-2 p-4">
           <div className="flex flex-wrap gap-1.5">
             <TypeBadge type={recipe.type} />

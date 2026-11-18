@@ -3,6 +3,7 @@ import { Bell, Download, ExternalLink, Share } from 'lucide-react';
 import { useStore, type Settings as SettingsT } from '../store/useStore';
 import { notificationsSupported } from '../lib/alarm';
 import { useInstall } from '../pwa/install';
+import { PHOTOS } from '../data/photos';
 import { Button, Card, SectionTitle, Segmented, Switch } from '../components/ui';
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -188,6 +189,31 @@ export default function Settings() {
           </a>
           . Ingredient weights follow standard published baking weight charts.
         </p>
+      </Card>
+
+      <Card>
+        <SectionTitle>Photo credits</SectionTitle>
+        <p className="mb-3 text-sm text-muted">
+          Reference photos come from Wikimedia Commons and are used under the licences shown. Each one was cropped and
+          resized for the app. Your own photos never leave this device.
+        </p>
+        <ul className="space-y-1.5 text-sm">
+          {Object.values(PHOTOS).map((p) => (
+            <li key={p.id}>
+              <a href={p.source} target="_blank" rel="noreferrer" className="font-semibold underline decoration-dotted">
+                {p.title}
+              </a>{' '}
+              by {p.author},{' '}
+              {p.licenseUrl ? (
+                <a href={p.licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-dotted">
+                  {p.license}
+                </a>
+              ) : (
+                p.license
+              )}
+            </li>
+          ))}
+        </ul>
       </Card>
     </div>
   );

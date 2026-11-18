@@ -12,6 +12,8 @@ Built entirely with free, open-source tools and deployable for free on **Vercel*
 | --- | --- |
 | **Cake catalog** | 12 original recipes across sponge, chiffon, pound, layer, cheesecake, angel food and loaf/snack cakes. Fuzzy search plus type and difficulty filters. |
 | **Recipe detail** | Times, oven temperature (with fan/convection value), servings, equipment and the full method. |
+| **Real photos & "Look for" cues** | 30 real photos (finished cakes plus technique shots such as creamed butter, a lined pan and a crumb coat) on cards, recipe pages and steps. Every step also has a written "Look for" cue saying what success looks like. |
+| **Snap yours to compare** | On any step (and the finished cake) take a photo and see it side by side with the reference. All your photos collect in a "Your bakes" gallery per recipe. They are stored only on the device, in IndexedDB, downscaled to ~1400px. |
 | **Baking Mode** | One large step at a time, with the scaled ingredients for that step. One-tap timers, a progress bar, swipe/arrow-key navigation, a mise-en-place checklist, and the screen kept on via the Wake Lock API. Progress is saved so you can resume later. |
 | **Multi-timers** | Any number at once. They are stored as absolute end times, so they stay accurate if the tab sleeps or reloads. Alerts are a chime, vibration and a background notification. |
 | **Scaling** | Multiply (½×–6×) or **change pan**: an 8″ → 9″ round correctly needs ~1.27× the batter. Eggs round to halves with a "use half a beaten egg" hint. Bake-time advice is shown when you scale. |
@@ -112,6 +114,16 @@ Add an object to `RECIPES` in `src/data/recipes.ts`:
 - When an ingredient appears twice (e.g. sugar in cake and frosting), give the second one an `id` (`{ id: 'sugar-frosting', item: 'sugar', g: 100 }`).
 - Steps can list `uses` (ingredient ids), `timers`, `ovenC` and a `tip`. Write temperatures and sizes as tokens: `{{oven:180}}`, `{{temp:43}}`, `{{len:20}}`.
 - Run `npm test`. The data-integrity test catches typos in ingredient keys, step references and tokens.
+
+## Photos
+
+Reference photos live in `public/images/` as WebP in two sizes: `name.webp` (1200×900) and `name-sm.webp` (480×360). The small ones are precached so every recipe has pictures offline. The large ones are cached the first time they're shown, and Baking Mode prefetches a recipe's large photos when you open it.
+
+- `src/data/photos.ts` lists each photo with its author, licence and Wikimedia Commons source page. These details drive the credit line under each photo and the **Settings → Photo credits** list. Keep them accurate if you add photos: CC BY and CC BY-SA require attribution.
+- `src/data/visuals.ts` maps photos and "Look for" cues onto recipes and steps (matched by step title). Only attach a photo where it genuinely shows that step.
+- All current photos come from [Wikimedia Commons](https://commons.wikimedia.org) under CC0, public domain, CC BY or CC BY-SA. They were cropped to 4:3 and resized.
+
+Some steps have no matching openly licensed photo yet: whipped whites at stiff peaks, the genoise ribbon stage, the skewer test, upside-down cooling and the cheesecake water bath. Those steps still show their "Look for" cue and the "Snap yours" panel. Good candidates to add later are your own best bakes.
 
 ## Notes & limitations
 
