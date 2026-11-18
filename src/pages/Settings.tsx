@@ -1,0 +1,194 @@
+import { useState, type ReactNode } from 'react';
+import { Bell, Download, ExternalLink, Share } from 'lucide-react';
+import { useStore, type Settings as SettingsT } from '../store/useStore';
+import { notificationsSupported } from '../lib/alarm';
+import { useInstall } from '../pwa/install';
+import { Button, Card, SectionTitle, Segmented, Switch } from '../components/ui';
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 py-2">
+      <span className="font-semibold">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+export default function Settings() {
+  const settings = useStore((s) => s.settings);
+  const setSettings = useStore((s) => s.setSettings);
+  const resetAll = useStore((s) => s.resetAll);
+  const { canPrompt, promptInstall, ios, standalone } = useInstall();
+  const [permission, setPermission] = useState(() =>
+    notificationsSupported() ? Notification.permission : 'unsupported',
+  );
+  const [confirmReset, setConfirmReset] = useState(false);
+  const set = <K extends keyof SettingsT>(key: K) => (value: SettingsT[K]) => setSettings({ [key]: value } as Partial<SettingsT>);
+
+  return (
+    <div className="space-y-5">
+      <h1 className="font-display text-3xl font-extrabold">Settings</h1>
+
+      <Card>
+        <SectionTitle>Units</SectionTitle>
+        <Row label="Measure ingredients in">
+          <Segmented
+            label="Measure ingredients in"
+            value={settings.measure}
+            onChange={set('measure')}
+            options={[
+              { value: 'grams', label: 'Grams' },
+              { value: 'cups', label: 'Cups' },
+              { value: 'ounces', label: 'Ounces' },
+            ]}
+          />
+        </Row>
+        <Row label="Temperature">
+          <Segmented
+            label="Temperature"
+            value={settings.temp}
+            onChange={set('temp')}
+            options={[
+              { value: 'C', label: '°C' },
+              { value: 'F', label: '°F' },
+            ]}
+          />
+        </Row>
+        <Row label="Pan sizes">
+          <Segmented
+            label="Pan sizes"
+            value={settings.length}
+            onChange={set('length')}
+            options={[
+              { value: 'cm', label: 'cm' },
+              { value: 'in', label: 'inches' },
+            ]}
+          />
+        </Row>
+        <Switch
+          label="I have a fan (convection) oven"
+          description="Shows the fan temperature (20°C / about 25°F lower) on recipe pages."
+          checked={settings.fanOven}
+          onChange={set('fanOven')}
+        />
+        <p className="mt-2 text-sm text-muted">
+          Grams are the most precise. Cup conversions use a weight chart for each ingredient.
+        </p>
+      </Card>
+
+      <Card>
+        <SectionTitle>Kitchen display</SectionTitle>
+        <Row label="Theme">
+          <Segmented
+            label="Theme"
+            value={settings.theme}
+            onChange={set('theme')}
+            options={[
+              { value: 'system', label: 'Auto' },
+              { value: 'light', label: 'Light' },
+              { value: 'dark', label: 'Dark' },
+            ]}
+          />
+        </Row>
+        <Row label="Text size">
+          <Segmented
+            label="Text size"
+            value={settings.textSize}
+            onChange={set('textSize')}
+            options={[
+              { value: 'normal', label: 'A' },
+              { value: 'large', label: <span className="text-lg">A</span> },
+              { value: 'xlarge', label: <span className="text-xl">A</span> },
+            ]}
+          />
+        </Row>
+        <Switch
+          label="Keep screen awake"
+          description="While in Baking Mode or while a timer is running."
+          checked={settings.keepAwake}
+          onChange={set('keepAwake')}
+        />
+      </Card>
+
+      <Card>
+        <SectionTitle>Timer alerts</SectionTitle>
+        <Switch label="Sound" description="A chime that repeats until you dismiss it." checked={settings.sound} onChange={set('sound')} />
+        <Switch label="Vibrate" description="On phones that support it." checked={settings.vibrate} onChange={set('vibrate')} />
+        <Row label="Notifications when the app is in the background">
+          {permission === 'granted' ? (
+            <span className="font-semibold text-ok">On</span>
+          ) : permission === 'denied' ? (
+            <span className="text-sm text-muted">Blocked in browser settings</span>
+          ) : permission === 'unsupported' ? (
+            <span className="text-sm text-muted">{ios && !standalone ? 'Install the app first' : 'Not supported'}</span>
+          ) : (
+            <Button variant="secondary" size="sm" onClick={() => void Notification.requestPermission().then(setPermission)}>
+              <Bell className="size-4" aria-hidden /> Allow
+            </Button>
+          )}
+        </Row>
+        <p className="text-sm text-muted">
+          Phones may pause web apps when the screen is locked, so keep Baking Mode open for reliable alarms.
+        </p>
+      </Card>
+
+      <Card>
+        <SectionTitle>App</SectionTitle>
+        {standalone ? (
+          <p className="text-ok font-semibold">Installed. You’re running the app version.</p>
+        ) : canPrompt ? (
+          <Button onClick={() => void promptInstall()}>
+            <Download className="size-5" aria-hidden /> Install Baker’s Companion
+          </Button>
+        ) : ios ? (
+          <p>
+            To install on iPhone or iPad: tap <Share className="inline size-4" aria-label="Share" /> in Safari, then{' '}
+            <strong>Add to Home Screen</strong>.
+          </p>
+        ) : (
+          <p className="text-muted">Use your browser’s menu and choose “Install app” or “Add to Home screen”.</p>
+        )}
+
+        <div className="mt-5 border-t border-line pt-4">
+          <p className="mb-2 text-sm text-muted">
+            Favorites, pantry, shopping list and timers are stored only on this device.
+          </p>
+          {confirmReset ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold">Erase all saved data on this device?</span>
+              <Button
+                variant="danger"
+                size="sm"
+                onClick={() => {
+                  resetAll();
+                  setConfirmReset(false);
+                }}
+              >
+                Yes, erase
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setConfirmReset(false)}>
+                Cancel
+              </Button>
+            </div>
+          ) : (
+            <Button variant="secondary" size="sm" onClick={() => setConfirmReset(true)}>
+              Reset all data
+            </Button>
+          )}
+        </div>
+      </Card>
+
+      <Card>
+        <SectionTitle>About</SectionTitle>
+        <p className="text-sm text-muted">
+          Baker’s Companion v1.0. Built with React, Vite, Tailwind CSS, Workbox (vite-plugin-pwa), Zustand, idb-keyval,
+          Fuse.js and Lucide icons. Online recipe ideas come from{' '}
+          <a href="https://www.themealdb.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-semibold text-accent underline">
+            TheMealDB <ExternalLink className="size-3" aria-hidden />
+          </a>
+          . Ingredient weights follow standard published baking weight charts.
+        </p>
+      </Card>
+    </div>
+  );
+}

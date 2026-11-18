@@ -1,0 +1,128 @@
+# 🎂 Baker's Companion
+
+A mobile-first **Progressive Web App** that guides you, step by step, through baking cakes precisely: large kitchen-friendly step cards, multiple timers, ingredient scaling (including **by pan size**), metric ↔ imperial conversion, a pantry checklist that builds your shopping list, and full **offline** support.
+
+Built entirely with free, open-source tools and deployable for free on **Vercel**.
+
+---
+
+## Features
+
+| Area | What it does |
+| --- | --- |
+| **Cake catalog** | 12 original recipes across sponge, chiffon, pound, layer, cheesecake, angel food and loaf/snack cakes. Fuzzy search plus type and difficulty filters. |
+| **Recipe detail** | Times, oven temperature (with fan/convection value), servings, equipment and the full method. |
+| **Baking Mode** | One large step at a time, with the scaled ingredients for that step. One-tap timers, a progress bar, swipe/arrow-key navigation, a mise-en-place checklist, and the screen kept on via the Wake Lock API. Progress is saved so you can resume later. |
+| **Multi-timers** | Any number at once. They are stored as absolute end times, so they stay accurate if the tab sleeps or reloads. Alerts are a chime, vibration and a background notification. |
+| **Scaling** | Multiply (½×–6×) or **change pan**: an 8″ → 9″ round correctly needs ~1.27× the batter. Eggs round to halves with a "use half a beaten egg" hint. Bake-time advice is shown when you scale. |
+| **Units** | Everything is stored in grams. Display in grams, US cups (per-ingredient densities, e.g. "¾ cup + 2 tbsp") or ounces; °C/°F (oven-dial friendly); cm/inches. |
+| **Pantry & shopping** | Tick what you have. Missing items merge across recipes, grouped by aisle (yolks + whites → whole eggs, zest + juice → lemons). Check items off and share/copy the list. |
+| **Tools** | Cups ↔ grams converter, oven temperature / gas mark / fan converter, pan-size converter, quick timers. |
+| **Explore online** | Optional browsing of cake recipes from TheMealDB. Save any of them to IndexedDB to read offline. |
+| **PWA** | Installable (custom install button, plus iOS "Add to Home Screen" instructions). Works offline (Workbox precache) and shows an "update available" prompt. |
+| **Kitchen UX** | Large touch targets, high contrast, light/dark theme, 3 text sizes, reduced-motion support, keyboard and screen-reader friendly. |
+
+## Tech stack (100% free)
+
+- **[Vite](https://vite.dev) + [React](https://react.dev) + TypeScript**: fast static build, ideal for Vercel
+- **[Tailwind CSS v4](https://tailwindcss.com)**: design tokens in `src/index.css`, with shadcn/ui-style primitives in `src/components/ui.tsx`
+- **[vite-plugin-pwa](https://vite-pwa-org.netlify.app) / [Workbox](https://developer.chrome.com/docs/workbox)**: manifest, service worker, offline caching
+- **[React Router](https://reactrouter.com)**: client-side routing
+- **[Zustand](https://github.com/pmndrs/zustand) + [idb-keyval](https://github.com/jakearchibald/idb-keyval)**: app state persisted to IndexedDB
+- **[Fuse.js](https://www.fusejs.io)**: fuzzy search · **[Lucide](https://lucide.dev)**: icons
+- **[Vitest](https://vitest.dev)**: unit tests for conversions, scaling, shopping logic and recipe-data integrity
+- **[TheMealDB](https://www.themealdb.com)**: optional online recipes (free, no signup)
+
+## Getting started
+
+Requires **Node.js 20.19+** (any current LTS).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Other scripts:
+
+```bash
+npm test                     # run unit tests
+npm run build                # type-check + production build → dist/
+npm run preview              # serve the production build (test the PWA/offline here)
+npm run generate-pwa-assets  # regenerate PNG icons from public/icon.svg
+```
+
+> The service worker only runs in the production build. To test offline mode, run `npm run build && npm run preview`, open the app once, then turn on "Offline" in DevTools → Network and reload.
+
+## Deploying to Vercel (free)
+
+**Option A: GitHub integration (recommended)**
+
+1. Push this folder to a GitHub repository.
+2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
+3. Vercel detects Vite automatically (`vercel.json` also sets the build command and `dist` output). Click **Deploy**.
+
+Every push to `main` then redeploys automatically, and pull requests get preview URLs.
+
+**Option B: Vercel CLI**
+
+```bash
+npm i -g vercel
+vercel          # first run links the project; creates a preview deployment
+vercel --prod   # production deployment
+```
+
+`vercel.json` also:
+
+- rewrites all routes to `index.html` (so deep links like `/cake/genoise` work),
+- serves `sw.js` and the manifest with `no-cache` so updates roll out promptly,
+- caches hashed `/assets/*` files for a year.
+
+## Project structure
+
+```
+├─ public/                 icon.svg + generated PNG icons, robots.txt
+├─ src/
+│  ├─ data/
+│  │  ├─ recipes.ts        the 12 built-in recipes (grams; step-text unit tokens)
+│  │  ├─ ingredients.ts    ingredient densities (g per cup), aisles, counts
+│  │  ├─ pans.ts           pan sizes and capacities
+│  │  └─ meta.ts           labels for cake types, difficulty, timer kinds
+│  ├─ lib/
+│  │  ├─ units.ts          g ↔ cups/oz, °C ↔ °F/gas mark, fractions
+│  │  ├─ scale.ts          multiplier and pan-size scaling, bake-time advice
+│  │  ├─ shopping.ts       merged, scaled shopping list
+│  │  ├─ text.ts           renders {{oven:180}} / {{len:20}} tokens in user units
+│  │  ├─ alarm.ts          Web Audio chime, vibration, notifications
+│  │  ├─ hooks.ts          useWakeLock, useNow, useOnline
+│  │  └─ mealdb.ts         TheMealDB client
+│  ├─ store/useStore.ts    Zustand store persisted to IndexedDB
+│  ├─ components/          UI primitives, Layout, Timers, IngredientList, ScalePicker…
+│  ├─ pwa/                 install prompt + update prompt
+│  └─ pages/               Catalog, CakeDetail, BakingMode, Shopping, Favorites, Tools, Explore, Settings
+├─ vite.config.ts          Vite + Tailwind + PWA (manifest, Workbox caching)
+├─ pwa-assets.config.ts    icon generation
+└─ vercel.json             SPA rewrites + cache headers
+```
+
+## Adding a recipe
+
+Add an object to `RECIPES` in `src/data/recipes.ts`:
+
+- Amounts are **grams** (`{ item: 'flour-ap', g: 250 }`). `item` must exist in `src/data/ingredients.ts`. Add new ingredients there with their grams-per-cup.
+- When an ingredient appears twice (e.g. sugar in cake and frosting), give the second one an `id` (`{ id: 'sugar-frosting', item: 'sugar', g: 100 }`).
+- Steps can list `uses` (ingredient ids), `timers`, `ovenC` and a `tip`. Write temperatures and sizes as tokens: `{{oven:180}}`, `{{temp:43}}`, `{{len:20}}`.
+- Run `npm test`. The data-integrity test catches typos in ingredient keys, step references and tokens.
+
+## Notes & limitations
+
+- **Timers with the screen locked:** a static web app can't guarantee an alarm while the phone is locked. "Keep screen awake" (on by default) prevents locking while you bake. Timers always finish correctly when you return, and you get a notification when the browser allows it.
+- **iOS:** iPhones don't offer an automatic install prompt, so the app shows "Share → Add to Home Screen" instructions. Web notifications on iOS only work once the app is installed.
+- **Cup conversions** depend on how you fill the cup. Grams are always the most accurate, which is why they are the default.
+- **TheMealDB:** the app uses the public test key `1`, which TheMealDB offers for development and education. For a public, production release, check TheMealDB's current API terms; they ask production apps to become supporters for a production key. The built-in recipes need no API at all.
+
+## Credits & references
+
+Ideas and patterns were informed by open-source projects including
+[Mealie](https://github.com/mealie-recipes/mealie) and [Tandoor Recipes](https://github.com/TandoorRecipes/recipes) (recipe modelling, scaling, shopping lists), the
+[schema.org/Recipe](https://schema.org/Recipe) vocabulary, and the
+[vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) docs. No code was copied from them. Ingredient weights follow widely published baking weight charts. All recipe method text is original to this project.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Baker's Companion</title>
+    <meta
+      name="description"
+      content="Step-by-step cake baking with timers, ingredient scaling and unit conversion. Works offline."
+    />
+    <meta name="theme-color" content="#fffaf3" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Baker's" />
+    <script>
+      // Apply the saved theme and text size before first paint (avoids a flash).
+      try {
+        var t = localStorage.getItem('bc-theme') || 'system';
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+        var s = localStorage.getItem('bc-text');
+        if (s === 'large') document.documentElement.style.fontSize = '112.5%';
+        if (s === 'xlarge') document.documentElement.style.fontSize = '125%';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Baker's Companion needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
