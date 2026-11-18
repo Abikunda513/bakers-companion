@@ -2,7 +2,18 @@
   "name": "bakers-companion",
   "private": true,
   "version": "1.0.0",
-  "description": "Step-by-step cake baking PWA with timers, scaling and unit conversion. Works offline.",
+  "description": "Step-by-step cake baking PWA with real reference photos, timers, scaling and unit conversion. Works offline.",
+  "author": "Macrine Abikunda",
+  "license": "MIT",
+  "homepage": "https://github.com/Abikunda513/bakers-companion#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abikunda513/bakers-companion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Abikunda513/bakers-companion/issues"
+  },
+  "keywords": ["baking", "cake", "recipes", "pwa", "offline", "react", "vite", "tailwindcss"],
   "type": "module",
   "engines": {
     "node": ">=20.19"

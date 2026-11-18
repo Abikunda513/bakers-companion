@@ -1,8 +1,32 @@
-# 🎂 Baker's Companion
+<div align="center">
 
-A mobile-first **Progressive Web App** that guides you, step by step, through baking cakes precisely: large kitchen-friendly step cards, multiple timers, ingredient scaling (including **by pan size**), metric ↔ imperial conversion, a pantry checklist that builds your shopping list, and full **offline** support.
+<img src="public/icon.svg" alt="" width="96" height="96" />
+
+# Baker's Companion
+
+**Bake cakes with confidence: step-by-step guidance, real photos to aim for, timers, scaling and unit conversion, all offline in your kitchen.**
+
+[![CI](https://github.com/Abikunda513/bakers-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/Abikunda513/bakers-companion/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-b4235a.svg)](LICENSE)
+![PWA](https://img.shields.io/badge/PWA-offline%20ready-5a0fc8)
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
+
+</div>
+
+<p align="center">
+  <img src="docs/screenshots/catalog.png" alt="Cake catalog with real photos" width="24%" />
+  <img src="docs/screenshots/recipe.png" alt="New York cheesecake recipe page with goal and quick facts" width="24%" />
+  <img src="docs/screenshots/baking-mode.png" alt="Baking Mode step with an 'Aim for' photo next to a 'Snap yours' slot" width="24%" />
+  <img src="docs/screenshots/tools.png" alt="Kitchen tools: timers and cups-to-grams converter" width="24%" />
+</p>
+
+A mobile-first **Progressive Web App** that guides you, step by step, through baking cakes precisely. It has large kitchen-friendly step cards, real photos of what each stage should look like, a **"Snap yours"** camera button to compare your bake with the reference, multiple timers, ingredient scaling (including **by pan size**), metric ↔ imperial conversion, a pantry checklist that builds your shopping list, and full **offline** support.
 
 Built entirely with free, open-source tools and deployable for free on **Vercel**.
+
+**Contents:** [Features](#features) · [Tech stack](#tech-stack-100-free) · [Getting started](#getting-started) · [Deploying](#deploying-to-vercel-free) · [Project structure](#project-structure) · [Adding a recipe](#adding-a-recipe) · [Photos](#photos) · [Contributing](#contributing) · [Licence](#licence)
 
 ---
 
@@ -131,6 +155,14 @@ Some steps have no matching openly licensed photo yet: whipped whites at stiff p
 - **iOS:** iPhones don't offer an automatic install prompt, so the app shows "Share → Add to Home Screen" instructions. Web notifications on iOS only work once the app is installed.
 - **Cup conversions** depend on how you fill the cup. Grams are always the most accurate, which is why they are the default.
 - **TheMealDB:** the app uses the public test key `1`, which TheMealDB offers for development and education. For a public, production release, check TheMealDB's current API terms; they ask production apps to become supporters for a production key. The built-in recipes need no API at all.
+
+## Contributing
+
+Recipes, photos, fixes and features are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Every push and pull request runs the tests and a production build in GitHub Actions.
+
+## Licence
+
+The code is released under the [MIT Licence](LICENSE). The photographs in `public/images/` keep their own Creative Commons / public-domain licences. Their credits are in `src/data/photos.ts` and in the app under Settings → Photo credits.
 
 ## Credits & references
 
