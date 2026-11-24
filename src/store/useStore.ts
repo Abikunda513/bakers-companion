@@ -19,6 +19,8 @@ export interface Settings {
   sound: boolean;
   vibrate: boolean;
   fanOven: boolean;
+  /** Show every unit (scale, cups, tbsp, tsp, oz) under each ingredient. */
+  showAllUnits: boolean;
 }
 
 export interface Timer {
@@ -96,6 +98,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   vibrate: true,
   fanOven: false,
+  showAllUnits: true,
 };
 
 const initialData: Data = {

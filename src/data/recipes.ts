@@ -6,8 +6,14 @@
 
 import type { Recipe } from '../types';
 import { VISUALS } from './visuals';
+import { VIDEOS } from './videos';
+import { STEP_VIDEOS } from './videoGuide';
+import { CELEBRATION_RECIPES } from './recipes-celebration';
+import { MUFFIN_RECIPES } from './recipes-muffins';
+import { BREAD_RECIPES } from './recipes-breads';
+import { COOKIE_RECIPES } from './recipes-cookies';
 
-export const RECIPES: Recipe[] = [
+const CAKE_RECIPES: Recipe[] = [
   // ───────────────────────────────────────────── Victoria sponge
   {
     id: 'victoria-sponge',
@@ -1044,8 +1050,20 @@ export const RECIPES: Recipe[] = [
   },
 ];
 
-// Layer on the visual guide (reference photos + "look for" cues).
+/** Every built-in recipe, celebration cakes first. */
+export const RECIPES: Recipe[] = [
+  ...CELEBRATION_RECIPES,
+  ...CAKE_RECIPES,
+  ...MUFFIN_RECIPES,
+  ...BREAD_RECIPES,
+  ...COOKIE_RECIPES,
+];
+
+// Layer on the visual guide (reference photos, "look for" cues and videos).
 for (const recipe of RECIPES) {
+  if (VIDEOS[recipe.id]) recipe.video ??= recipe.id;
+  const stepVideos = STEP_VIDEOS[recipe.id] ?? {};
+  for (const step of recipe.steps) step.video ??= stepVideos[step.title];
   const v = VISUALS[recipe.id];
   if (!v) continue;
   recipe.photo ??= v.photo;

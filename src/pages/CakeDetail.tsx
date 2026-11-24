@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, Check, ChefHat, Clock, Flame, ShoppingBasket, Target, Timer as TimerIcon, Users } from 'lucide-react';
+import { ArrowLeft, Check, ChefHat, Clock, Flame, Play, ShoppingBasket, Target, Timer as TimerIcon, Users } from 'lucide-react';
+import { VideoPlayer } from '../components/VideoPlayer';
 import { getRecipe } from '../data/recipes';
 import { INGREDIENTS, pantryKey } from '../data/ingredients';
 import { panLabel } from '../data/pans';
@@ -96,11 +97,19 @@ function Detail({ recipe }: { recipe: Recipe }) {
         <Fact icon={<Clock className="size-5" />} label="Prep" value={formatMinutes(recipe.prepMin)} />
         <Fact icon={<TimerIcon className="size-5" />} label="Bake" value={formatMinutes(recipe.bakeMin)} />
         <Fact icon={<Flame className="size-5" />} label="Oven" value={settings.fanOven ? `${fan} fan` : oven} />
-        <Fact icon={<Users className="size-5" />} label="Serves" value={`about ${scaledServings(recipe.servings, factor)}`} />
+        {recipe.makes ? (
+          <Fact
+            icon={<Users className="size-5" />}
+            label="Makes"
+            value={`${scaledServings(recipe.makes.count, factor)} ${recipe.makes.label}`}
+          />
+        ) : (
+          <Fact icon={<Users className="size-5" />} label="Serves" value={`about ${scaledServings(recipe.servings, factor)}`} />
+        )}
       </dl>
       <p className="-mt-2 text-sm text-muted">
-        Total time including cooling: {formatMinutes(recipe.totalMin)} · Pan: {recipe.pan.count} ×{' '}
-        {panLabel(recipe.pan.id, settings.length)}
+        Total time including cooling: {formatMinutes(recipe.totalMin)} · Pan:{' '}
+        {recipe.panNote ?? `${recipe.pan.count} × ${panLabel(recipe.pan.id, settings.length)}`}
       </p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -115,13 +124,31 @@ function Detail({ recipe }: { recipe: Recipe }) {
         )}
       </div>
 
+      {recipe.video && (
+        <section aria-labelledby="watch-heading" className="space-y-2">
+          <h2 id="watch-heading" className="font-display text-xl font-bold">
+            Watch how it’s made
+          </h2>
+          <VideoPlayer id={recipe.video} label="Video guide" className="max-w-2xl" />
+          <p className="text-xs text-muted">
+            Video by its creator on YouTube. Their method may differ slightly, so follow the amounts in this app.
+          </p>
+        </section>
+      )}
+
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-5">
           <ScalePicker recipe={recipe} scale={scale} factor={factor} />
 
           <Card>
-            <SectionTitle action={<UnitToggle />}>Ingredients</SectionTitle>
-            <p className="mb-2 text-sm text-muted">Tick what you already have in your pantry.</p>
+            <SectionTitle>Ingredients</SectionTitle>
+            <div className="mb-3">
+              <UnitToggle />
+            </div>
+            <p className="mb-2 text-sm text-muted">
+              Tick what you already have in your pantry. Each ingredient shows scale grams, cups, tablespoons, teaspoons
+              and ounces.
+            </p>
             <IngredientList
               recipe={recipe}
               factor={factor}
@@ -173,6 +200,11 @@ function Detail({ recipe }: { recipe: Recipe }) {
                 <div className="min-w-0">
                   <h3 className="font-bold">{step.title}</h3>
                   <p className="text-muted">{renderTokens(step.text, units)}</p>
+                  {step.video && (
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-bold text-accent">
+                      <Play className="size-3 fill-current" aria-hidden /> Technique video in Baking Mode
+                    </span>
+                  )}
                   {step.photo && (
                     <PhotoImg id={step.photo} size="sm" className="mt-2 aspect-[4/3] w-44 rounded-xl" />
                   )}

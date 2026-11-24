@@ -2,7 +2,7 @@
 // Round/square/rectangular pans use geometric volume; loaf, tube and Bundt
 // pans use their usual nominal capacity, since their sides slope.
 
-export type PanShape = 'round' | 'square' | 'rect' | 'loaf' | 'springform' | 'tube' | 'bundt';
+export type PanShape = 'round' | 'square' | 'rect' | 'loaf' | 'springform' | 'tube' | 'bundt' | 'muffin' | 'sheet';
 
 export interface Pan {
   id: string;
@@ -32,7 +32,19 @@ export const PANS: Pan[] = [
   { id: 'springform-23', shape: 'springform', cm: '23 cm springform', inch: '9″ springform', ml: roundVol(9, 3) },
   { id: 'tube-25', shape: 'tube', cm: '25 cm tube pan', inch: '10″ tube pan', ml: 16 * CUP_ML },
   { id: 'bundt-25', shape: 'bundt', cm: '25 cm Bundt (12-cup)', inch: '10″ Bundt (12-cup)', ml: 12 * CUP_ML },
+  { id: 'deep-round-15', shape: 'round', cm: '15 cm deep round', inch: '6 × 3″ deep round', ml: roundVol(6, 3) },
+  { id: 'deep-round-20', shape: 'round', cm: '20 cm deep round', inch: '8 × 3″ deep round', ml: roundVol(8, 3) },
+  { id: 'deep-round-23', shape: 'round', cm: '23 cm deep round', inch: '9 × 3″ deep round', ml: roundVol(9, 3) },
+  { id: 'deep-round-25', shape: 'round', cm: '25 cm deep round', inch: '10 × 3″ deep round', ml: roundVol(10, 3) },
+  // A standard muffin cup holds about ½ US cup.
+  { id: 'muffin-12', shape: 'muffin', cm: '12-cup muffin tin', inch: '12-cup muffin tin', ml: 12 * (CUP_ML / 2) },
+  { id: 'muffin-6', shape: 'muffin', cm: '6-cup muffin tin', inch: '6-cup muffin tin', ml: 6 * (CUP_ML / 2) },
+  // Cookies and free-form loaves: scale by batch size, not by pan.
+  { id: 'baking-sheet', shape: 'sheet', cm: 'baking sheet', inch: 'baking sheet', ml: 0 },
 ];
+
+/** Pans you can meaningfully scale to (excludes flat baking sheets). */
+export const SCALABLE_PANS = PANS.filter((p) => p.ml > 0);
 
 export function getPan(id: string): Pan | undefined {
   return PANS.find((p) => p.id === id);

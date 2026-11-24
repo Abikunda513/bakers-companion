@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  allMeasures,
   formatAmount,
   formatCount,
   formatLen,
@@ -63,6 +64,36 @@ describe('formatAmount', () => {
   it('adds a stick hint for butter', () => {
     expect(formatAmount('butter', 226, 'cups')).toEqual({ main: '1 cup', sub: '226 g · ≈ 2 sticks' });
     expect(formatAmount('butter', 127, 'grams').sub).toBe('½ cup + 1 tbsp · ≈ 1 stick');
+  });
+});
+
+describe('allMeasures', () => {
+  it('shows a spoon-sized amount in every unit with a tsp = tbsp equivalence', () => {
+    const m = allMeasures('baking-powder', 8); // 2 tsp
+    expect(m.grams).toBe('8 g');
+    expect(m.tsp).toBe('2 tsp');
+    expect(m.tbsp).toBe('⅔ tbsp');
+    expect(m.equivalence).toBe('2 tsp = ⅔ tbsp');
+    expect(m.cups).toBeUndefined();
+    expect(m.spoons?.tsp).toBeCloseTo(2, 5);
+  });
+  it('converts 1½ tsp to ½ tbsp', () => {
+    expect(allMeasures('salt', 9).equivalence).toBe('1½ tsp = ½ tbsp');
+  });
+  it('shows cups, tbsp and tsp for a cup-sized amount, without spoon pictures', () => {
+    const m = allMeasures('sugar', 200);
+    expect(m).toMatchObject({ grams: '200 g', cups: '1 cup', tbsp: '16 tbsp', tsp: '48 tsp' });
+    expect(m.spoons).toBeUndefined();
+  });
+  it('drops tiny-unit counts for big amounts', () => {
+    const m = allMeasures('flour-ap', 600); // 5 cups
+    expect(m.cups).toBe('5 cups');
+    expect(m.tsp).toBeUndefined();
+    expect(m.tbsp).toBeUndefined();
+  });
+  it('counts eggs and gives butter sticks', () => {
+    expect(allMeasures('egg', 200).count).toBe('4 large eggs');
+    expect(allMeasures('butter', 226).count).toBe('≈ 2 sticks');
   });
 });
 

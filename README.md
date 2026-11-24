@@ -16,8 +16,8 @@
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/catalog.png" alt="Cake catalog with real photos" width="24%" />
-  <img src="docs/screenshots/recipe.png" alt="New York cheesecake recipe page with goal and quick facts" width="24%" />
+  <img src="docs/screenshots/catalog.png" alt="Catalog with featured celebration and ceremony cakes" width="24%" />
+  <img src="docs/screenshots/recipe.png" alt="Black Forest gâteau recipe page with goal and quick facts" width="24%" />
   <img src="docs/screenshots/baking-mode.png" alt="Baking Mode step with an 'Aim for' photo next to a 'Snap yours' slot" width="24%" />
   <img src="docs/screenshots/tools.png" alt="Kitchen tools: timers and cups-to-grams converter" width="24%" />
 </p>
@@ -34,6 +34,9 @@ Built entirely with free, open-source tools and deployable for free on **Vercel*
 
 | Area | What it does |
 | --- | --- |
+| **27 recipes in 5 groups** | **Celebration & ceremony cakes** (two-tier wedding cake, rich fruit cake, birthday cake, Black Forest gâteau) are featured at the top. Then everyday cakes, **muffins & cupcakes**, **breads** (sandwich loaf, dinner rolls, soda bread, banana bread) and **cookies & biscuits** (chocolate chip, shortbread, oatmeal raisin, ginger). |
+| **Every unit at once** | Each ingredient shows its amount on a kitchen **scale (grams)**, in **cups**, **tablespoons**, **teaspoons** and **ounces**, plus counts like "4 large eggs". Spoon-sized amounts get a **"looks like" picture** of filled spoons and a conversion such as "2 tsp = ⅔ tbsp". Toggle with "All units". |
+| **Video guides** | A YouTube walkthrough for every recipe, plus technique clips on the steps that need them (creaming, folding, stiff peaks, ribbon stage, kneading, windowpane test, crumb coat, stacking tiers, piping…). They are tap-to-play and use the privacy-enhanced player. |
 | **Cake catalog** | 12 original recipes across sponge, chiffon, pound, layer, cheesecake, angel food and loaf/snack cakes. Fuzzy search plus type and difficulty filters. |
 | **Recipe detail** | Times, oven temperature (with fan/convection value), servings, equipment and the full method. |
 | **Real photos & "Look for" cues** | 30 real photos (finished cakes plus technique shots such as creamed butter, a lined pan and a crumb coat) on cards, recipe pages and steps. Every step also has a written "Look for" cue saying what success looks like. |

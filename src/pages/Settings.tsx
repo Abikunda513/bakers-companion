@@ -67,6 +67,12 @@ export default function Settings() {
           />
         </Row>
         <Switch
+          label="Show every unit under each ingredient"
+          description="Scale (grams), cups, tablespoons, teaspoons and ounces, plus spoon pictures for small amounts like 2 tsp = ⅔ tbsp."
+          checked={settings.showAllUnits}
+          onChange={set('showAllUnits')}
+        />
+        <Switch
           label="I have a fan (convection) oven"
           description="Shows the fan temperature (20°C / about 25°F lower) on recipe pages."
           checked={settings.fanOven}
@@ -187,7 +193,8 @@ export default function Settings() {
           <a href="https://www.themealdb.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-semibold text-accent underline">
             TheMealDB <ExternalLink className="size-3" aria-hidden />
           </a>
-          . Ingredient weights follow standard published baking weight charts.
+          . Ingredient weights follow standard published baking weight charts. Video guides are made by their
+          creators on YouTube and play through YouTube’s privacy-enhanced player only when you tap them.
         </p>
       </Card>
 

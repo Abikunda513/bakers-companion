@@ -156,6 +156,76 @@ export function formatAmount(item: string, g: number, measure: Measure): AmountT
   return { main, sub: subText || undefined };
 }
 
+// ───────────────────────────── Every unit at once
+
+/** Tablespoon fractions include thirds, because 1 tsp = ⅓ tbsp. */
+const TBSP_FRACTIONS: readonly Frac[] = [
+  [0, ''],
+  [1 / 4, '¼'],
+  [1 / 3, '⅓'],
+  [1 / 2, '½'],
+  [2 / 3, '⅔'],
+  [3 / 4, '¾'],
+];
+
+export interface MeasureSet {
+  /** Kitchen scale, e.g. "200 g". */
+  grams: string;
+  ounces: string;
+  /** e.g. "1 cup", "¾ cup + 2 tbsp". Only when the amount is at least ~¼ cup. */
+  cups?: string;
+  /** e.g. "⅔ tbsp", "16 tbsp". Up to 2 cups. */
+  tbsp?: string;
+  /** e.g. "2 tsp". Up to 1 cup (48 tsp). */
+  tsp?: string;
+  /** Natural count, e.g. "4 large eggs" or "≈ 2 sticks". */
+  count?: string;
+  /** For spoon-sized amounts: "2 tsp = ⅔ tbsp". */
+  equivalence?: string;
+  /** Exact spoon amounts for drawing spoons (only for spoon-sized amounts). */
+  spoons?: { tbsp: number; tsp: number };
+}
+
+/** Rounded spoon count text using the given fraction table, or undefined when it rounds to zero. */
+function spoonText(n: number, table: readonly Frac[]): string | undefined {
+  const t = toFraction(n, table);
+  return t === '0' ? undefined : t;
+}
+
+/**
+ * Every way to measure an amount: scale (g), ounces, cups, tablespoons and
+ * teaspoons, plus a tsp ↔ tbsp equivalence and spoon data for small amounts.
+ */
+export function allMeasures(item: string, g: number): MeasureSet {
+  const info = INGREDIENTS[item];
+  const set: MeasureSet = { grams: formatGrams(g), ounces: formatOunces(g) };
+  if (info?.each) {
+    const n = g / info.each.g;
+    set.count = `${info.each.primary ? '' : '≈ '}${formatCount(n)} ${countLabel(n, info.each)}`;
+  }
+  if (!info?.gPerCup) return set;
+
+  const cups = g / info.gPerCup;
+  const tbsp = cups * TBSP_PER_CUP;
+  const tsp = cups * TSP_PER_CUP;
+
+  if (cups >= 0.22) set.cups = formatVolume(cups);
+  if (tbsp <= 32) {
+    const t = spoonText(tbsp, TBSP_FRACTIONS);
+    if (t) set.tbsp = `${t} tbsp`;
+  }
+  if (tsp <= 48) {
+    const t = tsp < 1 / 16 ? 'pinch' : spoonText(tsp, SPOON_FRACTIONS);
+    if (t) set.tsp = t === 'pinch' ? 'pinch' : `${t} tsp`;
+  }
+  // Spoon-sized amounts (up to 4 tbsp): show how the teaspoons look as tablespoons.
+  if (tsp >= 1 / 8 && tbsp <= 4) {
+    set.spoons = { tbsp, tsp };
+    if (set.tsp && set.tbsp && set.tsp !== 'pinch') set.equivalence = `${set.tsp} = ${set.tbsp}`;
+  }
+  return set;
+}
+
 // ───────────────────────────── Temperature
 
 export const cToF = (c: number) => (c * 9) / 5 + 32;

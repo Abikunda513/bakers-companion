@@ -272,4 +272,122 @@ export const VISUALS: Record<string, RecipeVisuals> = {
       Cool: { look: 'Set enough to cut into neat squares.' },
     },
   },
+
+  // ─── Celebration cakes, muffins, breads and cookies.
+  // Their "look for" cues are written inline in their recipe files; these add photos.
+  'wedding-cake': {
+    photo: 'wedding-cake',
+    look: 'Straight, smooth white tiers stacked dead-centre, with neat piped borders. Inside: a fine, even, pale-golden crumb with thin, level layers of buttercream.',
+    steps: {
+      'Get ready': { photo: 'tech-lined-pan' },
+      'Cream butter and sugar': { photo: 'tech-creamed-butter-sugar' },
+      'Cool and chill': { photo: 'tech-cooling-rack' },
+      'Make the buttercream': { photo: 'tech-buttercream' },
+      'Fill and crumb coat': { photo: 'tech-crumb-coat' },
+      'Final coat': { photo: 'wedding-cake' },
+      Decorate: { photo: 'tech-piping-cake', look: 'Even, delicate piping and a clean border hiding each join.' },
+    },
+  },
+  'rich-fruit-cake': {
+    photo: 'rich-fruit-cake',
+    look: 'A level top, and when cut, a dark, moist crumb packed with evenly spread fruit. Once iced, smooth white sides.',
+    steps: {
+      'Line the pan': { photo: 'tech-lined-pan' },
+      'Feed and store': { photo: 'rich-fruit-cake', look: 'Iced: smooth white marzipan and icing over a dark, fruit-studded cake.' },
+    },
+  },
+  'birthday-cake': {
+    photo: 'birthday-cake',
+    look: 'Fluffy white buttercream covered in bright sprinkles. Inside: soft vanilla layers speckled with colour.',
+    steps: {
+      'Get ready': { photo: 'tech-lined-pan' },
+      'Cream butter and sugar': { photo: 'tech-creamed-butter-sugar' },
+      Cool: { photo: 'tech-cooling-rack' },
+      'Make the buttercream': { photo: 'tech-buttercream' },
+      'Fill and crumb coat': { photo: 'tech-crumb-coat' },
+      Decorate: { photo: 'birthday-cake' },
+    },
+  },
+  'black-forest': {
+    photo: 'black-forest',
+    look: 'Tall layers of dark chocolate sponge, white cream and cherries; chocolate curls on the sides and cherry-topped rosettes.',
+    steps: {
+      'Whip the cream': { photo: 'tech-whipped-cream' },
+      'Cover and decorate': { photo: 'black-forest' },
+    },
+  },
+  'blueberry-muffins': {
+    photo: 'blueberry-muffins',
+    look: 'Tall, golden domes with a sugary crust. Inside: soft and moist, with juicy berries throughout.',
+    steps: { 'Bake hot, then lower': { photo: 'blueberry-muffins' } },
+  },
+  'chocolate-chip-muffins': {
+    photo: 'chocolate-chip-muffins',
+    look: 'High golden domes studded with melted chips; a soft, tender crumb.',
+    steps: { 'Bake hot, then lower': { photo: 'chocolate-chip-muffins' } },
+  },
+  'vanilla-cupcakes': {
+    photo: 'vanilla-cupcakes',
+    look: 'Even, golden cupcakes topped with tall, defined buttercream swirls.',
+    steps: {
+      'Cream butter and sugar': { photo: 'tech-creamed-butter-sugar' },
+      'Make the buttercream': { photo: 'tech-buttercream' },
+      'Pipe the swirls': { photo: 'vanilla-cupcakes' },
+    },
+  },
+  'white-sandwich-loaf': {
+    photo: 'white-sandwich-loaf',
+    look: 'A tall, domed, deep golden loaf. Inside: soft, white and evenly fine, with no big holes.',
+    steps: {
+      Knead: { photo: 'tech-kneading' },
+      'First rise': { photo: 'tech-risen-dough' },
+      'Cool before slicing': { photo: 'white-sandwich-loaf' },
+    },
+  },
+  'dinner-rolls': {
+    photo: 'dinner-rolls',
+    look: 'Even, glossy, golden rolls; soft and feathery when pulled apart.',
+    steps: {
+      Knead: { photo: 'tech-kneading' },
+      'First rise': { photo: 'tech-risen-dough' },
+      'Egg wash and bake': { photo: 'dinner-rolls' },
+    },
+  },
+  'soda-bread': {
+    photo: 'soda-bread',
+    look: 'A craggy, floury round with the cross opened up; a dense but tender crumb.',
+    steps: { Bake: { photo: 'soda-bread' } },
+  },
+  'banana-bread': {
+    photo: 'banana-bread',
+    look: 'Domed and deep brown with a crack along the top; moist and tender inside.',
+    steps: {
+      'Mash and mix the wet ingredients': { photo: 'tech-mashed-banana' },
+      Bake: { photo: 'banana-bread' },
+    },
+  },
+  'chocolate-chip-cookies': {
+    photo: 'chocolate-chip-cookies',
+    look: 'Golden, crisp edges, soft chewy centres and melty pools of chocolate.',
+    steps: {
+      'Melt and cool the butter': { photo: 'tech-melted-butter' },
+      Scoop: { photo: 'tech-cookie-dough-balls' },
+      'Cool on the sheet': { photo: 'chocolate-chip-cookies' },
+    },
+  },
+  shortbread: {
+    photo: 'shortbread',
+    look: 'Pale, sandy-gold fingers with neat fork pricks and a sugary sparkle; crumbly and melting.',
+    steps: { 'Sugar and cut': { photo: 'tech-cutting-shortbread' } },
+  },
+  'oatmeal-raisin-cookies': {
+    photo: 'oatmeal-raisin-cookies',
+    look: 'Golden, chunky cookies full of oats and raisins; chewy in the middle.',
+    steps: { Bake: { photo: 'oatmeal-raisin-cookies' } },
+  },
+  'ginger-biscuits': {
+    photo: 'ginger-biscuits',
+    look: 'Flat, deep-golden biscuits with a crackled top that snap cleanly.',
+    steps: { Bake: { photo: 'ginger-biscuits' } },
+  },
 };

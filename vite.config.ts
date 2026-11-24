@@ -47,6 +47,16 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
+            // YouTube video thumbnails (the videos themselves always need internet).
+            urlPattern: /^https:\/\/i\.ytimg\.com\/vi\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'video-thumbnails',
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             // Large reference photos: cache-first once seen (Baking Mode prefetches them).
             urlPattern: ({ url }) => url.pathname.startsWith('/images/') && !url.pathname.endsWith('-sm.webp'),
             handler: 'CacheFirst',

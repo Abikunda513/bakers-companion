@@ -1,4 +1,4 @@
-import { PANS } from '../data/pans';
+import { SCALABLE_PANS } from '../data/pans';
 import { useStore } from '../store/useStore';
 
 export function PanSelect({
@@ -22,7 +22,7 @@ export function PanSelect({
         onChange={(e) => onChange(e.target.value)}
         className="h-12 w-full rounded-2xl border border-line bg-surface px-3 text-base font-semibold text-ink focus-visible:outline-3 focus-visible:outline-accent"
       >
-        {PANS.map((p) => (
+        {SCALABLE_PANS.map((p) => (
           <option key={p.id} value={p.id}>
             {length === 'cm' ? `${p.cm} (${p.inch})` : `${p.inch} (${p.cm})`}
           </option>

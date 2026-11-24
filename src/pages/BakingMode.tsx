@@ -12,6 +12,7 @@ import {
   Flame,
   Lightbulb,
   ListChecks,
+  MonitorPlay,
   PartyPopper,
   Play,
   Timer as TimerIcon,
@@ -30,6 +31,7 @@ import type { Recipe, RecipeIngredient } from '../types';
 import { IngredientList, IngredientRow } from '../components/IngredientList';
 import { TimerDock } from '../components/Timers';
 import { ComparePanel } from '../components/Compare';
+import { StepVideo, VideoPlayer } from '../components/VideoPlayer';
 import { PHOTOS, photoUrl } from '../data/photos';
 import { UnitToggle } from '../components/UnitToggle';
 import { Button, IconButton, buttonClass, cn } from '../components/ui';
@@ -59,6 +61,7 @@ function Baking({ recipe }: { recipe: Recipe }) {
   });
   const [finished, setFinished] = useState(false);
   const [showIngredients, setShowIngredients] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const [prepped, setPrepped] = useState<Record<string, boolean>>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -101,8 +104,11 @@ function Baking({ recipe }: { recipe: Recipe }) {
   // Keyboard: ← → and space.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (showIngredients) {
-        if (e.key === 'Escape') setShowIngredients(false);
+      if (showIngredients || showVideo) {
+        if (e.key === 'Escape') {
+          setShowIngredients(false);
+          setShowVideo(false);
+        }
         return;
       }
       if (finished) return;
@@ -118,7 +124,7 @@ function Baking({ recipe }: { recipe: Recipe }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [go, showIngredients, finished]);
+  }, [go, showIngredients, showVideo, finished]);
 
   // Swipe gestures (handy with floury fingers).
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -194,6 +200,11 @@ function Baking({ recipe }: { recipe: Recipe }) {
               <span className="hidden sm:inline">{wake.active ? 'Screen stays on' : 'Screen may sleep'}</span>
             </span>
           )}
+          {recipe.video && (
+            <IconButton label="Watch the video guide" onClick={() => setShowVideo(true)} className="bg-surface-2">
+              <MonitorPlay className="size-5" />
+            </IconButton>
+          )}
           <button
             type="button"
             onClick={() => setShowIngredients(true)}
@@ -238,7 +249,7 @@ function Baking({ recipe }: { recipe: Recipe }) {
 
         {current.uses && current.uses.length > 0 && (
           <section className="rounded-3xl border border-line bg-surface p-4">
-            <div className="mb-1 flex items-center justify-between gap-2">
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold tracking-wide text-muted uppercase">You’ll need</h2>
               <UnitToggle />
             </div>
@@ -281,6 +292,8 @@ function Baking({ recipe }: { recipe: Recipe }) {
 
         <ComparePanel key={step} recipe={recipe} step={step} photoId={current.photo} look={current.look} large />
 
+        {current.video && <StepVideo key={`v-${step}`} id={current.video} large />}
+
         {current.tip && (
           <p className="flex gap-3 rounded-3xl bg-warn/10 p-4 text-lg text-warn">
             <Lightbulb className="mt-1 size-5 shrink-0" aria-hidden />
@@ -303,6 +316,27 @@ function Baking({ recipe }: { recipe: Recipe }) {
           </Button>
         </div>
       </footer>
+
+      {/* Full video guide */}
+      {showVideo && recipe.video && (
+        <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/60 sm:items-center" onClick={() => setShowVideo(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Video guide"
+            className="w-full max-w-2xl rounded-t-3xl bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:rounded-3xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="font-display text-xl font-bold">Video guide</h2>
+              <IconButton label="Close video" onClick={() => setShowVideo(false)} autoFocus>
+                <X className="size-6" />
+              </IconButton>
+            </div>
+            <VideoPlayer id={recipe.video} />
+          </div>
+        </div>
+      )}
 
       {/* Ingredients sheet (mise en place checklist) */}
       {showIngredients && (

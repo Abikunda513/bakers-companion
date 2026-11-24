@@ -2,7 +2,18 @@
 // Every ingredient amount is stored in GRAMS: that is the single source of
 // truth for precision. Cups, ounces etc. are derived only for display.
 
-export type CakeType = 'sponge' | 'chiffon' | 'pound' | 'layer' | 'cheesecake' | 'angel-food' | 'snack';
+export type CakeType =
+  | 'celebration'
+  | 'sponge'
+  | 'chiffon'
+  | 'pound'
+  | 'layer'
+  | 'cheesecake'
+  | 'angel-food'
+  | 'snack'
+  | 'muffin'
+  | 'bread'
+  | 'cookie';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type TimerKind = 'bake' | 'cool' | 'mix' | 'chill' | 'other';
 
@@ -47,6 +58,8 @@ export interface RecipeStep {
   photo?: string;
   /** Visual cue to compare against: what "done right" looks like at this step. */
   look?: string;
+  /** Technique video id (src/data/videos.ts) for this step. */
+  video?: string;
 }
 
 export interface PanRef {
@@ -67,11 +80,19 @@ export interface Recipe {
   photo?: string;
   /** What the finished cake should look like inside and out. */
   look?: string;
+  /** Guide video id (src/data/videos.ts). */
+  video?: string;
   servings: number;
+  /** For things counted rather than sliced: "Makes 12 muffins". */
+  makes?: { count: number; label: string };
   prepMin: number;
   bakeMin: number;
   totalMin: number;
   pan: PanRef;
+  /** Human description when one pan id can't describe the setup (e.g. two tiers). */
+  panNote?: string;
+  /** Hide "change pan" scaling (multi-tier cakes). Multiplying still works. */
+  noPanScaling?: boolean;
   ovenC: number;
   equipment: string[];
   groups: IngredientGroup[];

@@ -12,7 +12,7 @@ export const DEFAULT_SCALE: Scale = { mode: 'factor', factor: 1 };
 export function panFactor(from: PanRef, to: PanRef): number {
   const a = getPan(from.id);
   const b = getPan(to.id);
-  if (!a || !b || from.count <= 0 || to.count <= 0) return 1;
+  if (!a || !b || from.count <= 0 || to.count <= 0 || a.ml <= 0 || b.ml <= 0) return 1;
   return (b.ml * to.count) / (a.ml * from.count);
 }
 

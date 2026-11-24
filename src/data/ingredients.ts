@@ -59,6 +59,8 @@ export const INGREDIENTS: Record<string, IngredientInfo> = {
   egg: {
     name: 'Eggs',
     aisle: 'Dairy & eggs',
+    // Beaten egg by volume (about 3¼ tbsp per large egg).
+    gPerCup: 243,
     each: { g: 50, label: 'large egg', plural: 'large eggs', primary: true },
   },
   'egg-yolk': {
@@ -125,8 +127,56 @@ export const INGREDIENTS: Record<string, IngredientInfo> = {
     each: { g: 75, label: 'medium carrot', plural: 'medium carrots' },
   },
 
-  // Nuts
+  orange: {
+    name: 'Oranges',
+    aisle: 'Produce',
+    each: { g: 150, label: 'orange', plural: 'oranges', primary: true },
+  },
+  'orange-zest': {
+    name: 'Finely grated orange zest',
+    aisle: 'Produce',
+    gPerCup: 96,
+    spoons: true,
+    each: { g: 8, label: 'orange', plural: 'oranges' },
+    shopAs: 'orange',
+  },
+  blueberries: { name: 'Blueberries, fresh or frozen', aisle: 'Produce', gPerCup: 148 },
+  cherries: { name: 'Pitted sour cherries (jarred), drained', aisle: 'Pantry', gPerCup: 155 },
+
+  // Nuts & dried fruit
   walnuts: { name: 'Walnuts, chopped', aisle: 'Nuts & dried fruit', gPerCup: 113 },
+  'ground-almonds': { name: 'Ground almonds (almond flour)', aisle: 'Nuts & dried fruit', gPerCup: 96 },
+  raisins: { name: 'Raisins', aisle: 'Nuts & dried fruit', gPerCup: 150 },
+  'dried-fruit': { name: 'Mixed dried fruit (raisins, sultanas, currants)', aisle: 'Nuts & dried fruit', gPerCup: 150 },
+  'glace-cherries': { name: 'Glacé (candied) cherries, halved', aisle: 'Nuts & dried fruit', gPerCup: 160 },
+  'mixed-peel': { name: 'Candied mixed peel', aisle: 'Nuts & dried fruit', gPerCup: 170 },
+
+  // Breads & biscuits
+  'flour-bread': { name: 'Strong white bread flour', aisle: 'Baking', gPerCup: 127 },
+  yeast: {
+    name: 'Instant (fast-action) dried yeast',
+    aisle: 'Baking',
+    gPerCup: 150,
+    spoons: true,
+    each: { g: 7, label: 'sachet', plural: 'sachets' },
+  },
+  oats: { name: 'Rolled oats', aisle: 'Baking', gPerCup: 90 },
+  cornstarch: { name: 'Cornflour (cornstarch)', aisle: 'Baking', gPerCup: 112 },
+  'golden-syrup': { name: 'Golden syrup (or honey)', aisle: 'Pantry', gPerCup: 340 },
+  treacle: { name: 'Black treacle (or molasses)', aisle: 'Pantry', gPerCup: 336, spoons: true },
+  'mixed-spice': { name: 'Mixed spice (or pumpkin pie spice)', aisle: 'Pantry', gPerCup: 110, spoons: true },
+
+  // Chocolate, decorations & spirits
+  'chocolate-chips': { name: 'Chocolate chips', aisle: 'Baking', gPerCup: 170 },
+  'dark-chocolate': {
+    name: 'Dark chocolate (50–70%)',
+    aisle: 'Baking',
+    gPerCup: 170,
+    each: { g: 100, label: '100 g bar', plural: '100 g bars' },
+  },
+  sprinkles: { name: 'Rainbow sprinkles', aisle: 'Baking', gPerCup: 192 },
+  brandy: { name: 'Brandy (or orange juice)', aisle: 'Pantry', gPerCup: 237 },
+  kirsch: { name: 'Kirsch (or cherry juice from the jar)', aisle: 'Pantry', gPerCup: 237 },
 };
 
 /** The pantry/shopping key an ingredient belongs to (yolks → eggs, zest → lemons). */

@@ -5,6 +5,8 @@ import { INGREDIENTS } from './ingredients';
 import { getPan } from './pans';
 import { PHOTOS } from './photos';
 import { VISUALS } from './visuals';
+import { VIDEOS } from './videos';
+import { STEP_VIDEOS } from './videoGuide';
 
 describe('recipe dataset', () => {
   it('has unique recipe ids', () => {
@@ -18,6 +20,25 @@ describe('recipe dataset', () => {
       expect(recipe, `visuals for unknown recipe ${id}`).toBeDefined();
       const titles = recipe!.steps.map((s) => s.title);
       for (const title of Object.keys(v.steps)) expect(titles, `${id}: unknown step "${title}"`).toContain(title);
+    }
+  });
+
+  it('video guide refers only to real recipes, step titles and videos', () => {
+    for (const [id, steps] of Object.entries(STEP_VIDEOS)) {
+      const recipe = RECIPES.find((r) => r.id === id);
+      expect(recipe, `step videos for unknown recipe ${id}`).toBeDefined();
+      const titles = recipe!.steps.map((s) => s.title);
+      for (const [title, video] of Object.entries(steps)) {
+        expect(titles, `${id}: unknown step "${title}"`).toContain(title);
+        expect(VIDEOS[video], `${id}: unknown video ${video}`).toBeDefined();
+      }
+    }
+  });
+
+  it('every recipe has a walkthrough video with a valid YouTube id', () => {
+    for (const recipe of RECIPES) {
+      expect(recipe.video, `${recipe.id} has no video`).toBeDefined();
+      expect(VIDEOS[recipe.video!].youtubeId).toMatch(/^[\w-]{11}$/);
     }
   });
 

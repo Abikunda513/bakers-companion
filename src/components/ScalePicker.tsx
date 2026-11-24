@@ -1,5 +1,5 @@
 import { Lightbulb } from 'lucide-react';
-import { panLabel } from '../data/pans';
+import { getPan, panLabel } from '../data/pans';
 import { bakeTimeNote, formatFactor, type Scale } from '../lib/scale';
 import { useStore } from '../store/useStore';
 import type { Recipe } from '../types';
@@ -13,6 +13,7 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
   const length = useStore((s) => s.settings.length);
   const note = bakeTimeNote(recipe, scale);
   const original = `${recipe.pan.count} × ${panLabel(recipe.pan.id, length)}`;
+  const sheet = getPan(recipe.pan.id)?.shape === 'sheet' || !!recipe.noPanScaling;
 
   return (
     <Card>
@@ -23,6 +24,13 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
         </span>
       </div>
 
+      {recipe.makes && (
+        <p className="mb-3 text-sm font-semibold">
+          Makes {Math.max(1, Math.round(recipe.makes.count * factor))} {recipe.makes.label}
+        </p>
+      )}
+
+      {!sheet && (
       <Segmented<Scale['mode']>
         label="Scaling mode"
         className="mb-4 w-full"
@@ -40,6 +48,7 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
           )
         }
       />
+      )}
 
       {scale.mode === 'factor' ? (
         <div className="space-y-3">

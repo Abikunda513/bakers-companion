@@ -3,6 +3,8 @@ import { ingredientId } from '../data/recipes';
 import { scaleGrams } from '../lib/scale';
 import { formatAmount, type Measure } from '../lib/units';
 import type { Recipe, RecipeIngredient } from '../types';
+import { useStore } from '../store/useStore';
+import { MeasureChips } from './Measures';
 import { CheckBox, cn } from './ui';
 
 export function ingredientName(ing: RecipeIngredient): string {
@@ -27,23 +29,34 @@ export function IngredientRow({
   checkLabel?: string;
   large?: boolean;
 }) {
-  const amount = formatAmount(ing.item, scaleGrams(ing.g, factor), measure);
+  const g = scaleGrams(ing.g, factor);
+  const amount = formatAmount(ing.item, g, measure);
+  const showAll = useStore((s) => s.settings.showAllUnits);
+  // With every unit shown below, only keep the sub-line when it carries advice (e.g. half an egg).
+  const sub = showAll ? (amount.sub?.includes('half') ? amount.sub.split(' · ').pop() : undefined) : amount.sub;
   return (
-    <li className={cn('flex items-center gap-3 py-2.5', checked && onToggle && 'opacity-60')}>
-      {onToggle && (
-        <CheckBox checked={!!checked} onChange={onToggle} label={`${checkLabel ?? 'Check'}: ${ingredientName(ing)}`} />
-      )}
-      <div className="min-w-0 flex-1">
-        <div className={cn('font-semibold', large ? 'text-xl' : 'text-base')}>
-          {ingredientName(ing)}
-          {ing.optional && <span className="ml-1 text-sm font-normal text-muted">(optional)</span>}
+    <li className={cn('py-3', checked && onToggle && 'opacity-60')}>
+      <div className="flex items-center gap-3">
+        {onToggle && (
+          <CheckBox checked={!!checked} onChange={onToggle} label={`${checkLabel ?? 'Check'}: ${ingredientName(ing)}`} />
+        )}
+        <div className="min-w-0 flex-1">
+          <div className={cn('font-semibold', large ? 'text-xl' : 'text-base')}>
+            {ingredientName(ing)}
+            {ing.optional && <span className="ml-1 text-sm font-normal text-muted">(optional)</span>}
+          </div>
+          {ing.note && <div className={cn('text-muted', large ? 'text-base' : 'text-sm')}>{ing.note}</div>}
         </div>
-        {ing.note && <div className={cn('text-muted', large ? 'text-base' : 'text-sm')}>{ing.note}</div>}
+        <div className="text-right">
+          <div className={cn('font-bold tabular-nums', large ? 'text-2xl' : 'text-lg')}>{amount.main}</div>
+          {sub && <div className={cn('text-muted', large ? 'text-sm' : 'text-xs')}>{sub}</div>}
+        </div>
       </div>
-      <div className="text-right">
-        <div className={cn('font-bold tabular-nums', large ? 'text-xl' : 'text-base')}>{amount.main}</div>
-        {amount.sub && <div className={cn('text-muted', large ? 'text-sm' : 'text-xs')}>{amount.sub}</div>}
-      </div>
+      {showAll && (
+        <div className={cn('mt-2', onToggle && 'pl-11')}>
+          <MeasureChips item={ing.item} g={g} large={large} />
+        </div>
+      )}
     </li>
   );
 }

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Cake, CakeSlice, Clock, Heart, Users } from 'lucide-react';
+import { Cake, CakeSlice, Clock, Cookie, Heart, Users, Wheat } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { PHOTOS } from '../data/photos';
 import { PhotoImg } from './Photo';
@@ -17,7 +17,14 @@ export function RecipeHero({
   className?: string;
   size?: 'sm' | 'lg';
 }) {
-  const Icon = recipe.type === 'layer' || recipe.type === 'sponge' ? Cake : CakeSlice;
+  const Icon =
+    recipe.type === 'bread'
+      ? Wheat
+      : recipe.type === 'cookie'
+        ? Cookie
+        : ['layer', 'sponge', 'celebration'].includes(recipe.type)
+          ? Cake
+          : CakeSlice;
   const gradient = `linear-gradient(135deg, ${recipe.color[0]}, ${recipe.color[1]})`;
   if (recipe.photo && PHOTOS[recipe.photo]) {
     return (
@@ -77,7 +84,8 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
               <Clock className="size-4" aria-hidden /> {formatMinutes(recipe.totalMin)}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Users className="size-4" aria-hidden /> {recipe.servings}
+              <Users className="size-4" aria-hidden />{' '}
+              {recipe.makes ? `${recipe.makes.count} ${recipe.makes.label}` : recipe.servings}
             </span>
           </div>
         </div>
