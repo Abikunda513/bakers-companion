@@ -10,6 +10,8 @@ export const AISLES: Aisle[] = ['Baking', 'Dairy & eggs', 'Produce', 'Pantry', '
 
 export interface IngredientInfo {
   name: string;
+  /** Kinyarwanda name. */
+  rw?: string;
   aisle: Aisle;
   /** Grams in one level US cup. Omit for things never measured by volume. */
   gPerCup?: number;
@@ -19,7 +21,9 @@ export interface IngredientInfo {
    * A natural "unit" for the ingredient. If `primary`, the count is the main
    * display (eggs); otherwise it is shown as a hint ("≈ 2 sticks").
    */
-  each?: { g: number; label: string; plural: string; primary?: boolean };
+  each?: { g: number; label: string; plural: string; primary?: boolean; rw?: [one: string, many: string] };
+  /** In the cups & spoons view, show the pack count (e.g. cream cheese blocks) instead of cups. */
+  countInKitchen?: boolean;
   /** For shopping: this is part of another item (yolks come from eggs). */
   shopAs?: string;
   /** Never needs buying (tap water). Left off shopping lists. */
@@ -172,12 +176,108 @@ export const INGREDIENTS: Record<string, IngredientInfo> = {
     name: 'Dark chocolate (50–70%)',
     aisle: 'Baking',
     gPerCup: 170,
-    each: { g: 100, label: '100 g bar', plural: '100 g bars' },
+    each: { g: 100, label: 'bar (100 g)', plural: 'bars (100 g)' },
   },
   sprinkles: { name: 'Rainbow sprinkles', aisle: 'Baking', gPerCup: 192 },
   brandy: { name: 'Brandy (or orange juice)', aisle: 'Pantry', gPerCup: 237 },
   kirsch: { name: 'Kirsch (or cherry juice from the jar)', aisle: 'Pantry', gPerCup: 237 },
 };
+
+// ───────────────────────────── Kinyarwanda
+// Names and count words in Kinyarwanda. Kept together so a native speaker
+// can review them in one place. English loanwords common in Rwandan kitchens
+// (levire, bure, vanila…) are used where they are the everyday word.
+
+const RW_NAMES: Record<string, string> = {
+  'flour-ap': "Ifu y'ingano",
+  'flour-cake': "Ifu y'ingano yoroshye (ya keke)",
+  'flour-bread': "Ifu y'ingano ikomeye (y'imigati)",
+  'cracker-crumbs': 'Ubuvungukira bwa biswi',
+  sugar: 'Isukari',
+  'sugar-brown': "Isukari y'ikigina",
+  'sugar-icing': "Isukari y'ifu (icing sugar)",
+  cocoa: 'Kakawo (ifu ya shokola)',
+  'baking-powder': 'Bekingi pawuda (levure chimique)',
+  'baking-soda': 'Bekingi soda (bicarbonate)',
+  'cream-of-tartar': 'Cream of tartar',
+  salt: 'Umunyu',
+  vanilla: 'Vanila',
+  cinnamon: 'Mudarasini (cinnamon)',
+  ginger: "Tangawizi y'ifu",
+  'food-coloring': "Irangi ry'ibiryo ritukura",
+  vinegar: 'Vinegere',
+  butter: "Amavuta y'inka (bure)",
+  egg: 'Amagi',
+  'egg-yolk': "Imihondo y'amagi",
+  'egg-white': "Umweru w'amagi",
+  milk: 'Amata',
+  buttermilk: 'Ikivuguto (buttermilk)',
+  cream: "Kereme y'amata (crème)",
+  'sour-cream': 'Kereme isharira (sour cream)',
+  'cream-cheese': 'Foromaje yoroshye (cream cheese)',
+  oil: 'Amavuta yo guteka',
+  water: 'Amazi',
+  coffee: 'Ikawa ishyushye',
+  jam: 'Confiture (jamu)',
+  lemon: 'Indimu',
+  'lemon-zest': "Igishishwa cy'indimu gikunwe",
+  'lemon-juice': "Umutobe w'indimu",
+  banana: 'Imineke ihiye cyane, inombye',
+  carrot: 'Karoti zikunwe',
+  walnuts: 'Walnuts (utubuto)',
+  orange: 'Amacunga',
+  'orange-zest': "Igishishwa cy'icunga gikunwe",
+  blueberries: 'Blueberries (utubuto)',
+  cherries: 'Cerise (cherries)',
+  'ground-almonds': 'Ifu ya amande (almonds)',
+  raisins: 'Imizabibu yumye (raisins)',
+  'dried-fruit': 'Imbuto zumye zivanze',
+  'glace-cherries': 'Cerise zisukiye (glacé)',
+  'mixed-peel': "Ibishishwa by'imbuto bisukiye",
+  yeast: 'Levire (yeast)',
+  oats: 'Avoine (oats)',
+  cornstarch: "Amidon y'ibigori (cornflour)",
+  'golden-syrup': 'Golden syrup cyangwa ubuki',
+  treacle: 'Molase (treacle)',
+  'mixed-spice': 'Ibirungo bivanze (mixed spice)',
+  'chocolate-chips': 'Uduce twa shokola (chocolate chips)',
+  'dark-chocolate': "Shokola y'umukara",
+  sprinkles: "Sprinkles z'amabara",
+  brandy: "Burande cyangwa umutobe w'amacunga",
+  kirsch: 'Kirsch cyangwa umutobe wa cerise',
+};
+
+const RW_COUNTS: Record<string, [string, string]> = {
+  egg: ['igi', 'amagi'],
+  'egg-yolk': ["umuhondo w'igi", "imihondo y'amagi"],
+  'egg-white': ["umweru w'igi", "umweru w'amagi"],
+  'cream-cheese': ['agapaki (226 g)', 'udupaki (226 g)'],
+  'dark-chocolate': ['akabari (100 g)', 'utubari (100 g)'],
+  lemon: ['indimu', 'indimu'],
+  'lemon-zest': ['indimu', 'indimu'],
+  'lemon-juice': ['indimu', 'indimu'],
+  orange: ['icunga', 'amacunga'],
+  'orange-zest': ['icunga', 'amacunga'],
+  banana: ['umuneke', 'imineke'],
+  carrot: ['karoti', 'karoti'],
+  yeast: ['agapaki', 'udupaki'],
+};
+
+for (const [key, rw] of Object.entries(RW_NAMES)) if (INGREDIENTS[key]) INGREDIENTS[key].rw = rw;
+for (const [key, rw] of Object.entries(RW_COUNTS)) {
+  const each = INGREDIENTS[key]?.each;
+  if (each) each.rw = rw;
+}
+// Bought in packs: show "4 blocks" rather than "3¾ cups".
+INGREDIENTS['cream-cheese'].countInKitchen = true;
+INGREDIENTS['dark-chocolate'].countInKitchen = true;
+
+/** Ingredient display name in the chosen language. */
+export function ingredientLabel(item: string, lang: 'en' | 'rw'): string {
+  const info = INGREDIENTS[item];
+  if (!info) return item;
+  return lang === 'rw' && info.rw ? info.rw : info.name;
+}
 
 /** The pantry/shopping key an ingredient belongs to (yolks → eggs, zest → lemons). */
 export function pantryKey(item: string): string {

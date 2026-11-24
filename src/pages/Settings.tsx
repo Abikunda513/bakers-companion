@@ -4,6 +4,7 @@ import { useStore, type Settings as SettingsT } from '../store/useStore';
 import { notificationsSupported } from '../lib/alarm';
 import { useInstall } from '../pwa/install';
 import { PHOTOS } from '../data/photos';
+import { useT } from '../i18n';
 import { Button, Card, SectionTitle, Segmented, Switch } from '../components/ui';
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -16,6 +17,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export default function Settings() {
+  const t = useT();
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
   const resetAll = useStore((s) => s.resetAll);
@@ -28,22 +30,43 @@ export default function Settings() {
 
   return (
     <div className="space-y-5">
-      <h1 className="font-display text-3xl font-extrabold">Settings</h1>
+      <h1 className="font-display text-3xl font-extrabold">{t('Settings')}</h1>
 
       <Card>
-        <SectionTitle>Units</SectionTitle>
-        <Row label="Measure ingredients in">
+        <SectionTitle>{t('Language')} · Ururimi</SectionTitle>
+        <Segmented
+          label="Language"
+          value={settings.lang}
+          onChange={set('lang')}
+          options={[
+            { value: 'en', label: 'English' },
+            { value: 'rw', label: 'Ikinyarwanda' },
+          ]}
+        />
+        <p className="mt-2 text-sm text-muted">
+          Ikinyarwanda: buttons, headings, ingredient names and units (igikombe, ikiyiko kinini, ikiyiko gito). Step
+          instructions stay in English. Recipes with a Kinyarwanda video show it first.
+        </p>
+      </Card>
+
+      <Card>
+        <SectionTitle>{t('Units')}</SectionTitle>
+        <Row label={t('Measure ingredients in')}>
           <Segmented
             label="Measure ingredients in"
             value={settings.measure}
             onChange={set('measure')}
             options={[
-              { value: 'grams', label: 'Grams' },
-              { value: 'cups', label: 'Cups' },
-              { value: 'ounces', label: 'Ounces' },
+              { value: 'cups', label: t('Cups & spoons') },
+              { value: 'grams', label: t('Grams') },
+              { value: 'ounces', label: t('Ounces') },
             ]}
           />
         </Row>
+        <p className="-mt-1 mb-2 text-sm text-muted">
+          Cups & spoons uses cups for bigger amounts, tablespoons or teaspoons for small ones, and counts for eggs, with
+          the gram weight shown small underneath.
+        </p>
         <Row label="Temperature">
           <Segmented
             label="Temperature"
@@ -67,7 +90,7 @@ export default function Settings() {
           />
         </Row>
         <Switch
-          label="Show every unit under each ingredient"
+          label="Also show every unit under each ingredient"
           description="Scale (grams), cups, tablespoons, teaspoons and ounces, plus spoon pictures for small amounts like 2 tsp = ⅔ tbsp."
           checked={settings.showAllUnits}
           onChange={set('showAllUnits')}

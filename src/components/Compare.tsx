@@ -8,6 +8,7 @@ import { addMyPhoto, deleteMyPhoto, useMyPhotos, type MyPhotoView } from '../lib
 import type { Recipe } from '../types';
 import { Lightbox, PhotoCredit, PhotoImg, type LightboxItem } from './Photo';
 import { IconButton, cn } from './ui';
+import { useT } from '../i18n';
 
 /** Hidden file input styled as a button. Offers camera or gallery on phones. */
 export function SnapButton({
@@ -83,6 +84,7 @@ export function ComparePanel({
   look?: string;
   large?: boolean;
 }) {
+  const t = useT();
   const mine = useMyPhotos(recipe.id).filter((p) => p.step === step);
   const latest = mine[0];
   const [viewer, setViewer] = useState<LightboxItem[] | null>(null);
@@ -92,14 +94,14 @@ export function ComparePanel({
   return (
     <section className="rounded-3xl border border-line bg-surface p-3">
       <div className="mb-2 flex items-center justify-between gap-2 px-1">
-        <h2 className="text-sm font-bold tracking-wide text-muted uppercase">{ref ? 'Compare' : 'Your progress'}</h2>
+        <h2 className="text-sm font-bold tracking-wide text-muted uppercase">{ref ? t('Compare') : t('Your progress')}</h2>
         {both.length > 1 && (
           <button
             type="button"
             onClick={() => setViewer(both)}
             className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3 py-1 text-sm font-semibold"
           >
-            <Eye className="size-4" aria-hidden /> Side by side
+            <Eye className="size-4" aria-hidden /> {t('Side by side')}
           </button>
         )}
       </div>
@@ -110,7 +112,7 @@ export function ComparePanel({
             <button type="button" onClick={() => setViewer([ref])} className="block w-full overflow-hidden rounded-2xl" aria-label="Enlarge reference photo">
               <PhotoImg id={photoId} className="aspect-[4/3] w-full" sizes="(min-width: 768px) 360px, 50vw" />
             </button>
-            <figcaption className="mt-1 px-1 text-xs font-bold text-accent uppercase">Aim for</figcaption>
+            <figcaption className="mt-1 px-1 text-xs font-bold text-accent uppercase">{t('Aim for')}</figcaption>
           </figure>
         )}
         <figure className="min-w-0">
@@ -128,12 +130,12 @@ export function ComparePanel({
               )}
             >
               <ImagePlus className="size-8" aria-hidden />
-              <span className="font-bold">Snap yours</span>
-              <span className="text-xs">to compare</span>
+              <span className="font-bold">{t('Snap yours')}</span>
+              <span className="text-xs">{t('to compare')}</span>
             </SnapButton>
           )}
           <figcaption className="mt-1 flex items-center justify-between gap-1 px-1 text-xs font-bold uppercase">
-            <span>Yours</span>
+            <span>{t('Yours')}</span>
             {latest && (
               <SnapButton
                 recipeId={recipe.id}
@@ -141,7 +143,7 @@ export function ComparePanel({
                 label="Retake"
                 className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 normal-case"
               >
-                <Camera className="size-3.5" aria-hidden /> Retake
+                <Camera className="size-3.5" aria-hidden /> {t('Retake')}
               </SnapButton>
             )}
           </figcaption>
@@ -150,7 +152,7 @@ export function ComparePanel({
 
       {look && (
         <p className={cn('mt-2 px-1', large ? 'text-lg' : 'text-sm')}>
-          <strong className="text-accent">Look for: </strong>
+          <strong className="text-accent">{t('Look for: ')}</strong>
           {look}
         </p>
       )}
@@ -162,6 +164,7 @@ export function ComparePanel({
 
 /** Gallery of every photo the baker has taken for a recipe. */
 export function MyBakesGallery({ recipe }: { recipe: Recipe }) {
+  const t = useT();
   const photos = useMyPhotos(recipe.id);
   const [viewer, setViewer] = useState<LightboxItem[] | null>(null);
   if (!photos.length) return null;
@@ -170,7 +173,7 @@ export function MyBakesGallery({ recipe }: { recipe: Recipe }) {
 
   return (
     <section>
-      <h2 className="mb-1 font-display text-xl font-bold">Your bakes</h2>
+      <h2 className="mb-1 font-display text-xl font-bold">{t('Your bakes')}</h2>
       <p className="mb-3 text-sm text-muted">Photos you took while baking. Stored only on this device. Tap one to compare it.</p>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {photos.map((p) => {

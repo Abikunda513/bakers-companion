@@ -5,7 +5,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import { del, get, set as idbSet } from 'idb-keyval';
 import type { TimerKind } from '../types';
-import type { LenUnit, Measure, TempUnit } from '../lib/units';
+import type { Lang, LenUnit, Measure, TempUnit } from '../lib/units';
 import type { Scale } from '../lib/scale';
 import type { OnlineRecipe } from '../lib/mealdb';
 
@@ -21,6 +21,8 @@ export interface Settings {
   fanOven: boolean;
   /** Show every unit (scale, cups, tbsp, tsp, oz) under each ingredient. */
   showAllUnits: boolean;
+  /** App language for buttons, headings, ingredient names and units. */
+  lang: Lang;
 }
 
 export interface Timer {
@@ -89,7 +91,8 @@ interface Actions {
 export type State = Data & Actions;
 
 export const DEFAULT_SETTINGS: Settings = {
-  measure: 'grams',
+  // Kitchen measures by default: cups for big amounts, spoons for small ones.
+  measure: 'cups',
   temp: 'C',
   length: 'cm',
   theme: 'system',
@@ -98,7 +101,8 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   vibrate: true,
   fanOven: false,
-  showAllUnits: true,
+  showAllUnits: false,
+  lang: 'en',
 };
 
 const initialData: Data = {
@@ -116,6 +120,13 @@ const initialData: Data = {
 
 // IndexedDB storage with graceful fallbacks (private modes can block IDB).
 const memory = new Map<string, string>();
+
+// Loading saved state from IndexedDB is asynchronous. Anything that changes
+// state before it finishes (e.g. Baking Mode saving progress on a direct page
+// load) must not be written yet, or it would overwrite the saved settings
+// with defaults. Writes are held until hydration completes, then the merged
+// state is saved once (see onRehydrateStorage below).
+let hydrated = false;
 const storage: StateStorage = {
   async getItem(name) {
     try {
@@ -129,6 +140,7 @@ const storage: StateStorage = {
     }
   },
   async setItem(name, value) {
+    if (!hydrated) return;
     try {
       await idbSet(name, value);
     } catch {
@@ -284,7 +296,15 @@ export const useStore = create<State>()(
     },
     {
       name: 'bakers-companion',
-      version: 1,
+      version: 2,
+      // v2: switch existing installs to cups & spoons with "All units" off.
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Partial<Data>;
+        if (version < 2 && p.settings) {
+          p.settings = { ...p.settings, measure: 'cups', showAllUnits: false };
+        }
+        return p as State;
+      },
       storage: createJSONStorage(() => storage),
       partialize: (s): Data => ({
         settings: s.settings,
@@ -298,6 +318,12 @@ export const useStore = create<State>()(
         savedOnline: s.savedOnline,
         installDismissed: s.installDismissed,
       }),
+      // Once saved state is loaded, allow writes and save the merged state
+      // (including anything changed while loading).
+      onRehydrateStorage: () => () => {
+        hydrated = true;
+        queueMicrotask(() => useStore.setState({}));
+      },
       // Merge settings field-by-field so new settings get defaults after an update.
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<Data>;

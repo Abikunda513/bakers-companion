@@ -1,32 +1,36 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ClipboardCopy, Share2, ShoppingBasket, Trash, X } from 'lucide-react';
-import { AISLES, INGREDIENTS } from '../data/ingredients';
+import { AISLES, INGREDIENTS, ingredientLabel } from '../data/ingredients';
+import { useLang, useT } from '../i18n';
 import { getRecipe } from '../data/recipes';
 import { useStore } from '../store/useStore';
 import { buildShoppingList, type ShoppingItem } from '../lib/shopping';
-import { formatAmount, formatGrams, formatOunces, type Measure } from '../lib/units';
+import { formatAmount, formatGrams, formatOunces, type Lang, type Measure } from '../lib/units';
 import { formatFactor } from '../lib/scale';
 import { UnitToggle } from '../components/UnitToggle';
 import { Button, Card, CheckBox, EmptyState, IconButton, SectionTitle, cn } from '../components/ui';
 
-function itemText(item: ShoppingItem, measure: Measure): { main: string; sub?: string } {
+function itemText(item: ShoppingItem, measure: Measure, lang: Lang): { main: string; sub?: string } {
   const each = INGREDIENTS[item.key]?.each;
   if (item.count && each?.primary) {
+    const word = lang === 'rw' && each.rw ? each.rw[item.count === 1 ? 0 : 1] : item.count === 1 ? each.label : each.plural;
     return {
-      main: `${item.count} ${item.count === 1 ? each.label : each.plural}`,
+      main: lang === 'rw' && each.rw ? `${word} ${item.count}` : `${item.count} ${word}`,
       // Weight is useful for eggs (bakers weigh them), not for lemons.
       sub: item.key === 'egg' ? (measure === 'ounces' ? formatOunces(item.g) : formatGrams(item.g)) : undefined,
     };
   }
-  return formatAmount(item.key, item.g, measure);
+  return formatAmount(item.key, item.g, measure, lang);
 }
 
 export default function Shopping() {
+  const t = useT();
+  const lang = useLang();
   const shopping = useStore((s) => s.shopping);
   const pantry = useStore((s) => s.pantry);
   const bought = useStore((s) => s.bought);
-  const measure = useStore((s) => s.settings.measure);
+  const measureSetting = useStore((s) => s.settings.measure);
   const { toggleBought, togglePantry, removeFromShopping, clearBought, clearShopping } = useStore.getState();
   const [copied, setCopied] = useState(false);
 
@@ -38,7 +42,13 @@ export default function Shopping() {
       }),
     [shopping],
   );
-  const all = useMemo(() => buildShoppingList(entries), [entries]);
+  const all = useMemo(
+    () => buildShoppingList(entries).map((i) => ({ ...i, name: ingredientLabel(i.key, lang) })),
+    [entries, lang],
+  );
+  // itemText is called with (item, measure); bind the language here.
+  const measure = measureSetting;
+  const text = (i: ShoppingItem) => itemText(i, measure, lang);
   const toBuy = all.filter((i) => !pantry[i.key]);
   const inPantry = all.filter((i) => pantry[i.key]);
   const remaining = toBuy.filter((i) => !bought[i.key]);
@@ -46,8 +56,8 @@ export default function Shopping() {
   if (!entries.length) {
     return (
       <div className="space-y-5">
-        <h1 className="font-display text-3xl font-extrabold">Shopping list</h1>
-        <EmptyState icon={<ShoppingBasket className="size-10" />} title="Your list is empty">
+        <h1 className="font-display text-3xl font-extrabold">{t('Shopping list')}</h1>
+        <EmptyState icon={<ShoppingBasket className="size-10" />} title={t('Your list is empty')}>
           Open a cake, tick what you already have, then tap <strong>Add to shopping list</strong>.{' '}
           <Link to="/" className="font-semibold text-accent underline">
             Browse cakes
@@ -61,8 +71,8 @@ export default function Shopping() {
     [
       `Shopping list: ${entries.map((e) => e.recipe.name).join(', ')}`,
       ...remaining.map((i) => {
-        const t = itemText(i, measure);
-        return `• ${i.name}: ${t.main}`;
+        const amt = text(i);
+        return `• ${i.name}: ${amt.main}`;
       }),
     ].join('\n');
 
@@ -85,9 +95,9 @@ export default function Shopping() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-extrabold">Shopping list</h1>
+          <h1 className="font-display text-3xl font-extrabold">{t('Shopping list')}</h1>
           <p className="text-muted">
-            {remaining.length ? `${remaining.length} item${remaining.length > 1 ? 's' : ''} left to buy` : 'All done!'}
+            {remaining.length ? t('{n} items left to buy', { n: remaining.length }) : t('All done!')}
           </p>
         </div>
         <UnitToggle />
@@ -119,15 +129,15 @@ export default function Shopping() {
               <h2 className="text-sm font-bold tracking-wide text-muted uppercase">{aisle}</h2>
               <ul className="divide-y divide-line">
                 {items.map((item) => {
-                  const t = itemText(item, measure);
+                  const amt = text(item);
                   const done = !!bought[item.key];
                   return (
                     <li key={item.key} className={cn('flex items-center gap-3 py-2.5', done && 'opacity-50')}>
                       <CheckBox checked={done} onChange={() => toggleBought(item.key)} label={`Bought ${item.name}`} />
                       <span className={cn('flex-1 font-semibold', done && 'line-through')}>{item.name}</span>
                       <span className="text-right">
-                        <span className="block font-bold tabular-nums">{t.main}</span>
-                        {t.sub && <span className="block text-xs text-muted">{t.sub}</span>}
+                        <span className="block font-bold tabular-nums">{amt.main}</span>
+                        {amt.sub && <span className="block text-xs text-muted">{amt.sub}</span>}
                       </span>
                     </li>
                   );
@@ -148,7 +158,7 @@ export default function Shopping() {
               <li key={item.key} className="flex items-center gap-3 py-2.5">
                 <CheckBox checked onChange={() => togglePantry(item.key)} label={`Have ${item.name}`} />
                 <span className="flex-1">{item.name}</span>
-                <span className="text-sm text-muted">{itemText(item, measure).main}</span>
+                <span className="text-sm text-muted">{text(item).main}</span>
               </li>
             ))}
           </ul>
@@ -158,13 +168,13 @@ export default function Shopping() {
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => void share()}>
           {'share' in navigator ? <Share2 className="size-5" aria-hidden /> : <ClipboardCopy className="size-5" aria-hidden />}
-          {copied ? 'Copied!' : 'Share list'}
+          {copied ? 'Copied!' : t('Share list')}
         </Button>
         <Button variant="ghost" onClick={clearBought} disabled={!Object.keys(bought).length}>
-          Untick all
+          {t('Untick all')}
         </Button>
         <Button variant="ghost" onClick={clearShopping} className="text-danger">
-          <Trash className="size-5" aria-hidden /> Clear list
+          <Trash className="size-5" aria-hidden /> {t('Clear list')}
         </Button>
       </div>
     </div>

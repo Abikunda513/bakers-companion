@@ -10,10 +10,12 @@ import { DifficultyBadge } from '../components/badges';
 import { Chip, EmptyState, Segmented, buttonClass } from '../components/ui';
 import { InstallBanner } from '../pwa/InstallBanner';
 import { formatMinutes } from '../lib/time';
+import { useT } from '../i18n';
 
 const byCategory = (c: Category) => RECIPES.filter((r) => CATEGORY_OF[r.type] === c);
 
 export default function Catalog() {
+  const t = useT();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category | 'all'>('all');
   const [difficulty, setDifficulty] = useState<Difficulty | 'all'>('all');
@@ -36,9 +38,9 @@ export default function Catalog() {
       <InstallBanner />
 
       <div>
-        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">What are we baking today?</h1>
+        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t('What are we baking today?')}</h1>
         <p className="mt-1 text-muted">
-          Celebration cakes, everyday cakes, muffins, breads and cookies. Every step, timer and measurement is guided.
+          {t('Celebration cakes, everyday cakes, muffins, breads and cookies. Every step, timer and measurement is guided.')}
         </p>
       </div>
 
@@ -49,7 +51,7 @@ export default function Catalog() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search: wedding, chocolate, bread, cookies…"
+          placeholder={t('Search: wedding, chocolate, bread, cookies…')}
           className="h-14 w-full rounded-2xl border border-line bg-surface pr-4 pl-12 text-lg placeholder:text-muted/70 focus-visible:outline-3 focus-visible:outline-accent"
         />
       </label>
@@ -57,12 +59,12 @@ export default function Catalog() {
       <div className="space-y-3">
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4" role="group" aria-label="Category">
           <Chip active={category === 'all'} onClick={() => setCategory('all')}>
-            Everything
+            {t('Everything')}
           </Chip>
           {CATEGORIES.map((c) => (
             <Chip key={c.id} active={category === c.id} onClick={() => setCategory(c.id)}>
               {c.id === 'celebration' && <Crown className="mr-1 inline size-4 align-[-2px]" aria-hidden />}
-              {c.label}
+              {t(c.label)}
             </Chip>
           ))}
         </div>
@@ -72,21 +74,21 @@ export default function Catalog() {
           value={difficulty}
           onChange={setDifficulty}
           options={[
-            { value: 'all', label: 'Any level' },
-            { value: 'easy', label: 'Easy' },
-            { value: 'medium', label: 'Medium' },
-            { value: 'hard', label: 'Challenging' },
+            { value: 'all', label: t('Any level') },
+            { value: 'easy', label: t('Easy') },
+            { value: 'medium', label: t('Medium') },
+            { value: 'hard', label: t('Challenging') },
           ]}
         />
-        {category !== 'all' && <p className="text-sm text-muted">{CATEGORIES.find((c) => c.id === category)?.blurb}</p>}
+        {category !== 'all' && <p className="text-sm text-muted">{t(CATEGORIES.find((c) => c.id === category)?.blurb ?? '')}</p>}
       </div>
 
       {filtering ? (
         results.length ? (
           <Grid recipes={results} />
         ) : (
-          <EmptyState icon={<SearchX className="size-10" />} title="Nothing matches">
-            Try another search or clear the filters.
+          <EmptyState icon={<SearchX className="size-10" />} title={t('Nothing matches')}>
+            {t('Try another search or clear the filters.')}
           </EmptyState>
         )
       ) : (
@@ -97,12 +99,12 @@ export default function Catalog() {
               <div className="flex items-end justify-between gap-3">
                 <div>
                   <h2 id={`cat-${c.id}`} className="font-display text-2xl font-extrabold">
-                    {c.label}
+                    {t(c.label)}
                   </h2>
-                  <p className="text-sm text-muted">{c.blurb}</p>
+                  <p className="text-sm text-muted">{t(c.blurb)}</p>
                 </div>
                 <button type="button" onClick={() => setCategory(c.id)} className="shrink-0 text-sm font-bold text-accent">
-                  See all
+                  {t('See all')}
                 </button>
               </div>
               <Grid recipes={byCategory(c.id)} />
@@ -112,10 +114,10 @@ export default function Catalog() {
       )}
 
       <div className="rounded-3xl border border-line bg-surface-2 p-5 text-center">
-        <p className="font-semibold">Want more ideas?</p>
+        <p className="font-semibold">{t('Want more ideas?')}</p>
         <p className="mb-3 text-sm text-muted">Browse community cake recipes from TheMealDB and save them for offline use.</p>
         <Link to="/explore" className={buttonClass('secondary', 'md')}>
-          <Globe className="size-5" aria-hidden /> Explore online recipes
+          <Globe className="size-5" aria-hidden /> {t('Explore online recipes')}
         </Link>
       </div>
     </div>
@@ -134,6 +136,7 @@ function Grid({ recipes }: { recipes: Recipe[] }) {
 
 /** Large featured banner for wedding, birthday and other ceremony cakes. */
 function CelebrationFeature({ onSeeAll }: { onSeeAll: () => void }) {
+  const t = useT();
   const cakes = byCategory('celebration');
   return (
     <section
@@ -143,15 +146,15 @@ function CelebrationFeature({ onSeeAll }: { onSeeAll: () => void }) {
       <div className="flex items-end justify-between gap-3">
         <div>
           <p className="flex items-center gap-1.5 text-sm font-bold tracking-wide text-accent uppercase">
-            <Sparkles className="size-4" aria-hidden /> Featured
+            <Sparkles className="size-4" aria-hidden /> {t('Featured')}
           </p>
           <h2 id="cat-celebration" className="font-display text-3xl font-extrabold">
-            Celebration & ceremony cakes
+            {t('Celebration & ceremony cakes')}
           </h2>
-          <p className="text-muted">Weddings, birthdays and holidays: showstoppers, guided step by step.</p>
+          <p className="text-muted">{t('Weddings, birthdays and holidays: showstoppers, guided step by step.')}</p>
         </div>
         <button type="button" onClick={onSeeAll} className="shrink-0 text-sm font-bold text-accent">
-          See all
+          {t('See all')}
         </button>
       </div>
       <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
@@ -166,7 +169,7 @@ function CelebrationFeature({ onSeeAll }: { onSeeAll: () => void }) {
                 <DifficultyBadge difficulty={r.difficulty} className="bg-white/90" />
                 <h3 className="mt-1.5 font-display text-xl leading-tight font-extrabold">{r.name}</h3>
                 <p className="text-sm opacity-90">
-                  Serves {r.servings} · {formatMinutes(r.prepMin + r.bakeMin)} hands-on & baking
+                  {t('Serves')} {r.servings} · {formatMinutes(r.prepMin + r.bakeMin)}
                 </p>
               </div>
             </Link>

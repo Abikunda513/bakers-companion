@@ -63,11 +63,35 @@ export function trimNumber(n: number, digits = 1): string {
   return String(Number(n.toFixed(digits)));
 }
 
+/** App language: English or Kinyarwanda. */
+export type Lang = 'en' | 'rw';
+
+type Unit = 'cup' | 'tbsp' | 'tsp';
+const UNIT_WORDS: Record<Lang, Record<Unit, [one: string, many: string]>> = {
+  en: { cup: ['cup', 'cups'], tbsp: ['tbsp', 'tbsp'], tsp: ['tsp', 'tsp'] },
+  // igikombe = cup; ikiyiko kinini = big spoon (tablespoon); ikiyiko gito = small spoon (teaspoon)
+  rw: {
+    cup: ['igikombe', 'ibikombe'],
+    tbsp: ['ikiyiko kinini', 'ibiyiko binini'],
+    tsp: ['ikiyiko gito', 'ibiyiko bito'],
+  },
+};
+
+/** "2 cups" in English, "ibikombe 2" in Kinyarwanda (the noun comes first). */
+function unitText(num: string, value: number, unit: Unit, lang: Lang): string {
+  const [one, many] = UNIT_WORDS[lang][unit];
+  const word = value > 1 ? many : one;
+  return lang === 'rw' ? `${word} ${num}` : `${num} ${word}`;
+}
+
+export const PINCH: Record<Lang, string> = { en: 'pinch', rw: 'akantu gato' };
+
 /**
- * Format a US-cup volume. Uses cups (with a tbsp remainder for precision)
- * down to ¼ cup, then tablespoons, then teaspoons.
+ * Format a US-cup volume as you'd measure it in a kitchen: cups (with a
+ * tablespoon remainder) down to ¼ cup, then tablespoons (with a teaspoon
+ * remainder), then teaspoons.
  */
-export function formatVolume(cups: number): string {
+export function formatVolume(cups: number, lang: Lang = 'en'): string {
   if (cups <= 0) return '0';
   if (cups >= 0.22) {
     const tol = 1 / 32;
@@ -77,14 +101,24 @@ export function formatVolume(cups: number): string {
     for (const f of CUP_FRACTIONS) if (f[0] <= frac + tol) base = f;
     const remTbsp = Math.max(0, Math.round((frac - base[0]) * TBSP_PER_CUP));
     const cupText = `${whole || ''}${base[1]}` || '0';
-    const unit = whole + base[0] > 1 ? 'cups' : 'cup';
-    return remTbsp ? `${cupText} ${unit} + ${remTbsp} tbsp` : `${cupText} ${unit}`;
+    const cupPart = unitText(cupText, whole + base[0], 'cup', lang);
+    return remTbsp ? `${cupPart} + ${unitText(String(remTbsp), remTbsp, 'tbsp', lang)}` : cupPart;
   }
   const tbsp = cups * TBSP_PER_CUP;
-  if (tbsp >= 1) return `${toFraction(tbsp, HALVES)} tbsp`;
+  if (tbsp >= 1) {
+    // Whole tablespoons, a clean half, or tablespoons plus teaspoons.
+    const half = Math.round(tbsp * 2) / 2;
+    if (Math.abs(tbsp - half) < 0.06) return unitText(toFraction(half, HALVES), half, 'tbsp', lang);
+    const whole = Math.floor(tbsp);
+    const remTsp = (tbsp - whole) * 3;
+    const remText = toFraction(remTsp);
+    if (remText === '0') return unitText(String(whole), whole, 'tbsp', lang);
+    if (remText === '3') return unitText(String(whole + 1), whole + 1, 'tbsp', lang);
+    return `${unitText(String(whole), whole, 'tbsp', lang)} + ${unitText(remText, remTsp, 'tsp', lang)}`;
+  }
   const tsp = cups * TSP_PER_CUP;
-  if (tsp < 1 / 16) return 'pinch';
-  return `${toFraction(tsp)} tsp`;
+  if (tsp < 1 / 16) return PINCH[lang];
+  return unitText(toFraction(tsp), tsp, 'tsp', lang);
 }
 
 export function formatGrams(g: number): string {
@@ -113,13 +147,29 @@ function countLabel(n: number, each: { label: string; plural: string }): string 
   return Math.round(n * 2) / 2 > 1 ? each.plural : each.label;
 }
 
+/** "4 large eggs" in English, "amagi 4" in Kinyarwanda. */
+function countText(n: number, each: { label: string; plural: string; rw?: [string, string] }, lang: Lang): string {
+  const num = formatCount(n);
+  if (lang === 'rw' && each.rw) return `${Math.round(n * 2) / 2 > 1 ? each.rw[1] : each.rw[0]} ${num}`;
+  return `${num} ${countLabel(n, each)}`;
+}
+
 export interface AmountText {
   main: string;
   sub?: string;
 }
 
-/** Format an ingredient amount (grams) for the chosen measuring system. */
-export function formatAmount(item: string, g: number, measure: Measure): AmountText {
+const HALF_EGG: Record<Lang, string> = {
+  en: 'beat the last one and use half',
+  rw: 'kubita irya nyuma ukoreshe igice',
+};
+
+/**
+ * Format an ingredient amount (grams) for the chosen measuring system.
+ * "cups" mode is the kitchen view: cups for bigger amounts, tablespoons or
+ * teaspoons for small ones, counts for eggs, with grams as a small note.
+ */
+export function formatAmount(item: string, g: number, measure: Measure, lang: Lang = 'en'): AmountText {
   const info = INGREDIENTS[item];
   const weight = measure === 'ounces' ? formatOunces(g) : formatGrams(g);
   if (!info) return { main: weight };
@@ -127,14 +177,15 @@ export function formatAmount(item: string, g: number, measure: Measure): AmountT
   // Eggs & co: the count is what you reach for.
   if (info.each?.primary) {
     const n = g / info.each.g;
-    const label = countLabel(n, info.each);
     const half = Math.abs(n * 2 - Math.round(n * 2)) < 0.05 && Math.round(n * 2) % 2 === 1;
-    const sub = half ? `${weight} · beat the last one and use half` : weight;
-    return { main: `${formatCount(n)} ${label}`, sub };
+    const sub = half ? `${weight} · ${HALF_EGG[lang]}` : weight;
+    return { main: countText(n, info.each, lang), sub };
   }
 
-  const volume = info.gPerCup ? formatVolume(g / info.gPerCup) : undefined;
-  const hint = info.each ? `≈ ${formatCount(g / info.each.g)} ${countLabel(g / info.each.g, info.each)}` : undefined;
+  const volume = info.gPerCup ? formatVolume(g / info.gPerCup, lang) : undefined;
+  // Count hints ("≈ 2 sticks") only where the unit has a word in the chosen language.
+  const hint =
+    info.each && (lang === 'en' || info.each.rw) ? `≈ ${countText(g / info.each.g, info.each, lang)}` : undefined;
 
   let main: string;
   let sub: string | undefined;
@@ -142,6 +193,10 @@ export function formatAmount(item: string, g: number, measure: Measure): AmountT
     main = formatGrams(g);
     sub = volume;
   } else if (measure === 'cups') {
+    // Things bought in packs (cream cheese blocks, chocolate bars) read best as a count.
+    if (info.each && info.countInKitchen) {
+      return { main: countText(g / info.each.g, info.each, lang), sub: formatGrams(g) };
+    }
     main = volume ?? formatOunces(g);
     sub = volume ? formatGrams(g) : undefined;
   } else if (info.spoons && volume) {

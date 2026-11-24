@@ -4,6 +4,8 @@
 // The video makers' methods may differ slightly from our recipes: follow the
 // amounts written in the app.
 
+import { RW_VIDEOS } from './videos-rw';
+
 export interface Video {
   id: string;
   youtubeId: string;
@@ -13,9 +15,13 @@ export interface Video {
   length: string;
   /** Technique clip (vs. a full recipe walkthrough). */
   technique: boolean;
+  /** Spoken language; English when absent. */
+  lang?: 'rw';
+  /** Short note shown under the video (e.g. "baked on a charcoal stove"). */
+  note?: string;
 }
 
-export const VIDEOS: Record<string, Video> = {
+const EN_VIDEOS: Record<string, Video> = {
   "victoria-sponge": {
     "id": "victoria-sponge",
     "youtubeId": "UTi1n-TM53c",
@@ -345,3 +351,6 @@ export const VIDEOS: Record<string, Video> = {
     "technique": true
   }
 };
+
+/** Every guide video: English walkthroughs and technique clips plus Kinyarwanda videos. */
+export const VIDEOS: Record<string, Video> = { ...EN_VIDEOS, ...RW_VIDEOS };

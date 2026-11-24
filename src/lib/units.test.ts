@@ -67,6 +67,41 @@ describe('formatAmount', () => {
   });
 });
 
+describe('kitchen measures (cups & spoons)', () => {
+  it('uses cups for bigger amounts and spoons for small ones', () => {
+    expect(formatAmount('flour-ap', 240, 'cups').main).toBe('2 cups');
+    expect(formatAmount('baking-powder', 8, 'cups').main).toBe('2 tsp');
+    expect(formatAmount('baking-powder', 12, 'cups').main).toBe('1 tbsp');
+    expect(formatAmount('salt', 3, 'cups').main).toBe('½ tsp');
+    expect(formatAmount('milk', 30, 'cups').main).toBe('2 tbsp');
+    expect(formatAmount('egg', 100, 'cups').main).toBe('2 large eggs');
+  });
+  it('adds teaspoons to tablespoons instead of rounding them away', () => {
+    // 4 tsp = 1 tbsp + 1 tsp
+    expect(formatVolume(4 / 48)).toBe('1 tbsp + 1 tsp');
+    expect(formatVolume(1.5 / 16)).toBe('1½ tbsp');
+  });
+  it('counts cream cheese blocks rather than cups', () => {
+    expect(formatAmount('cream-cheese', 904, 'cups').main).toBe('4 8-oz blocks');
+  });
+  it('shows grams small underneath', () => {
+    expect(formatAmount('sugar', 200, 'cups').sub).toBe('200 g');
+  });
+});
+
+describe('Kinyarwanda units', () => {
+  it('puts the unit word first', () => {
+    expect(formatVolume(2, 'rw')).toBe('ibikombe 2');
+    expect(formatVolume(0.5, 'rw')).toBe('igikombe ½');
+    expect(formatVolume(1 / 48, 'rw')).toBe('ikiyiko gito 1');
+    expect(formatVolume(2 / 16, 'rw')).toBe('ibiyiko binini 2');
+  });
+  it('counts eggs in Kinyarwanda', () => {
+    expect(formatAmount('egg', 200, 'cups', 'rw').main).toBe('amagi 4');
+    expect(formatAmount('egg', 50, 'cups', 'rw').main).toBe('igi 1');
+  });
+});
+
 describe('allMeasures', () => {
   it('shows a spoon-sized amount in every unit with a tsp = tbsp equivalence', () => {
     const m = allMeasures('baking-powder', 8); // 2 tsp

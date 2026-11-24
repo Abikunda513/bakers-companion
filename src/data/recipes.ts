@@ -7,7 +7,7 @@
 import type { Recipe } from '../types';
 import { VISUALS } from './visuals';
 import { VIDEOS } from './videos';
-import { STEP_VIDEOS } from './videoGuide';
+import { RW_RECIPE_VIDEOS, STEP_VIDEOS } from './videoGuide';
 import { CELEBRATION_RECIPES } from './recipes-celebration';
 import { MUFFIN_RECIPES } from './recipes-muffins';
 import { BREAD_RECIPES } from './recipes-breads';
@@ -1062,6 +1062,7 @@ export const RECIPES: Recipe[] = [
 // Layer on the visual guide (reference photos, "look for" cues and videos).
 for (const recipe of RECIPES) {
   if (VIDEOS[recipe.id]) recipe.video ??= recipe.id;
+  recipe.videoRw ??= RW_RECIPE_VIDEOS[recipe.id];
   const stepVideos = STEP_VIDEOS[recipe.id] ?? {};
   for (const step of recipe.steps) step.video ??= stepVideos[step.title];
   const v = VISUALS[recipe.id];

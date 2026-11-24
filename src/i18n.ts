@@ -1,0 +1,195 @@
+// Kinyarwanda wording for the app's buttons, headings and labels.
+// Usage: const t = useT(); t('Start baking') → "Tangira guteka" when the
+// language is Kinyarwanda. Anything not in the table stays in English, so
+// partial translation is safe. Use {n} placeholders for numbers.
+//
+// Written for everyday Rwandan kitchen use; a native speaker should review.
+
+import { useCallback } from 'react';
+import { useStore } from './store/useStore';
+import type { Lang } from './lib/units';
+
+const RW: Record<string, string> = {
+  // Navigation & shell
+  Cakes: 'Keke',
+  Favorites: 'Ibyo nkunda',
+  Shopping: 'Guhaha',
+  Tools: 'Ibikoresho',
+  Settings: 'Igenamiterere',
+  Offline: 'Nta interineti',
+
+  // Catalog
+  'What are we baking today?': 'Uyu munsi turateka iki?',
+  'Celebration cakes, everyday cakes, muffins, breads and cookies. Every step, timer and measurement is guided.':
+    "Keke z'ibirori, keke za buri munsi, muffins, imigati na biscuits. Intambwe zose, igihe n'ibipimo byose biraguyobora.",
+  'Search: wedding, chocolate, bread, cookies…': 'Shakisha: ubukwe, shokola, umugati, biscuit…',
+  Everything: 'Byose',
+  'Any level': 'Urwego urwo ari rwo rwose',
+  Easy: 'Byoroshye',
+  Medium: 'Biringaniye',
+  Challenging: 'Bikomeye',
+  Featured: 'Byatoranyijwe',
+  'Celebration & ceremony cakes': "Keke z'ibirori n'imihango",
+  'Weddings, birthdays and holidays: showstoppers, guided step by step.':
+    "Ubukwe, isabukuru n'iminsi mikuru: keke nziza, ziyoborwa intambwe ku yindi.",
+  'See all': 'Reba byose',
+  'Celebration & ceremony': "Ibirori n'imihango",
+  'Everyday cakes': 'Keke za buri munsi',
+  'Muffins & cupcakes': 'Muffins na cupcakes',
+  Breads: 'Imigati',
+  'Cookies & biscuits': 'Biscuits na cookies',
+  'Nothing matches': 'Nta kibonetse',
+  'Try another search or clear the filters.': 'Gerageza irindi jambo cyangwa ukureho amahitamo.',
+  Serves: 'Abantu',
+  Makes: 'Bivamo',
+  Celebration: 'Ibirori',
+  Sponge: 'Eponje (sponge)',
+  Layer: "Keke y'ibice",
+  'Loaf & snack': 'Keke ndende',
+  Bread: 'Umugati',
+  'Sponges, chiffons, pound cakes, layer cakes and cheesecakes.':
+    "Eponje, chiffon, pound cake, keke z'ibice na cheesecake.",
+  'Quick to mix, baked in a muffin tin. Perfect for beginners.':
+    "Byoroshye kuvanga, bitekerwa muri moule ya muffins. Ni byiza ku batangiye.",
+  'Yeasted loaves and rolls, plus quick breads with no waiting.':
+    "Imigati ikoresha levire, n'imigati yihuse idasaba gutegereza.",
+  'Crisp biscuits and chewy cookies, ready in under an hour.':
+    'Biscuits zikakaye na cookies zoroshye, zirangira mu isaha imwe.',
+  'Wedding, birthday and ceremony cakes: tiered, filled and decorated to impress.':
+    "Keke z'ubukwe, isabukuru n'imihango: z'amagorofa, zuzuye kandi zitatswe neza.",
+  'Want more ideas?': 'Urashaka ibindi bitekerezo?',
+  'Explore online recipes': 'Shakisha ku interineti',
+
+  // Recipe page
+  Back: 'Subira inyuma',
+  'Your goal: ': 'Intego yawe: ',
+  Prep: 'Gutegura',
+  Bake: 'Kotsa',
+  Oven: 'Ifuru',
+  'Start baking': 'Tangira guteka',
+  'Resume at step {n}': 'Komeza ku ntambwe ya {n}',
+  'Start over': 'Ongera utangire',
+  'Total time including cooling: {time}': "Igihe cyose harimo no gukonjesha: {time}",
+  Pan: 'Moule',
+  'Watch how it’s made': 'Reba uko bikorwa',
+  'Video guide': 'Video ikuyobora',
+  'Video in Kinyarwanda': 'Video mu Kinyarwanda',
+  'Video by its creator on YouTube. Their method may differ slightly, so follow the amounts in this app.':
+    "Video yakozwe na nyirayo kuri YouTube. Uburyo bwe bushobora gutandukana gato, kurikiza ibipimo biri muri iyi porogaramu.",
+  Ingredients: 'Ibikenerwa',
+  'Tick what you already have in your pantry.': 'Hitamo ibyo usanzwe ufite mu rugo.',
+  '{n} items to buy': 'Ibintu {n} byo kugura',
+  'You have everything. Ready to bake!': 'Ufite byose. Witeguye guteka!',
+  'I have it all': 'Mfite byose',
+  'Add to shopping list': 'Shyira ku rutonde rwo guhaha',
+  'Update shopping list': 'Vugurura urutonde rwo guhaha',
+  'On shopping list': 'Biri ku rutonde',
+  Equipment: 'Ibikoresho',
+  'Step by step': 'Intambwe ku yindi',
+  'Step {n}': 'Intambwe ya {n}',
+  'Into the oven': 'Shyira mu ifuru',
+  'It goes into the oven here, at {temp}.': 'Aha ni ho ushyira mu ifuru, kuri {temp}.',
+  'Before the oven: {n} steps': 'Mbere yo gushyira mu ifuru: intambwe {n}',
+  'After the oven': 'Nyuma yo kuvana mu ifuru',
+  'Add:': 'Shyiramo:',
+  'Technique video in Baking Mode': 'Video y’uburyo iri muri Baking Mode',
+  'Open Baking Mode': 'Fungura Baking Mode',
+  'Resume Baking Mode': 'Komeza Baking Mode',
+  'Your bakes': 'Ibyo watetse',
+
+  // Scaling
+  'Scale recipe': 'Hindura ingano',
+  Multiply: 'Gukuba',
+  'Change pan': 'Hindura moule',
+  'Fine-tune': 'Hindura gato',
+  'Your pan': 'Moule yawe',
+
+  // Units
+  'Cups & spoons': 'Ibikombe n’ibiyiko',
+  Grams: 'Garama',
+  Ounces: 'Ounces',
+  'All units': 'Ibipimo byose',
+
+  // Baking mode
+  'Exit Baking Mode': 'Sohoka muri Baking Mode',
+  'Step {n} of {total}': 'Intambwe {n}/{total}',
+  '{n} steps until the oven': 'Intambwe {n} mbere y’ifuru',
+  '1 step until the oven': 'Intambwe 1 mbere y’ifuru',
+  'Next: into the oven': 'Ikurikira: gushyira mu ifuru',
+  'In the oven now': 'Biri mu ifuru',
+  'Out of the oven': 'Byavuye mu ifuru',
+  'You’ll need': 'Ibyo ukeneye',
+  'Next step': 'Intambwe ikurikira',
+  Finish: 'Soza',
+  'Screen stays on': 'Ecran ntizima',
+  'Screen may sleep': 'Ecran ishobora kuzima',
+  'Watch the video guide': 'Reba video ikuyobora',
+  'Back to recipe': 'Subira ku buryo bwo guteka',
+  'Bake something else': 'Teka ikindi',
+  '{name} complete!': '{name} yarangiye!',
+  'Scaled recipe: bake times may differ. Check with a skewer.':
+    'Wahinduye ingano: igihe cyo kotsa gishobora guhinduka. Suzuma ukoresheje agati.',
+  'Oven {temp}': 'Ifuru {temp}',
+  'Tick each one as you measure it out.': 'Hitamo buri kimwe uko ugipimye.',
+  'Close ingredients': 'Funga ibikenerwa',
+  'Close video': 'Funga video',
+
+  // Timers
+  'Done!': 'Byarangiye!',
+  Pause: 'Hagarika',
+  Resume: 'Komeza',
+  Restart: 'Ongera utangire',
+  'Add 1 minute': 'Ongeraho umunota 1',
+  'Remove timer': 'Kuraho igihe',
+  Dismiss: 'Bireke',
+
+  // Compare & photos
+  Compare: 'Gereranya',
+  'Your progress': 'Aho ugeze',
+  'Side by side': 'Bishyire iruhande',
+  'Aim for': 'Icyo ugamije',
+  Yours: 'Icyawe',
+  'Snap yours': 'Fata ifoto',
+  'to compare': 'ugereranye',
+  Retake: 'Ongera ufotore',
+  'Look for: ': 'Reba ko: ',
+
+  // Video player
+  'Watch the technique': 'Reba uko bikorwa',
+  'Videos need internet': 'Video zisaba interineti',
+  'on YouTube': 'kuri YouTube',
+
+  // Shopping
+  'Shopping list': 'Urutonde rwo guhaha',
+  'Your list is empty': 'Urutonde rwawe ntirurimo ikintu',
+  '{n} items left to buy': 'Ibintu {n} bisigaye kugura',
+  'All done!': 'Byose byarangiye!',
+  'Share list': 'Sangiza urutonde',
+  'Untick all': 'Kuraho amahitamo yose',
+  'Clear list': 'Siba urutonde',
+
+  // Settings
+  Language: 'Ururimi',
+  Units: 'Ibipimo',
+  'Measure ingredients in': 'Pima ibikenerwa mu',
+  Temperature: 'Ubushyuhe',
+  Theme: 'Isura',
+  'Text size': 'Ingano y’inyuguti',
+};
+
+/** Translate an English UI string for the given language. */
+export function translate(lang: Lang, text: string, vars?: Record<string, string | number>): string {
+  let out = lang === 'rw' ? (RW[text] ?? text) : text;
+  if (vars) for (const [k, v] of Object.entries(vars)) out = out.replaceAll(`{${k}}`, String(v));
+  return out;
+}
+
+/** Hook returning a translator bound to the current language. */
+export function useT() {
+  const lang = useStore((s) => s.settings.lang);
+  return useCallback((text: string, vars?: Record<string, string | number>) => translate(lang, text, vars), [lang]);
+}
+
+export function useLang(): Lang {
+  return useStore((s) => s.settings.lang);
+}

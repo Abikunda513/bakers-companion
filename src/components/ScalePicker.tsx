@@ -5,10 +5,12 @@ import { useStore } from '../store/useStore';
 import type { Recipe } from '../types';
 import { PanSelect } from './PanSelect';
 import { Card, Chip, Segmented, Stepper } from './ui';
+import { useT } from '../i18n';
 
 const QUICK = [0.5, 1, 1.5, 2, 3];
 
 export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: Scale; factor: number }) {
+  const t = useT();
   const setScale = useStore((s) => s.setScale);
   const length = useStore((s) => s.settings.length);
   const note = bakeTimeNote(recipe, scale);
@@ -18,7 +20,7 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
   return (
     <Card>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="font-display text-xl font-bold">Scale recipe</h2>
+        <h2 className="font-display text-xl font-bold">{t('Scale recipe')}</h2>
         <span className="rounded-full bg-accent-soft px-3 py-1 text-lg font-bold text-accent tabular-nums">
           ×{formatFactor(factor)}
         </span>
@@ -26,7 +28,7 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
 
       {recipe.makes && (
         <p className="mb-3 text-sm font-semibold">
-          Makes {Math.max(1, Math.round(recipe.makes.count * factor))} {recipe.makes.label}
+          {t('Makes')} {Math.max(1, Math.round(recipe.makes.count * factor))} {recipe.makes.label}
         </p>
       )}
 
@@ -36,8 +38,8 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
         className="mb-4 w-full"
         value={scale.mode}
         options={[
-          { value: 'factor', label: 'Multiply' },
-          { value: 'pan', label: 'Change pan' },
+          { value: 'factor', label: t('Multiply') },
+          { value: 'pan', label: t('Change pan') },
         ]}
         onChange={(mode) =>
           setScale(
@@ -60,7 +62,7 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
             ))}
           </div>
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm text-muted">Fine-tune</span>
+            <span className="text-sm text-muted">{t('Fine-tune')}</span>
             <Stepper
               label="multiplier"
               value={scale.factor}
@@ -79,7 +81,7 @@ export function ScalePicker({ recipe, scale, factor }: { recipe: Recipe; scale: 
             <div className="flex-1">
               <PanSelect
                 id={`pan-${recipe.id}`}
-                label="Your pan"
+                label={t('Your pan')}
                 value={scale.panId}
                 onChange={(panId) => setScale(recipe.id, { ...scale, panId })}
               />

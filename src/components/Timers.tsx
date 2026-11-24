@@ -7,6 +7,7 @@ import { buzz, chime, notify } from '../lib/alarm';
 import { useNow, useWakeLock } from '../lib/hooks';
 import { formatClock } from '../lib/time';
 import { cn } from './ui';
+import { useT } from '../i18n';
 
 /**
  * Mounted once at the app root. Checks running timers (by absolute end time),
@@ -60,6 +61,7 @@ export function TimerWatcher() {
 }
 
 function TimerChip({ timer, now }: { timer: Timer; now: number }) {
+  const t = useT();
   const { pauseTimer, resumeTimer, restartTimer, addTime, removeTimer } = useStore.getState();
   const remaining = timerRemaining(timer, now);
   const done = timer.status === 'done';
@@ -86,7 +88,7 @@ function TimerChip({ timer, now }: { timer: Timer; now: number }) {
         <div className="flex items-center gap-1 text-2xl font-bold tabular-nums">
           {done ? (
             <>
-              <BellRing className="size-5" /> Done!
+              <BellRing className="size-5" /> {t('Done!')}
             </>
           ) : (
             formatClock(remaining)
@@ -95,25 +97,25 @@ function TimerChip({ timer, now }: { timer: Timer; now: number }) {
       </div>
       <div className="relative flex items-center">
         {timer.status === 'running' && (
-          <ChipButton label="Pause" onClick={() => pauseTimer(timer.id)}>
+          <ChipButton label={t('Pause')} onClick={() => pauseTimer(timer.id)}>
             <Pause className="size-5" />
           </ChipButton>
         )}
         {timer.status === 'paused' && (
-          <ChipButton label="Resume" onClick={() => resumeTimer(timer.id)}>
+          <ChipButton label={t('Resume')} onClick={() => resumeTimer(timer.id)}>
             <Play className="size-5" />
           </ChipButton>
         )}
         {done ? (
-          <ChipButton label="Restart" onClick={() => restartTimer(timer.id)}>
+          <ChipButton label={t('Restart')} onClick={() => restartTimer(timer.id)}>
             <RotateCcw className="size-5" />
           </ChipButton>
         ) : null}
-        <ChipButton label="Add 1 minute" onClick={() => addTime(timer.id, 60_000)}>
+        <ChipButton label={t('Add 1 minute')} onClick={() => addTime(timer.id, 60_000)}>
           <Plus className="size-4" />
           <span className="text-xs font-bold">1m</span>
         </ChipButton>
-        <ChipButton label={done ? 'Dismiss' : 'Remove timer'} onClick={() => removeTimer(timer.id)}>
+        <ChipButton label={done ? t('Dismiss') : t('Remove timer')} onClick={() => removeTimer(timer.id)}>
           <X className="size-5" />
         </ChipButton>
       </div>

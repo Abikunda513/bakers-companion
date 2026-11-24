@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { Calculator, CakeSlice, Heart, Settings, ShoppingBasket, WifiOff } from 'lucide-react';
 import { useOnline } from '../lib/hooks';
+import { useT } from '../i18n';
 import { useStore } from '../store/useStore';
 import { TimerDock } from './Timers';
 import { cn } from './ui';
@@ -16,6 +17,7 @@ const NAV = [
 
 /** App shell: header, page content, floating timers and bottom tab bar. */
 export function Layout() {
+  const t = useT();
   const online = useOnline();
   const shoppingCount = useStore((s) => s.shopping.length);
   const { pathname } = useLocation();
@@ -37,7 +39,7 @@ export function Layout() {
           </Link>
           {!online && (
             <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-bold text-muted">
-              <WifiOff className="size-3.5" aria-hidden /> Offline
+              <WifiOff className="size-3.5" aria-hidden /> {t('Offline')}
             </span>
           )}
         </div>
@@ -64,7 +66,7 @@ export function Layout() {
                   }
                 >
                   <Icon className="size-6" aria-hidden />
-                  {label}
+                  {t(label)}
                   {to === '/shopping' && shoppingCount > 0 && (
                     <span className="absolute top-2 right-[calc(50%-1.25rem)] min-w-5 rounded-full bg-accent px-1 text-center text-[0.7rem] leading-5 font-bold text-accent-ink">
                       {shoppingCount}

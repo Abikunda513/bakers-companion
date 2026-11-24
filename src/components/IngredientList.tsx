@@ -1,4 +1,5 @@
-import { INGREDIENTS } from '../data/ingredients';
+import { INGREDIENTS, ingredientLabel } from '../data/ingredients';
+import { useLang } from '../i18n';
 import { ingredientId } from '../data/recipes';
 import { scaleGrams } from '../lib/scale';
 import { formatAmount, type Measure } from '../lib/units';
@@ -30,25 +31,32 @@ export function IngredientRow({
   large?: boolean;
 }) {
   const g = scaleGrams(ing.g, factor);
-  const amount = formatAmount(ing.item, g, measure);
+  const lang = useLang();
+  const amount = formatAmount(ing.item, g, measure, lang);
   const showAll = useStore((s) => s.settings.showAllUnits);
+  const englishName = ingredientName(ing);
+  const name = ingredientLabel(ing.item, lang);
   // With every unit shown below, only keep the sub-line when it carries advice (e.g. half an egg).
   const sub = showAll ? (amount.sub?.includes('half') ? amount.sub.split(' · ').pop() : undefined) : amount.sub;
   return (
     <li className={cn('py-3', checked && onToggle && 'opacity-60')}>
       <div className="flex items-center gap-3">
         {onToggle && (
-          <CheckBox checked={!!checked} onChange={onToggle} label={`${checkLabel ?? 'Check'}: ${ingredientName(ing)}`} />
+          <CheckBox checked={!!checked} onChange={onToggle} label={`${checkLabel ?? 'Check'}: ${name}`} />
         )}
         <div className="min-w-0 flex-1">
           <div className={cn('font-semibold', large ? 'text-xl' : 'text-base')}>
-            {ingredientName(ing)}
-            {ing.optional && <span className="ml-1 text-sm font-normal text-muted">(optional)</span>}
+            {name}
+            {ing.optional && (
+              <span className="ml-1 text-sm font-normal text-muted">{lang === 'rw' ? '(si ngombwa)' : '(optional)'}</span>
+            )}
           </div>
+          {name !== englishName && <div className="text-xs text-muted">{englishName}</div>}
           {ing.note && <div className={cn('text-muted', large ? 'text-base' : 'text-sm')}>{ing.note}</div>}
         </div>
-        <div className="text-right">
-          <div className={cn('font-bold tabular-nums', large ? 'text-2xl' : 'text-lg')}>{amount.main}</div>
+        {/* Capped width so long amounts ("igikombe ¾ + ibiyiko binini 2") wrap instead of overlapping the name. */}
+        <div className="max-w-[55%] shrink-0 text-right">
+          <div className={cn('leading-tight font-bold tabular-nums', large ? 'text-2xl' : 'text-lg')}>{amount.main}</div>
           {sub && <div className={cn('text-muted', large ? 'text-sm' : 'text-xs')}>{sub}</div>}
         </div>
       </div>

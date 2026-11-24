@@ -3,6 +3,31 @@
 // VIDEOS has an entry with the recipe's id. Steps are matched by title; a
 // test checks every title and video id exists.
 
+/**
+ * Kinyarwanda videos per recipe (ids in src/data/videos-rw.ts). Only recipes
+ * with a reasonably close Kinyarwanda video are listed; the rest show the
+ * English video only.
+ */
+export const RW_RECIPE_VIDEOS: Record<string, string> = {
+  'victoria-sponge': 'rw-sponge',
+  genoise: 'rw-sponge',
+  'butter-pound-cake': 'rw-cake-home',
+  'lemon-drizzle': 'rw-cake-home',
+  'banana-snack-cake': 'rw-cake-home',
+  'wedding-cake': 'rw-wedding',
+  'birthday-cake': 'rw-cake-decorated',
+  'carrot-cake': 'rw-carrot',
+  'white-sandwich-loaf': 'rw-bread-oven',
+  'dinner-rolls': 'rw-soft-bread',
+  'vanilla-cupcakes': 'rw-cupcakes',
+  'blueberry-muffins': 'rw-muffins',
+  'chocolate-chip-muffins': 'rw-muffins',
+  shortbread: 'rw-biscuits',
+  'ginger-biscuits': 'rw-biscuits',
+  'chocolate-chip-cookies': 'rw-cookies',
+  'oatmeal-raisin-cookies': 'rw-cookies',
+};
+
 export const STEP_VIDEOS: Record<string, Record<string, string>> = {
   'victoria-sponge': {
     'Get ready': 'line-tin',

@@ -82,6 +82,8 @@ export interface Recipe {
   look?: string;
   /** Guide video id (src/data/videos.ts). */
   video?: string;
+  /** Kinyarwanda guide video id, when one exists. */
+  videoRw?: string;
   servings: number;
   /** For things counted rather than sliced: "Makes 12 muffins". */
   makes?: { count: number; label: string };

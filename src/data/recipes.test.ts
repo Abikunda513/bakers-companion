@@ -6,7 +6,8 @@ import { getPan } from './pans';
 import { PHOTOS } from './photos';
 import { VISUALS } from './visuals';
 import { VIDEOS } from './videos';
-import { STEP_VIDEOS } from './videoGuide';
+import { RW_RECIPE_VIDEOS, STEP_VIDEOS } from './videoGuide';
+import { ovenStepIndex } from '../lib/phases';
 
 describe('recipe dataset', () => {
   it('has unique recipe ids', () => {
@@ -33,6 +34,28 @@ describe('recipe dataset', () => {
         expect(VIDEOS[video], `${id}: unknown video ${video}`).toBeDefined();
       }
     }
+  });
+
+  it('every ingredient has a Kinyarwanda name', () => {
+    for (const [key, info] of Object.entries(INGREDIENTS)) expect(info.rw, `${key} has no Kinyarwanda name`).toBeTruthy();
+  });
+
+  it('Kinyarwanda videos exist and are marked as Kinyarwanda', () => {
+    for (const [recipeId, videoId] of Object.entries(RW_RECIPE_VIDEOS)) {
+      expect(RECIPES.some((r) => r.id === recipeId), `unknown recipe ${recipeId}`).toBe(true);
+      expect(VIDEOS[videoId]?.lang, `${videoId} missing or not Kinyarwanda`).toBe('rw');
+    }
+  });
+
+  it('every recipe has a clear "into the oven" step', () => {
+    for (const recipe of RECIPES) {
+      const i = ovenStepIndex(recipe);
+      expect(i, `${recipe.id} has no bake step`).toBeGreaterThanOrEqual(0);
+      expect(recipe.steps[i].timers?.some((t) => t.kind === 'bake')).toBe(true);
+    }
+    // The cheesecake's main bake is the long one, not the 10-minute crust bake.
+    const ny = RECIPES.find((r) => r.id === 'new-york-cheesecake')!;
+    expect(ny.steps[ovenStepIndex(ny)].title).toBe('Bake low and slow');
   });
 
   it('every recipe has a walkthrough video with a valid YouTube id', () => {

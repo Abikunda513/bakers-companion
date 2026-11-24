@@ -6,9 +6,11 @@ import { useState } from 'react';
 import { CirclePlay, ExternalLink, Play, WifiOff } from 'lucide-react';
 import { VIDEOS } from '../data/videos';
 import { useOnline } from '../lib/hooks';
+import { useT } from '../i18n';
 import { cn } from './ui';
 
 export function VideoPlayer({ id, label, className }: { id: string; label?: string; className?: string }) {
+  const t = useT();
   const video = VIDEOS[id];
   const online = useOnline();
   const [playing, setPlaying] = useState(false);
@@ -47,7 +49,7 @@ export function VideoPlayer({ id, label, className }: { id: string; label?: stri
               </span>
             ) : (
               <span className="relative flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white">
-                <WifiOff className="size-4" aria-hidden /> Videos need internet
+                <WifiOff className="size-4" aria-hidden /> {t('Videos need internet')}
               </span>
             )}
             <span className="absolute right-2 bottom-2 rounded bg-black/75 px-1.5 py-0.5 text-xs font-bold text-white tabular-nums">
@@ -59,9 +61,19 @@ export function VideoPlayer({ id, label, className }: { id: string; label?: stri
       <figcaption className="flex items-start gap-2 p-3">
         <CirclePlay className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
         <div className="min-w-0 flex-1">
-          {label && <p className="text-xs font-bold tracking-wide text-accent uppercase">{label}</p>}
+          {label && (
+            <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-accent uppercase">
+              {label}
+              {video.lang === 'rw' && (
+                <span className="rounded bg-accent px-1.5 py-px text-[0.65rem] text-accent-ink normal-case">Ikinyarwanda</span>
+              )}
+            </p>
+          )}
           <p className="line-clamp-2 font-semibold">{video.title}</p>
-          <p className="text-sm text-muted">{video.channel} on YouTube</p>
+          <p className="text-sm text-muted">
+            {video.channel} {t('on YouTube')}
+          </p>
+          {video.note && <p className="mt-1 text-xs text-warn">{video.note}</p>}
         </div>
         <a
           href={watchUrl}
@@ -80,6 +92,7 @@ export function VideoPlayer({ id, label, className }: { id: string; label?: stri
 
 /** A collapsed "Watch: …" row that expands into the player. Used on steps. */
 export function StepVideo({ id, large }: { id: string; large?: boolean }) {
+  const t = useT();
   const video = VIDEOS[id];
   const [open, setOpen] = useState(false);
   if (!video) return null;
@@ -98,7 +111,7 @@ export function StepVideo({ id, large }: { id: string; large?: boolean }) {
         <Play className="absolute inset-0 m-auto size-6 fill-white text-white drop-shadow" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-bold tracking-wide text-accent uppercase">Watch the technique · {video.length}</span>
+        <span className="block text-xs font-bold tracking-wide text-accent uppercase">{t('Watch the technique')} · {video.length}</span>
         <span className="line-clamp-2 font-semibold">{video.title}</span>
       </span>
     </button>
