@@ -25,7 +25,7 @@ SOFTWARE.
 Third-party photographs
 
 The photographs in public/images/ are NOT covered by the MIT licence above.
-They come from Wikimedia Commons and remain under their own licences
-(CC0, public domain, CC BY or CC BY-SA). The author, licence and source page
+They come from Unsplash (Unsplash License) and Wikimedia Commons, and remain under their own licences
+(Unsplash License, CC0, public domain, CC BY or CC BY-SA). The author, licence and source page
 of each photo are listed in src/data/photos.ts and shown in the app under
 Settings → Photo credits. Each was cropped and resized for this project.

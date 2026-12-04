@@ -224,7 +224,7 @@ export default function Settings() {
       <Card>
         <SectionTitle>Photo credits</SectionTitle>
         <p className="mb-3 text-sm text-muted">
-          Reference photos come from Wikimedia Commons and are used under the licences shown. Each one was cropped and
+          Reference photos come from Unsplash and Wikimedia Commons and are used under the licences shown. Each one was cropped and
           resized for the app. Your own photos never leave this device.
         </p>
         <ul className="space-y-1.5 text-sm">

@@ -148,9 +148,9 @@ Add an object to `RECIPES` in `src/data/recipes.ts`:
 
 Reference photos live in `public/images/` as WebP in two sizes: `name.webp` (1200×900) and `name-sm.webp` (480×360). The small ones are precached so every recipe has pictures offline. The large ones are cached the first time they're shown, and Baking Mode prefetches a recipe's large photos when you open it.
 
-- `src/data/photos.ts` lists each photo with its author, licence and Wikimedia Commons source page. These details drive the credit line under each photo and the **Settings → Photo credits** list. Keep them accurate if you add photos: CC BY and CC BY-SA require attribution.
+- `src/data/photos.ts` lists each photo with its author, licence and source page. These details drive the credit line under each photo and the **Settings → Photo credits** list. Keep them accurate if you add photos: CC BY and CC BY-SA require attribution.
 - `src/data/visuals.ts` maps photos and "Look for" cues onto recipes and steps (matched by step title). Only attach a photo where it genuinely shows that step.
-- All current photos come from [Wikimedia Commons](https://commons.wikimedia.org) under CC0, public domain, CC BY or CC BY-SA. They were cropped to 4:3 and resized.
+- Most photos come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license) (free to use; photographers are credited anyway). A few technique shots come from [Wikimedia Commons](https://commons.wikimedia.org) under CC0, public domain, CC BY or CC BY-SA. All were cropped to 4:3 and resized. Photos from YouTube, Pinterest or social media are not used: their owners have not licensed them for reuse.
 
 Some steps have no matching openly licensed photo yet: whipped whites at stiff peaks, the genoise ribbon stage, the skewer test, upside-down cooling and the cheesecake water bath. Those steps still show their "Look for" cue and the "Snap yours" panel. Good candidates to add later are your own best bakes.
 

@@ -1,4 +1,4 @@
-// Real reference photos (bundled from Wikimedia Commons, see src/data/photos.ts)
+// Real reference photos (bundled from Unsplash and Wikimedia Commons, see src/data/photos.ts)
 // plus a full-screen viewer for comparing them with the baker's own photos.
 
 import { useEffect, useState, type ReactNode } from 'react';
