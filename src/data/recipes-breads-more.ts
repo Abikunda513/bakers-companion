@@ -475,7 +475,7 @@ export const MORE_BREAD_RECIPES: Recipe[] = [
     flavors: ['milk', 'soft', 'fluffy', 'japanese', 'bread'],
     color: ['#fff3dc', '#d79a4b'],
     photo: 'milk-bread',
-    look: 'Soft white slices that pull apart in feathery strands. The loaf in the photo is square with a flat top; yours will have three rounded humps.',
+    look: 'A tall, glossy golden loaf with rounded humps. Inside: soft, white and feathery when pulled apart.',
     servings: 12,
     makes: { count: 1, label: 'loaf' },
     prepMin: 40,

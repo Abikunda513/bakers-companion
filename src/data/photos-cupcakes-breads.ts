@@ -138,12 +138,12 @@ export const CUPCAKE_BREAD_PHOTOS: Record<string, Photo> = {
   "milk-bread": {
     "id": "milk-bread",
     "file": "milk-bread",
-    "alt": "Thick slices of soft white bread on a wooden board",
-    "author": "Charles Chen",
+    "alt": "Glossy golden loaf of soft white bread, sliced open",
+    "author": "Perry Stevens",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/w2ZFjDnUL3w",
-    "title": "Photo by Charles Chen on Unsplash",
+    "source": "https://unsplash.com/photos/vmW8plyvmaA",
+    "title": "Photo by Perry Stevens on Unsplash",
     "width": 1200,
     "height": 900
   },
