@@ -13,7 +13,7 @@ export function useApplySettings(): void {
     const apply = () => {
       const dark = theme === 'dark' || (theme === 'system' && mq.matches);
       document.documentElement.classList.toggle('dark', dark);
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#16110d' : '#fffaf3');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#17110c' : '#fbf6ef');
     };
     apply();
     try {

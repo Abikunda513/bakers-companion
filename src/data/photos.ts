@@ -21,9 +21,9 @@ export interface Photo {
 }
 
 const CAKE_PHOTOS: Record<string, Photo> = {
-  "angel-food": {
-    "id": "angel-food",
-    "file": "angel-food",
+  "tech-angel-food-baked": {
+    "id": "tech-angel-food-baked",
+    "file": "tech-angel-food-baked",
     "alt": "Tall pale angel food cake with a golden crust",
     "author": "boviate from Buffalo, NY, USA",
     "license": "CC BY-SA 2.0",

@@ -141,7 +141,7 @@ function CelebrationFeature({ onSeeAll }: { onSeeAll: () => void }) {
   return (
     <section
       aria-labelledby="cat-celebration"
-      className="-mx-4 space-y-4 bg-gradient-to-br from-accent-soft via-surface-2 to-bg px-4 py-6 sm:mx-0 sm:rounded-3xl sm:p-6"
+      className="-mx-4 space-y-4 bg-gradient-to-br from-caramel/30 via-accent-soft to-bg px-4 py-6 sm:mx-0 sm:rounded-3xl sm:p-6"
     >
       <div className="flex items-end justify-between gap-3">
         <div>

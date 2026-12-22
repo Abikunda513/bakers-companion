@@ -7,7 +7,7 @@
 **Bake cakes with confidence: step-by-step guidance, real photos to aim for, timers, scaling and unit conversion, all offline in your kitchen.**
 
 [![CI](https://github.com/Abikunda513/bakers-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/Abikunda513/bakers-companion/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-b4235a.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7a3e1d.svg)](LICENSE)
 ![PWA](https://img.shields.io/badge/PWA-offline%20ready-5a0fc8)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)

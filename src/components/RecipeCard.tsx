@@ -59,7 +59,7 @@ export function FavoriteButton({ id, name, className }: { id: string; name: stri
         className,
       )}
     >
-      <Heart className={cn('size-5', fav && 'fill-[#b4235a] text-[#b4235a]')} />
+      <Heart className={cn('size-5', fav && 'fill-[#7a3e1d] text-[#7a3e1d]')} />
     </button>
   );
 }

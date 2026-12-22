@@ -2,7 +2,7 @@
 // Run once after changing the icon:  npm run generate-pwa-assets
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
-const brand = '#b4235a';
+const brand = '#7a3e1d';
 
 export default defineConfig({
   headLinkOptions: { preset: '2023' },

@@ -125,7 +125,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
 
   'new-york-cheesecake': {
     photo: 'new-york-cheesecake',
-    look: 'A smooth, pale-golden top with no cracks, tall straight sides, and a dense, creamy, ivory filling on a firm crumb base.',
+    look: 'A smooth, pale-golden top with no cracks, tall straight sides, and a dense, creamy, ivory filling on a firm crumb base. The photo adds an optional cherry topping.',
     steps: {
       'Plan ahead': { look: 'Cream cheese soft enough to press easily with a finger.' },
       'Make the crust': {
@@ -138,7 +138,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
       'Add the eggs': { look: 'Silky and pourable with no bubbles on top.' },
       'Set up the water bath': { look: 'Foil-wrapped pan sitting in hot water that comes halfway up its sides.' },
       'Bake low and slow': {
-        photo: 'new-york-cheesecake',
+        photo: 'tech-cheesecake-set',
         look: 'Edges set and slightly puffed, centre wobbles like jelly. Little or no colour on top.',
       },
       'Cool in the oven': { look: 'Top smooth and pale, settling gently.' },
@@ -190,7 +190,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
 
   genoise: {
     photo: 'genoise',
-    look: 'An even golden top, flat or barely domed. Inside: a fine, light, evenly airy crumb.',
+    look: 'An even golden top, flat or barely domed. Inside: a fine, light, evenly airy crumb. The photo shows it filled with cream and strawberries.',
     steps: {
       'Get ready': { photo: 'tech-melted-butter', look: 'Pan lined, butter melted, water barely simmering.' },
       'Warm the eggs and sugar': { look: 'Warm and slightly foamy, with no sugar grains when rubbed between your fingers.' },
@@ -200,24 +200,24 @@ export const VISUALS: Record<string, RecipeVisuals> = {
         look: 'Still thick and voluminous, with no pockets of flour.',
       },
       'Fold in the butter': { look: 'Still light and thick, with no oily streaks.' },
-      Bake: { photo: 'genoise', look: 'Golden, springs back, shrinking slightly from the sides.' },
-      Cool: { photo: 'genoise', look: 'A flat, evenly golden cake.' },
+      Bake: { photo: 'tech-genoise-baked', look: 'Golden, springs back, shrinking slightly from the sides.' },
+      Cool: { photo: 'tech-genoise-baked', look: 'A flat, evenly golden cake.' },
       'Make the soaking syrup': { look: 'Clear syrup. Brushed layers glisten but are not soggy.' },
     },
   },
 
   'angel-food': {
     photo: 'angel-food',
-    look: 'Tall, with a light golden-brown crust and dry cracks on top. Inside: snowy white with a fine, springy, cotton-like crumb.',
+    look: 'Tall, with a light golden-brown crust and dry cracks on top. Inside: snowy white with a fine, springy, cotton-like crumb. The photo is a serving idea with strawberries; the baking steps show the cake itself.',
     steps: {
       'Get ready': { photo: 'tech-tube-pan', look: 'A spotless, dry, ungreased tube pan.' },
       'Sift flour and sugar': { photo: 'tech-sifting-flour', look: 'A fine, airy, lump-free powder.' },
       'Whip the whites': { look: 'Glossy and bright white, with soft peaks that curl over at the tip.' },
       'Fold in the flour': { look: 'Airy, no flour pockets, still very voluminous.' },
       'Fill the pan': { photo: 'tech-tube-pan-batter', look: 'Evenly filled with a smooth top.' },
-      Bake: { photo: 'angel-food', look: 'Golden top with cracks that look dry; springs back when touched.' },
+      Bake: { photo: 'tech-angel-food-baked', look: 'Golden top with cracks that look dry; springs back when touched.' },
       'Cool upside down': { look: 'Hanging upside down at full height.' },
-      Release: { photo: 'angel-food', look: 'Tall and white inside, with a delicate golden crust.' },
+      Release: { photo: 'tech-angel-food-baked', look: 'Tall and white inside, with a delicate golden crust.' },
     },
   },
 
@@ -298,7 +298,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
   },
   'birthday-cake': {
     photo: 'birthday-cake',
-    look: 'Fluffy white buttercream covered in bright sprinkles. Inside: soft vanilla layers speckled with colour.',
+    look: 'Fluffy buttercream covered in bright sprinkles; leave it white or tint it like the photo. Inside: soft vanilla layers speckled with colour.',
     steps: {
       'Get ready': { photo: 'tech-lined-pan' },
       'Cream butter and sugar': { photo: 'tech-creamed-butter-sugar' },
@@ -360,10 +360,10 @@ export const VISUALS: Record<string, RecipeVisuals> = {
   },
   'banana-bread': {
     photo: 'banana-bread',
-    look: 'Domed and deep brown with a crack along the top; moist and tender inside.',
+    look: 'Domed and deep brown with a crack along the top; moist and tender inside. The icing and banana slices in the photo are optional.',
     steps: {
       'Mash and mix the wet ingredients': { photo: 'tech-mashed-banana' },
-      Bake: { photo: 'banana-bread' },
+      Bake: { photo: 'tech-banana-bread-baked' },
     },
   },
   'chocolate-chip-cookies': {
