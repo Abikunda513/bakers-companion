@@ -10,7 +10,9 @@ import { VIDEOS } from './videos';
 import { RW_RECIPE_VIDEOS, STEP_VIDEOS } from './videoGuide';
 import { CELEBRATION_RECIPES } from './recipes-celebration';
 import { MUFFIN_RECIPES } from './recipes-muffins';
+import { CUPCAKE_RECIPES } from './recipes-cupcakes';
 import { BREAD_RECIPES } from './recipes-breads';
+import { MORE_BREAD_RECIPES } from './recipes-breads-more';
 import { COOKIE_RECIPES } from './recipes-cookies';
 
 const CAKE_RECIPES: Recipe[] = [
@@ -1055,7 +1057,9 @@ export const RECIPES: Recipe[] = [
   ...CELEBRATION_RECIPES,
   ...CAKE_RECIPES,
   ...MUFFIN_RECIPES,
+  ...CUPCAKE_RECIPES,
   ...BREAD_RECIPES,
+  ...MORE_BREAD_RECIPES,
   ...COOKIE_RECIPES,
 ];
 

@@ -238,6 +238,118 @@ const EN_VIDEOS: Record<string, Video> = {
     "length": "4:15",
     "technique": false
   },
+  "chocolate-cupcakes": {
+    "id": "chocolate-cupcakes",
+    "youtubeId": "OS3mw-_kTkI",
+    "title": "Easy CHOCOLATE CUPCAKES with Chocolate Buttercream Frosting",
+    "channel": "Natashas Kitchen",
+    "length": "9:30",
+    "technique": false
+  },
+  "red-velvet-cupcakes": {
+    "id": "red-velvet-cupcakes",
+    "youtubeId": "fOUBx_8sCI0",
+    "title": "I can't believe how SOFT this RED VELVET CUPCAKE recipe is!",
+    "channel": "Cakes by MK",
+    "length": "5:39",
+    "technique": false
+  },
+  "lemon-cupcakes": {
+    "id": "lemon-cupcakes",
+    "youtubeId": "R1RJCwEorZU",
+    "title": "The BEST-EVER Lemon Cupcakes 🍋🧁 (Very Fluffy and Moist!)",
+    "channel": "Pastry Living with Aya",
+    "length": "8:42",
+    "technique": false
+  },
+  "strawberry-cupcakes": {
+    "id": "strawberry-cupcakes",
+    "youtubeId": "OOlbmpY33H8",
+    "title": "How to Make Strawberry Cupcakes | Easy Moist Homemade Strawberry Cupcake Recipe",
+    "channel": "In The Kitchen With Matt",
+    "length": "8:40",
+    "technique": false
+  },
+  "banana-cupcakes": {
+    "id": "banana-cupcakes",
+    "youtubeId": "o6x__6xK_IY",
+    "title": "Amazing Banana Cupcakes Recipe",
+    "channel": "Preppy Kitchen",
+    "length": "8:56",
+    "technique": false
+  },
+  "carrot-cupcakes": {
+    "id": "carrot-cupcakes",
+    "youtubeId": "-E-LP7SbzaY",
+    "title": "Carrot Cake Cupcakes Recipe",
+    "channel": "Recipes by Carina",
+    "length": "8:01",
+    "technique": false
+  },
+  "rosemary-focaccia": {
+    "id": "rosemary-focaccia",
+    "youtubeId": "O1WQTKuWWfM",
+    "title": "Big Bubble, NO-Knead Focaccia Bread | SOFT & EASY Focaccia!",
+    "channel": "Emma's Goodies",
+    "length": "6:27",
+    "technique": false
+  },
+  "challah": {
+    "id": "challah",
+    "youtubeId": "kW08WW1Ar0g",
+    "title": "CHALLAH BREAD Recipe | 3 Strand Bread Braiding",
+    "channel": "Yeast Mode",
+    "length": "6:53",
+    "technique": false
+  },
+  "cinnamon-rolls": {
+    "id": "cinnamon-rolls",
+    "youtubeId": "_Q0FYoCl4Cs",
+    "title": "How To Make Homemade Cinnamon Rolls • Tasty",
+    "channel": "Tasty",
+    "length": "11:09",
+    "technique": false
+  },
+  "whole-wheat-loaf": {
+    "id": "whole-wheat-loaf",
+    "youtubeId": "EKvFRAQrwpY",
+    "title": "Soft & Hearty Whole Wheat Bread | Sally's Baking",
+    "channel": "Sally's Baking Recipes",
+    "length": "2:51",
+    "technique": false
+  },
+  "french-baguettes": {
+    "id": "french-baguettes",
+    "youtubeId": "m08i8oXpFB0",
+    "title": "How to make French Baguettes at home",
+    "channel": "John Kirkwood",
+    "length": "13:53",
+    "technique": false
+  },
+  "milk-bread": {
+    "id": "milk-bread",
+    "youtubeId": "snRdLFH3C9U",
+    "title": "Shokupan - The EASIEST Japanese Milk Bread",
+    "channel": "Yun's Family Table",
+    "length": "7:00",
+    "technique": false
+  },
+  "braid-loaf": {
+    "id": "braid-loaf",
+    "youtubeId": "EB4NWC9SNBY",
+    "title": "How to braid a three strand loaf",
+    "channel": "King Arthur Baking Company",
+    "length": "1:27",
+    "technique": true
+  },
+  "shape-baguette": {
+    "id": "shape-baguette",
+    "youtubeId": "IRDL3lPQSkc",
+    "title": "How to shape a baguette",
+    "channel": "King Arthur Baking Company",
+    "length": "2:49",
+    "technique": true
+  },
   "creaming": {
     "id": "creaming",
     "youtubeId": "99iVopc8oB8",

@@ -95,6 +95,10 @@ export const INGREDIENTS: Record<string, IngredientInfo> = {
   oil: { name: 'Neutral oil (vegetable or canola)', aisle: 'Pantry', gPerCup: 218 },
   water: { name: 'Water', aisle: 'Pantry', gPerCup: 237, staple: true },
   coffee: { name: 'Hot brewed coffee', aisle: 'Pantry', gPerCup: 237 },
+  'olive-oil': { name: 'Extra-virgin olive oil', aisle: 'Pantry', gPerCup: 216 },
+  honey: { name: 'Honey', aisle: 'Pantry', gPerCup: 340 },
+  rosemary: { name: 'Fresh rosemary leaves', aisle: 'Produce', gPerCup: 27, spoons: true },
+  'sesame-seeds': { name: 'Sesame seeds', aisle: 'Pantry', gPerCup: 142, spoons: true },
   jam: { name: 'Raspberry jam', aisle: 'Pantry', gPerCup: 320 },
 
   // Produce
@@ -145,6 +149,7 @@ export const INGREDIENTS: Record<string, IngredientInfo> = {
     shopAs: 'orange',
   },
   blueberries: { name: 'Blueberries, fresh or frozen', aisle: 'Produce', gPerCup: 148 },
+  strawberries: { name: 'Strawberries', aisle: 'Produce', gPerCup: 150 },
   cherries: { name: 'Pitted sour cherries (jarred), drained', aisle: 'Pantry', gPerCup: 155 },
 
   // Nuts & dried fruit
@@ -157,6 +162,7 @@ export const INGREDIENTS: Record<string, IngredientInfo> = {
 
   // Breads & biscuits
   'flour-bread': { name: 'Strong white bread flour', aisle: 'Baking', gPerCup: 127 },
+  'flour-wholewheat': { name: 'Whole wheat (wholemeal) flour', aisle: 'Baking', gPerCup: 113 },
   yeast: {
     name: 'Instant (fast-action) dried yeast',
     aisle: 'Baking',
@@ -192,6 +198,7 @@ const RW_NAMES: Record<string, string> = {
   'flour-ap': "Ifu y'ingano",
   'flour-cake': "Ifu y'ingano yoroshye (ya keke)",
   'flour-bread': "Ifu y'ingano ikomeye (y'imigati)",
+  'flour-wholewheat': "Ifu y'ingano yuzuye (whole wheat)",
   'cracker-crumbs': 'Ubuvungukira bwa biswi',
   sugar: 'Isukari',
   'sugar-brown': "Isukari y'ikigina",
@@ -216,6 +223,11 @@ const RW_NAMES: Record<string, string> = {
   'sour-cream': 'Kereme isharira (sour cream)',
   'cream-cheese': 'Foromaje yoroshye (cream cheese)',
   oil: 'Amavuta yo guteka',
+  'olive-oil': 'Amavuta ya elayo (olive oil)',
+  honey: 'Ubuki',
+  rosemary: 'Romarin (rosemary)',
+  'sesame-seeds': 'Sezame (sesame)',
+  strawberries: 'Inkeri (strawberries)',
   water: 'Amazi',
   coffee: 'Ikawa ishyushye',
   jam: 'Confiture (jamu)',
