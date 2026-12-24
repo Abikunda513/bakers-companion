@@ -3,6 +3,8 @@ import { Bell, Download, ExternalLink, Share } from 'lucide-react';
 import { useStore, type Settings as SettingsT } from '../store/useStore';
 import { notificationsSupported } from '../lib/alarm';
 import { useInstall } from '../pwa/install';
+import { checkForUpdate, type UpdateCheck } from '../pwa/update';
+import { RECIPES } from '../data/recipes';
 import { PHOTOS } from '../data/photos';
 import { useT } from '../i18n';
 import { Button, Card, SectionTitle, Segmented, Switch } from '../components/ui';
@@ -13,6 +15,39 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
       <span className="font-semibold">{label}</span>
       {children}
     </div>
+  );
+}
+
+const UPDATE_MESSAGE: Record<UpdateCheck | 'checking', string> = {
+  checking: 'Checking…',
+  found: 'New version found. It installs by itself in a moment.',
+  latest: 'You have the newest version.',
+  unreachable: 'Could not reach the app’s website. Your network may be blocking it, so try another network.',
+  unsupported: 'Updates are not available in this browser. Reload the page instead.',
+};
+
+function AppVersion() {
+  const t = useT();
+  const [status, setStatus] = useState<UpdateCheck | 'checking' | null>(null);
+  const check = async () => {
+    setStatus('checking');
+    setStatus(await checkForUpdate());
+  };
+  return (
+    <Card>
+      <SectionTitle>{t('App version')}</SectionTitle>
+      <p className="mb-3 text-sm text-muted">
+        {t('{n} recipes · updated {date}', { n: RECIPES.length, date: __BUILD_DATE__.slice(0, 10) })}
+      </p>
+      <Button variant="secondary" size="sm" disabled={status === 'checking'} onClick={() => void check()}>
+        {t('Check for updates')}
+      </Button>
+      {status && (
+        <p role="status" className="mt-3 text-sm font-semibold">
+          {t(UPDATE_MESSAGE[status])}
+        </p>
+      )}
+    </Card>
   );
 }
 
@@ -207,6 +242,8 @@ export default function Settings() {
           )}
         </div>
       </Card>
+
+      <AppVersion />
 
       <Card>
         <SectionTitle>About</SectionTitle>

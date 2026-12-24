@@ -109,6 +109,10 @@ vercel --prod   # production deployment
 - serves `sw.js` and the manifest with `no-cache` so updates roll out promptly,
 - caches hashed `/assets/*` files for a year.
 
+### Netlify (where `vercel.app` is blocked)
+
+Some mobile networks block every `*.vercel.app` address, so phones there never get updates. `netlify.toml` lets the same repository run on Netlify too: open [app.netlify.com/start](https://app.netlify.com/start), import the repository and click **Deploy**.
+
 ## Project structure
 
 ```

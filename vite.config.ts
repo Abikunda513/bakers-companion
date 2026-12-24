@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vite.dev/config/
 export default defineConfig({
+  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     react(),
     tailwindcss(),
@@ -57,12 +58,13 @@ export default defineConfig({
             },
           },
           {
-            // Large reference photos: cache-first once seen (Baking Mode prefetches them).
+            // Large reference photos: show the saved copy at once, then refresh it, so a
+            // replaced photo (same file name) reaches phones that saved the old one.
             urlPattern: ({ url }) => url.pathname.startsWith('/images/') && !url.pathname.endsWith('-sm.webp'),
-            handler: 'CacheFirst',
+            handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'photos-lg',
-              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheName: 'photos-v2',
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 365 },
             },
           },
           {
