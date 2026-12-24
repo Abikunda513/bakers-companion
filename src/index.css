@@ -26,10 +26,14 @@
 
 :root {
   color-scheme: light;
+  --wallpaper: url('/wallpaper.svg');
+  --wash: linear-gradient(160deg, #fff6e6 0%, #ffe9d2 45%, #ffe3dc 100%);
 }
 
 .dark {
   color-scheme: dark;
+  --wallpaper: url('/wallpaper-dark.svg');
+  --wash: linear-gradient(160deg, #1d140d 0%, #21150d 50%, #241410 100%);
   --color-bg: #17110c;
   --color-surface: #221912;
   --color-surface-2: #2d2219;
@@ -52,7 +56,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  /* Wallpaper: baking doodles over a warm vanilla-to-peach wash. */
+  background:
+    var(--wallpaper) 0 0 / 300px,
+    var(--wash),
+    var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Cake, CakeSlice, Clock, Cookie, Heart, Users, Wheat } from 'lucide-react';
+import { Cake, CakeSlice, Clock, Cookie, Heart, Sandwich, Users, Wheat } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { PHOTOS } from '../data/photos';
 import { PhotoImg } from './Photo';
@@ -22,7 +22,9 @@ export function RecipeHero({
       ? Wheat
       : recipe.type === 'cookie'
         ? Cookie
-        : ['layer', 'sponge', 'celebration'].includes(recipe.type)
+        : recipe.type === 'bite'
+          ? Sandwich
+          : ['layer', 'sponge', 'celebration'].includes(recipe.type)
           ? Cake
           : CakeSlice;
   const gradient = `linear-gradient(135deg, ${recipe.color[0]}, ${recipe.color[1]})`;

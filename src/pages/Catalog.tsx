@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import Fuse from 'fuse.js';
 import { Globe, Search, SearchX } from 'lucide-react';
 import { RECIPES } from '../data/recipes';
-import { CAKE_KINDS, CLASSES, cakeKindOf, classOf, type BakeClass, type CakeKind } from '../data/meta';
+import { CAKE_KINDS, CLASSES, cakeKindOf, classOf, searchWords, type BakeClass, type CakeKind } from '../data/meta';
 import type { Difficulty } from '../types';
 import { RecipeCard } from '../components/RecipeCard';
 import { PhotoImg } from '../components/Photo';
@@ -24,7 +24,7 @@ export default function Catalog() {
     setParams({ class: cls, ...(k && { kind: k }) }, { replace: true, preventScrollReset: true });
 
   const fuse = useMemo(
-    () => new Fuse(RECIPES, { keys: ['name', 'description', 'flavors', 'type'], threshold: 0.35, ignoreLocation: true }),
+    () => new Fuse(RECIPES, { keys: ['name', 'description', 'flavors', 'type', { name: 'words', getFn: searchWords }], threshold: 0.35, ignoreLocation: true }),
     [],
   );
 
@@ -50,12 +50,20 @@ export default function Catalog() {
     <div className="space-y-6">
       <InstallBanner />
 
-      <div>
-        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t('What are we baking today?')}</h1>
-        <p className="mt-1 text-muted">{t('Choose cakes, biscuits or breads. Every step, timer and measurement is guided.')}</p>
+      <div className="relative -mx-4 -mt-5 flex min-h-64 items-end overflow-hidden sm:mx-0 sm:mt-0 sm:min-h-80 sm:rounded-3xl">
+        <PhotoImg id="hero" size="lg" className="absolute inset-0 size-full" />
+        <div className="relative w-full bg-gradient-to-t from-[#1d0f07]/95 via-[#1d0f07]/70 to-transparent p-4 pt-24 text-white sm:p-7 sm:pt-32">
+          <p className="mb-1.5 inline-block rounded-full bg-[#f3b562] px-3 py-1 text-sm font-bold text-[#2b1a12]">
+            {t('{n} recipes, all in one place', { n: RECIPES.length })}
+          </p>
+          <h1 className="font-display text-3xl font-extrabold sm:text-5xl">{t('What are we baking today?')}</h1>
+          <p className="mt-1 max-w-xl sm:text-lg">
+            {t('Cakes, biscuits, breads and snacks, all in one app. Every step, timer and measurement is guided.')}
+          </p>
+        </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 sm:gap-4" role="group" aria-label="Class">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" role="group" aria-label="Class">
         {CLASSES.map((c) => (
           <ClassTile
             key={c.id}
@@ -78,7 +86,7 @@ export default function Catalog() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('Search: wedding, chocolate, bread, cookies…')}
+          placeholder={t('Search: chapati, wedding, chocolate, bread…')}
           className="h-14 w-full rounded-2xl border border-line bg-surface pr-4 pl-12 text-lg placeholder:text-muted/70 focus-visible:outline-3 focus-visible:outline-accent"
         />
       </label>
@@ -154,12 +162,12 @@ function ClassTile({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'group relative aspect-[4/5] overflow-hidden rounded-2xl text-left shadow-sm transition sm:aspect-[16/10] sm:rounded-3xl',
+        'group relative aspect-[4/3] overflow-hidden rounded-3xl text-left shadow-md transition',
         'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent',
-        active ? 'ring-4 ring-accent' : 'opacity-85 hover:opacity-100',
+        active ? 'ring-4 ring-accent' : 'hover:shadow-lg',
       )}
     >
-      <PhotoImg id={photo} size="sm" sizes="(min-width: 640px) 330px, 45vw" className="absolute inset-0 size-full transition duration-300 group-hover:scale-[1.03]" />
+      <PhotoImg id={photo} size="sm" sizes="(min-width: 640px) 240px, 45vw" className="absolute inset-0 size-full transition duration-300 group-hover:scale-[1.03]" />
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-2.5 pt-10 text-white sm:p-4 sm:pt-14">
         <span className="block font-display text-lg leading-tight font-extrabold sm:text-2xl">{label}</span>
         <span className="block text-xs opacity-90 sm:text-sm">{count}</span>

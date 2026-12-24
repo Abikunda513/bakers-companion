@@ -13,7 +13,11 @@ import { MUFFIN_RECIPES } from './recipes-muffins';
 import { CUPCAKE_RECIPES } from './recipes-cupcakes';
 import { BREAD_RECIPES } from './recipes-breads';
 import { MORE_BREAD_RECIPES } from './recipes-breads-more';
+import { WORLD_BREAD_RECIPES } from './recipes-breads-world';
 import { COOKIE_RECIPES } from './recipes-cookies';
+import { MORE_COOKIE_RECIPES } from './recipes-cookies-more';
+import { MORE_CAKE_RECIPES } from './recipes-cakes-more';
+import { SNACK_RECIPES } from './recipes-snacks';
 
 const CAKE_RECIPES: Recipe[] = [
   // ───────────────────────────────────────────── Victoria sponge
@@ -1055,12 +1059,16 @@ const CAKE_RECIPES: Recipe[] = [
 /** Every built-in recipe, celebration cakes first. */
 export const RECIPES: Recipe[] = [
   ...CELEBRATION_RECIPES,
+  ...MORE_CAKE_RECIPES,
   ...CAKE_RECIPES,
   ...MUFFIN_RECIPES,
   ...CUPCAKE_RECIPES,
   ...BREAD_RECIPES,
   ...MORE_BREAD_RECIPES,
+  ...WORLD_BREAD_RECIPES,
   ...COOKIE_RECIPES,
+  ...MORE_COOKIE_RECIPES,
+  ...SNACK_RECIPES,
 ];
 
 // Layer on the visual guide (reference photos, "look for" cues and videos).

@@ -103,5 +103,97 @@ export const RW_VIDEOS: Record<string, Video> = {
     "length": "10:02",
     "technique": false,
     "lang": "rw"
+  },
+  "rw-chapati": {
+    "id": "rw-chapati",
+    "youtubeId": "40M7pkEwbWE",
+    "title": "IZI CAPATI NTIWAZIHAGA // DORE UKO WAKORA CHAPATI ZOROSHYE ZIRYOSHYE , Easy delicious paratha recipe",
+    "channel": "Hot250 TV",
+    "length": "15:47",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-mandazi": {
+    "id": "rw-mandazi",
+    "youtubeId": "y8xCpmKogKI",
+    "title": "AMANDAZI ARYOSHYE BIDASANZWE 😊😊😊😋😋😋😋, UKO BATEKA AMANDAZI YOROSHYE ARYOSHYE,",
+    "channel": "COOK WITH CLAIRE MBABAZI",
+    "length": "7:25",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-half-cakes": {
+    "id": "rw-half-cakes",
+    "youtubeId": "V0-Wq5BwWfo",
+    "title": "NTA AMAGI, NTA AMATA UKENEYE/ AMANDAZI Y' ISATUYE YOROSHYE/ ARYOSHYE NKA KEKE/ MANDAZI HALF CAKE",
+    "channel": "COOK WITH CLAIRE MBABAZI",
+    "length": "12:22",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-sambusa": {
+    "id": "rw-sambusa",
+    "youtubeId": "GXmB-swIWOQ",
+    "title": "GUTEKA||Dore uko wakora Isambusa z'Inyama wibereye mu rugo",
+    "channel": "Hot250 TV",
+    "length": "23:15",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-boulettes": {
+    "id": "rw-boulettes",
+    "youtubeId": "Xufk1FWr0NY",
+    "title": "EASY DELICIOUS HOME MADE BEEF MEATBALLS -UKO WAKORA BOULETTE BIKOROHEYE",
+    "channel": "EASY DELICIOUS WITH ANTOINETTE ",
+    "length": "13:21",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-pizza": {
+    "id": "rw-pizza",
+    "youtubeId": "w32HtyaD63Q",
+    "title": "pizza:uko wakora pizza wibereye murugo kandi ikaza iryoshye😋😋😋",
+    "channel": "Walida Nzayisenga ",
+    "length": "13:47",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-doughnuts": {
+    "id": "rw-doughnuts",
+    "youtubeId": "GltLhIsxxhc",
+    "title": "How To Make Special Beignet😋At Home Easy Delicious 😋 Recipe 😋",
+    "channel": "Chef_Rama2",
+    "length": "11:51",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-pancakes": {
+    "id": "rw-pancakes",
+    "youtubeId": "4o1tPyAhXnM",
+    "title": "MENYA GUTEKA PANCAKES ZIRYOSHYE KU BURYO BWOROSHYE UKORESHEJE IPANU",
+    "channel": "Hot250 TV",
+    "length": "14:56",
+    "technique": false,
+    "lang": "rw"
+  },
+  "rw-sausages": {
+    "id": "rw-sausages",
+    "youtubeId": "QYGrEp3LXFo",
+    "title": "EASY DELICIOUS UKO WATEKA SOSISO MU BUNDI BURYO #COOKING #RWANDA #FOOD #SAUSAGE #SAUCISE #EASY#QUICK",
+    "channel": "EASY DELICIOUS WITH ANTOINETTE ",
+    "length": "9:39",
+    "technique": false,
+    "lang": "rw",
+    "note": "Shows how to cook bought sausages."
+  },
+  "rw-banana-cake": {
+    "id": "rw-banana-cake",
+    "youtubeId": "epYoqXXySyI",
+    "title": "🎂😋NTA FURU,KORESHA IMBABURA UTEKE CAKE IRYOSHYE// GUTEKA KEKE Y'IMINEKE // EASY BANANA CAKE RECIPE",
+    "channel": "Hot250 TV",
+    "length": "18:32",
+    "technique": false,
+    "lang": "rw",
+    "note": "Baked on a charcoal stove (imbabura), without an oven."
   }
 };

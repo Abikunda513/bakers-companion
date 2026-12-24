@@ -13,7 +13,13 @@ export type CakeType =
   | 'snack'
   | 'muffin'
   | 'bread'
-  | 'cookie';
+  | 'cookie'
+  /** Sweet pies and tarts (a kind of cake in the catalog). */
+  | 'pie'
+  /** Fried, pan-cooked and savoury snacks: chapati, mandazi, sambusa… */
+  | 'bite';
+/** How it is cooked when it isn't baked in an oven. */
+export type CookMethod = 'fry' | 'pan';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type TimerKind = 'bake' | 'cool' | 'mix' | 'chill' | 'other';
 
@@ -71,6 +77,8 @@ export interface Recipe {
   id: string;
   name: string;
   type: CakeType;
+  /** Set for things cooked in oil or in a dry pan; baked in the oven when absent. */
+  cook?: CookMethod;
   difficulty: Difficulty;
   description: string;
   flavors: string[];
@@ -95,7 +103,10 @@ export interface Recipe {
   panNote?: string;
   /** Hide "change pan" scaling (multi-tier cakes). Multiplying still works. */
   noPanScaling?: boolean;
+  /** Oven temperature in °C; 0 when `cook` is set. */
   ovenC: number;
+  /** Oil temperature in °C, for `cook: 'fry'`. */
+  oilC?: number;
   equipment: string[];
   groups: IngredientGroup[];
   steps: RecipeStep[];

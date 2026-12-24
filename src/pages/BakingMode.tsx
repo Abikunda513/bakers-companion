@@ -33,7 +33,8 @@ import { TimerDock } from '../components/Timers';
 import { ComparePanel } from '../components/Compare';
 import { StepVideo, VideoPlayer } from '../components/VideoPlayer';
 import { useT } from '../i18n';
-import { ovenStepIndex } from '../lib/phases';
+import { cookWords, ovenStepIndex } from '../lib/phases';
+import { classOf } from '../data/meta';
 import { PHOTOS, photoUrl } from '../data/photos';
 import { UnitToggle } from '../components/UnitToggle';
 import { Button, IconButton, buttonClass, cn } from '../components/ui';
@@ -42,7 +43,7 @@ export default function BakingMode() {
   const { id } = useParams();
   const recipe = getRecipe(id);
   if (!recipe) return <Navigate to="/" replace />;
-  return <Baking recipe={recipe} />;
+  return <Baking key={recipe.id} recipe={recipe} />;
 }
 
 function Baking({ recipe }: { recipe: Recipe }) {
@@ -150,17 +151,18 @@ function Baking({ recipe }: { recipe: Recipe }) {
 
   // Where are we relative to the oven?
   const ovenIdx = ovenStepIndex(recipe);
+  const words = cookWords(recipe);
   const toOven = ovenIdx - step;
   const phaseText =
     ovenIdx < 0
       ? ''
       : toOven > 1
-        ? tr('{n} steps until the oven', { n: toOven })
+        ? tr(words.until, { n: toOven })
         : toOven === 1
-          ? tr('Next: into the oven')
+          ? tr(words.next)
           : toOven === 0
-            ? tr('In the oven now')
-            : tr('Out of the oven');
+            ? tr(words.now)
+            : tr(words.done);
 
   if (finished) {
     return (
@@ -170,8 +172,8 @@ function Baking({ recipe }: { recipe: Recipe }) {
           <h1 className="font-display text-4xl font-extrabold">{tr('{name} complete!', { name: recipe.name })}</h1>
           <p className="mt-2 text-lg text-muted">
             {settings.lang === 'rw'
-              ? 'Fata ifoto y’ibyo watetse urebe uko bisa n’icyo wari ugamije. Reka bikonje neza mbere yo gukata.'
-              : 'Snap your finished cake and see how it compares. Let it cool completely before slicing.'}
+              ? `Fata ifoto y’ibyo watetse urebe uko bisa n’icyo wari ugamije.${classOf(recipe) === 'snacks' ? '' : ' Reka bikonje neza mbere yo gukata.'}`
+              : `Take a photo of yours and see how it compares.${classOf(recipe) === 'cakes' ? ' Let it cool completely before slicing.' : ''}`}
           </p>
         </div>
         <div className="w-full max-w-xl text-left">
@@ -240,7 +242,7 @@ function Baking({ recipe }: { recipe: Recipe }) {
                 type="button"
                 tabIndex={-1}
                 onClick={() => setStep(i)}
-                title={tr('Into the oven')}
+                title={tr(words.into)}
                 className={cn(
                   'flex h-5 w-7 shrink-0 items-center justify-center rounded-full transition',
                   i <= step ? 'bg-accent text-accent-ink' : 'bg-accent-soft text-accent',
@@ -310,7 +312,7 @@ function Baking({ recipe }: { recipe: Recipe }) {
 
         {current.timers && current.timers.length > 0 && (
           <section className="space-y-2">
-            {Math.abs(factor - 1) > 0.001 && current.timers.some((t) => t.kind === 'bake') && (
+            {Math.abs(factor - 1) > 0.001 && !recipe.cook && current.timers.some((t) => t.kind === 'bake') && (
               <p className="text-sm text-warn">{tr('Scaled recipe: bake times may differ. Check with a skewer.')}</p>
             )}
             <div className="flex flex-wrap gap-3">

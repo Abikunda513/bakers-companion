@@ -4,9 +4,9 @@
 // King Arthur Baking ingredient weight chart). A US cup is 236.6 ml;
 // 1 cup = 16 tbsp = 48 tsp. Weights are facts, so they are free to use.
 
-export type Aisle = 'Baking' | 'Dairy & eggs' | 'Produce' | 'Pantry' | 'Nuts & dried fruit';
+export type Aisle = 'Baking' | 'Dairy & eggs' | 'Produce' | 'Meat' | 'Pantry' | 'Nuts & dried fruit';
 
-export const AISLES: Aisle[] = ['Baking', 'Dairy & eggs', 'Produce', 'Pantry', 'Nuts & dried fruit'];
+export const AISLES: Aisle[] = ['Baking', 'Dairy & eggs', 'Produce', 'Meat', 'Pantry', 'Nuts & dried fruit'];
 
 export interface IngredientInfo {
   name: string;
@@ -187,6 +187,43 @@ export const INGREDIENTS: Record<string, IngredientInfo> = {
   sprinkles: { name: 'Rainbow sprinkles', aisle: 'Baking', gPerCup: 192 },
   brandy: { name: 'Brandy (or orange juice)', aisle: 'Pantry', gPerCup: 237 },
   kirsch: { name: 'Kirsch (or cherry juice from the jar)', aisle: 'Pantry', gPerCup: 237 },
+
+  // Snacks, and the newer breads, biscuits and cakes
+  'beef-mince': { name: 'Minced (ground) beef', rw: "Inyama y'inka iseye (viande hachée)", aisle: 'Meat' },
+  sausages: { name: 'Sausages', rw: 'Sosiso', aisle: 'Meat', each: { g: 50, label: 'sausage', plural: 'sausages', primary: true, rw: ['sosiso', 'sosiso'] } },
+  onion: { name: 'Onions', rw: 'Ibitunguru', aisle: 'Produce', gPerCup: 150, each: { g: 120, label: 'medium onion', plural: 'medium onions', rw: ['igitunguru', 'ibitunguru'] } },
+  garlic: { name: 'Garlic, crushed', rw: 'Tungurusumu', aisle: 'Produce', gPerCup: 136, spoons: true, each: { g: 4, label: 'clove', plural: 'cloves', rw: ['akabuto', 'utubuto'] } },
+  'ginger-fresh': { name: 'Fresh ginger, grated', rw: 'Tangawizi mbisi, ikunwe', aisle: 'Produce', gPerCup: 96, spoons: true },
+  chilli: { name: 'Green chilli', rw: 'Urusenda', aisle: 'Produce', each: { g: 5, label: 'chilli', plural: 'chillies', rw: ['urusenda', 'insenda'] } },
+  cilantro: { name: 'Fresh coriander (cilantro)', rw: 'Koriyanderi (coriander)', aisle: 'Produce', gPerCup: 16, spoons: true },
+  parsley: { name: 'Fresh parsley', rw: 'Perisili (persil)', aisle: 'Produce', gPerCup: 60, spoons: true },
+  basil: { name: 'Fresh basil leaves', rw: 'Basilic (basil)', aisle: 'Produce', gPerCup: 21 },
+  tomato: { name: 'Fresh tomatoes', rw: 'Inyanya', aisle: 'Produce', gPerCup: 180, each: { g: 120, label: 'medium tomato', plural: 'medium tomatoes', rw: ['urunyanya', 'inyanya'] } },
+  cabbage: { name: 'Cabbage, finely sliced', rw: 'Amashu', aisle: 'Produce', gPerCup: 90 },
+  potato: { name: 'Potatoes', rw: 'Ibirayi', aisle: 'Produce', gPerCup: 150, each: { g: 170, label: 'medium potato', plural: 'medium potatoes', rw: ['ikirayi', 'ibirayi'] } },
+  apple: { name: 'Apples', rw: 'Pome', aisle: 'Produce', gPerCup: 120, each: { g: 170, label: 'medium apple', plural: 'medium apples', rw: ['pome', 'pome'] } },
+  pineapple: { name: 'Pineapple rings', rw: 'Inanasi', aisle: 'Produce', gPerCup: 165, each: { g: 36, label: 'ring', plural: 'rings', rw: ['akaziga', 'utuziga'] } },
+  'fresh-fruit': { name: 'Mixed fresh fruit', rw: 'Imbuto mbisi zivanze', aisle: 'Produce', gPerCup: 150 },
+  cardamom: { name: 'Ground cardamom', rw: 'Karidamome (cardamom)', aisle: 'Pantry', gPerCup: 96, spoons: true },
+  cumin: { name: 'Ground cumin', rw: 'Kumine (cumin)', aisle: 'Pantry', gPerCup: 96, spoons: true },
+  'black-pepper': { name: 'Ground black pepper', rw: 'Pilipili manga (poivre)', aisle: 'Pantry', gPerCup: 110, spoons: true },
+  paprika: { name: 'Paprika', rw: 'Paprika', aisle: 'Pantry', gPerCup: 110, spoons: true },
+  'curry-powder': { name: 'Curry powder', rw: 'Kari (curry)', aisle: 'Pantry', gPerCup: 100, spoons: true },
+  breadcrumbs: { name: 'Dry breadcrumbs', rw: "Ubuvungukira bw'umugati", aisle: 'Pantry', gPerCup: 108 },
+  'soy-sauce': { name: 'Soy sauce', rw: 'Sosi ya soya', aisle: 'Pantry', gPerCup: 255, spoons: true },
+  'tomato-canned': { name: 'Canned tomatoes', rw: 'Inyanya zo mu gakombe', aisle: 'Pantry', gPerCup: 245, each: { g: 400, label: 'can (400 g)', plural: 'cans (400 g)', rw: ['agakombe (400 g)', 'udukombe (400 g)'] } },
+  'peanut-butter': { name: 'Smooth peanut butter', rw: "Amavuta y'ubunyobwa (peanut butter)", aisle: 'Pantry', gPerCup: 270 },
+  'coconut-milk': { name: 'Coconut milk', rw: 'Amata ya kokonati', aisle: 'Pantry', gPerCup: 240 },
+  'condensed-milk': { name: 'Sweetened condensed milk', rw: 'Amata afashe aryohereye (condensed milk)', aisle: 'Pantry', gPerCup: 306 },
+  'evaporated-milk': { name: 'Evaporated milk (unsweetened)', rw: 'Amata afashe atarimo isukari (evaporated milk)', aisle: 'Pantry', gPerCup: 252 },
+  'spring-roll-wrappers': { name: 'Spring roll wrappers', rw: 'Impapuro za spring rolls', aisle: 'Pantry', each: { g: 20, label: 'wrapper', plural: 'wrappers', primary: true, rw: ['urupapuro', 'impapuro'] } },
+  'chapati-ready': { name: 'Cooked chapati', rw: 'Chapati zihiye', aisle: 'Pantry', each: { g: 90, label: 'chapati', plural: 'chapati', primary: true, rw: ['chapati', 'chapati'] } },
+  'cassava-flour': { name: 'Cassava flour', rw: "Ifu y'imyumbati", aisle: 'Baking', gPerCup: 130 },
+  cornmeal: { name: 'Maize flour (cornmeal)', rw: "Ifu y'ibigori", aisle: 'Baking', gPerCup: 138 },
+  coconut: { name: 'Desiccated (dried) coconut', rw: 'Kokonati yumye, ikunwe', aisle: 'Baking', gPerCup: 85 },
+  yogurt: { name: 'Plain yogurt', rw: 'Yawurute idafite isukari', aisle: 'Dairy & eggs', gPerCup: 227 },
+  mozzarella: { name: 'Mozzarella cheese', rw: 'Foromaje ya mozzarella', aisle: 'Dairy & eggs', gPerCup: 113 },
+  'almonds-flaked': { name: 'Flaked almonds', rw: 'Amande zikase (almonds)', aisle: 'Nuts & dried fruit', gPerCup: 86 },
 };
 
 // ───────────────────────────── Kinyarwanda

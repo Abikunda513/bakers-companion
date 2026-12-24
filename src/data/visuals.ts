@@ -259,14 +259,13 @@ export const VISUALS: Record<string, RecipeVisuals> = {
 
   'banana-snack-cake': {
     photo: 'banana-snack-cake',
-    look: 'An even, golden-brown top with a sugary crackle, and a soft, moist crumb flecked with banana. The frosting in the photo is optional.',
+    look: 'An even, golden-brown top with a sugary crackle, and a soft, moist crumb flecked with banana. The photo shows it with white frosting and toasted coconut, which are optional.',
     steps: {
       'Get ready': { photo: 'tech-melted-butter', look: 'Pan lined, butter melted and slightly cooled.' },
       'Mash the bananas': { photo: 'tech-mashed-banana', look: 'Mostly smooth with a few small lumps.' },
       'Add the wet ingredients': { look: 'A smooth, thick, caramel-coloured mixture.' },
       'Add the dry ingredients': { look: 'Thick batter with no dry flour.' },
       'Top and bake': {
-        photo: 'banana-snack-cake',
         look: 'Domed and deep golden, with the sugar crackled on top; a skewer comes out clean.',
       },
       Cool: { look: 'Set enough to cut into neat squares.' },
@@ -290,7 +289,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
   },
   'rich-fruit-cake': {
     photo: 'rich-fruit-cake',
-    look: 'A level top, and when cut, a dark, moist crumb packed with evenly spread fruit. Once iced, smooth white sides. The photo shows a lighter fruit cake baked in a loaf pan; yours will be round and darker.',
+    look: 'A level top, and when cut, a dark, moist crumb packed with evenly spread fruit. Once iced, smooth white sides. The photo shows one way to finish it: smooth icing, a ribbon and fresh red fruit on top.',
     steps: {
       'Line the pan': { photo: 'tech-lined-pan' },
       'Feed and store': { look: 'Iced: smooth white marzipan and icing over a dark, fruit-studded cake.' },

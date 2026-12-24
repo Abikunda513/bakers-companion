@@ -1,6 +1,6 @@
 // Data integrity checks for the built-in recipe set.
 import { describe, expect, it } from 'vitest';
-import { CAKE_KINDS, cakeKindOf, classOf } from './meta';
+import { CAKE_KINDS, cakeKindOf, classOf, searchWords } from './meta';
 import { RECIPES, ingredientId } from './recipes';
 import { INGREDIENTS } from './ingredients';
 import { getPan } from './pans';
@@ -17,13 +17,19 @@ describe('recipe dataset', () => {
   });
 
   it('puts every recipe in exactly one class, and every cake in one kind', () => {
-    const counts = { cakes: 0, biscuits: 0, breads: 0 };
+    const counts = { cakes: 0, biscuits: 0, breads: 0, snacks: 0 };
     for (const r of RECIPES) {
       counts[classOf(r)]++;
       expect(Boolean(cakeKindOf(r)), r.id).toBe(classOf(r) === 'cakes');
     }
-    expect(counts).toEqual({ cakes: 25, biscuits: 4, breads: 10 });
+    expect(counts).toEqual({ cakes: 37, biscuits: 12, breads: 19, snacks: 18 });
     for (const k of CAKE_KINDS) expect(RECIPES.some((r) => cakeKindOf(r) === k.id), k.id).toBe(true);
+  });
+
+  it('search words belong to real recipes', () => {
+    for (const [id, word] of [['doughnuts', 'beignet'], ['boulettes', 'bullet'], ['chapati', 'capati']]) {
+      expect(searchWords(RECIPES.find((r) => r.id === id)!)).toContain(word);
+    }
   });
 
   it('visual guide refers only to real recipes and step titles', () => {
@@ -58,7 +64,20 @@ describe('recipe dataset', () => {
     }
   });
 
-  it('every recipe has a clear "into the oven" step', () => {
+  it('says how each recipe is cooked: a real oven temperature, hot oil, or a pan', () => {
+    for (const r of RECIPES) {
+      if (!r.cook) expect(r.ovenC, `${r.id} needs an oven temperature`).toBeGreaterThanOrEqual(90);
+      else expect(r.ovenC, `${r.id} is not baked`).toBe(0);
+      if (r.cook === 'fry') {
+        expect(r.oilC, `${r.id} needs an oil temperature`).toBeGreaterThanOrEqual(150);
+        expect(r.oilC).toBeLessThanOrEqual(190);
+        // Deep-frying must always carry the hot-oil safety tip.
+        expect(r.steps.some((s) => /Never use water/.test(s.tip ?? '')), `${r.id} has no oil safety tip`).toBe(true);
+      } else expect(r.oilC, r.id).toBeUndefined();
+    }
+  });
+
+  it('every recipe has a clear main cooking step', () => {
     for (const recipe of RECIPES) {
       const i = ovenStepIndex(recipe);
       expect(i, `${recipe.id} has no bake step`).toBeGreaterThanOrEqual(0);

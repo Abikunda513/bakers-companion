@@ -6,7 +6,7 @@ import { Flame, Play, Timer as TimerIcon } from 'lucide-react';
 import { ingredientLabel } from '../data/ingredients';
 import { ingredientId } from '../data/recipes';
 import { useLang, useT } from '../i18n';
-import { ovenStepIndex } from '../lib/phases';
+import { cookWords, ovenStepIndex } from '../lib/phases';
 import { scaleGrams } from '../lib/scale';
 import { renderTokens } from '../lib/text';
 import { formatMinutes } from '../lib/time';
@@ -21,6 +21,7 @@ export function StepByStep({ recipe, factor }: { recipe: Recipe; factor: number 
   const lang = useLang();
   const settings = useStore((s) => s.settings);
   const oven = ovenStepIndex(recipe);
+  const words = cookWords(recipe);
   const units = { temp: settings.temp, length: settings.length };
   const byId = new Map<string, RecipeIngredient>();
   recipe.groups.forEach((g) => g.items.forEach((i) => byId.set(ingredientId(i), i)));
@@ -31,7 +32,7 @@ export function StepByStep({ recipe, factor }: { recipe: Recipe; factor: number 
       {oven > 0 && (
         <p className="mb-4 flex items-center gap-2 rounded-2xl bg-surface-2 px-3 py-2 text-sm font-semibold">
           <Flame className="size-4 text-accent" aria-hidden />
-          {t('Before the oven: {n} steps', { n: oven })}
+          {t(words.before, { n: oven })}
         </p>
       )}
       <ol className="space-y-3">
@@ -41,7 +42,7 @@ export function StepByStep({ recipe, factor }: { recipe: Recipe; factor: number 
           return (
             <li key={step.title}>
               {i === oven + 1 && oven >= 0 && (
-                <p className="mb-3 text-xs font-bold tracking-wide text-muted uppercase">{t('After the oven')}</p>
+                <p className="mb-3 text-xs font-bold tracking-wide text-muted uppercase">{t(words.after)}</p>
               )}
               <div
                 className={cn(
@@ -61,13 +62,17 @@ export function StepByStep({ recipe, factor }: { recipe: Recipe; factor: number 
                 <div className="min-w-0 flex-1 space-y-1.5">
                   {isOven && (
                     <p className="text-xs font-extrabold tracking-wide text-accent uppercase">
-                      {t('Into the oven')} · {t('Step {n}', { n: i + 1 })}
+                      {t(words.into)} · {t('Step {n}', { n: i + 1 })}
                     </p>
                   )}
                   <h3 className="font-bold">{step.title}</h3>
                   {isOven && (
                     <p className="text-sm font-semibold text-accent">
-                      {t('It goes into the oven here, at {temp}.', { temp: formatTemp(ovenTemp, settings.temp, true) })}
+                      {recipe.cook === 'pan'
+                        ? t('It goes into the hot pan here.')
+                        : recipe.cook === 'fry'
+                          ? t('It goes into the hot oil here, at {temp}.', { temp: formatTemp(recipe.oilC ?? 170, settings.temp) })
+                          : t('It goes into the oven here, at {temp}.', { temp: formatTemp(ovenTemp, settings.temp, true) })}
                     </p>
                   )}
                   {uses.length > 0 && (

@@ -128,12 +128,12 @@ export const UNSPLASH_PHOTOS: Record<string, Photo> = {
   "banana-snack-cake": {
     "id": "banana-snack-cake",
     "file": "banana-snack-cake",
-    "alt": "Square slices of frosted snack cake beside the baking pan",
-    "author": "sheri silver",
+    "alt": "Square of soft frosted cake with toasted flakes on a plate",
+    "author": "Aleksandra Gencheva",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/Cd-q-bnmmRo",
-    "title": "Photo by sheri silver on Unsplash",
+    "source": "https://unsplash.com/photos/2f_S-kwibQM",
+    "title": "Photo by Aleksandra Gencheva on Unsplash",
     "width": 1200,
     "height": 900
   },
@@ -152,12 +152,12 @@ export const UNSPLASH_PHOTOS: Record<string, Photo> = {
   "rich-fruit-cake": {
     "id": "rich-fruit-cake",
     "file": "rich-fruit-cake",
-    "alt": "Sliced fruit cake loaf dusted with powdered sugar",
-    "author": "Yulia Khlebnikova",
+    "alt": "White-iced celebration cake with a ribbon and red berries on top",
+    "author": "Eugene Kuznetsov",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license",
-    "source": "https://unsplash.com/photos/29D6U5sZfjk",
-    "title": "Photo by Yulia Khlebnikova on Unsplash",
+    "source": "https://unsplash.com/photos/E7eFTtfQR88",
+    "title": "Photo by Eugene Kuznetsov on Unsplash",
     "width": 1200,
     "height": 900
   },

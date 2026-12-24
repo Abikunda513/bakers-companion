@@ -4,6 +4,7 @@
 // The video makers' methods may differ slightly from our recipes: follow the
 // amounts written in the app.
 
+import { MORE_VIDEOS } from './videos-more';
 import { RW_VIDEOS } from './videos-rw';
 
 export interface Video {
@@ -465,4 +466,4 @@ const EN_VIDEOS: Record<string, Video> = {
 };
 
 /** Every guide video: English walkthroughs and technique clips plus Kinyarwanda videos. */
-export const VIDEOS: Record<string, Video> = { ...EN_VIDEOS, ...RW_VIDEOS };
+export const VIDEOS: Record<string, Video> = { ...EN_VIDEOS, ...MORE_VIDEOS, ...RW_VIDEOS };

@@ -13,7 +13,7 @@ export const RW_RECIPE_VIDEOS: Record<string, string> = {
   genoise: 'rw-sponge',
   'butter-pound-cake': 'rw-cake-home',
   'lemon-drizzle': 'rw-cake-home',
-  'banana-snack-cake': 'rw-cake-home',
+  'banana-snack-cake': 'rw-banana-cake',
   'wedding-cake': 'rw-wedding',
   'birthday-cake': 'rw-cake-decorated',
   'carrot-cake': 'rw-carrot',
@@ -30,6 +30,18 @@ export const RW_RECIPE_VIDEOS: Record<string, string> = {
   'ginger-biscuits': 'rw-biscuits',
   'chocolate-chip-cookies': 'rw-cookies',
   'oatmeal-raisin-cookies': 'rw-cookies',
+  'anniversary-cake': 'rw-cake-decorated',
+  'double-chocolate-cookies': 'rw-cookies',
+  'burger-buns': 'rw-soft-bread',
+  chapati: 'rw-chapati',
+  mandazi: 'rw-mandazi',
+  'half-cakes': 'rw-half-cakes',
+  sambusa: 'rw-sambusa',
+  boulettes: 'rw-boulettes',
+  'beef-sausages': 'rw-sausages',
+  pizza: 'rw-pizza',
+  doughnuts: 'rw-doughnuts',
+  pancakes: 'rw-pancakes',
 };
 
 export const STEP_VIDEOS: Record<string, Record<string, string>> = {

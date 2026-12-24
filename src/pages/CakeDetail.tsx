@@ -102,8 +102,16 @@ function Detail({ recipe }: { recipe: Recipe }) {
       {/* Quick facts */}
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Fact icon={<Clock className="size-5" />} label={t('Prep')} value={formatMinutes(recipe.prepMin)} />
-        <Fact icon={<TimerIcon className="size-5" />} label={t('Bake')} value={formatMinutes(recipe.bakeMin)} />
-        <Fact icon={<Flame className="size-5" />} label={t('Oven')} value={settings.fanOven ? `${fan} fan` : oven} />
+        <Fact icon={<TimerIcon className="size-5" />} label={t(recipe.cook ? 'Cook' : 'Bake')} value={formatMinutes(recipe.bakeMin)} />
+        {recipe.cook ? (
+          <Fact
+            icon={<Flame className="size-5" />}
+            label={t(recipe.cook === 'fry' ? 'Oil' : 'No oven')}
+            value={recipe.oilC ? formatTemp(recipe.oilC, settings.temp) : t('Hot pan')}
+          />
+        ) : (
+          <Fact icon={<Flame className="size-5" />} label={t('Oven')} value={settings.fanOven ? `${fan} fan` : oven} />
+        )}
         {recipe.makes ? (
           <Fact
             icon={<Users className="size-5" />}
@@ -124,9 +132,9 @@ function Detail({ recipe }: { recipe: Recipe }) {
       </p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Button size="xl" className="flex-1" onClick={() => start(resumeStep)}>
+        <Button size="xl" className="sm:flex-1" onClick={() => start(resumeStep)}>
           <ChefHat className="size-6" aria-hidden />
-          {resumeStep ? t('Resume at step {n}', { n: resumeStep + 1 }) : t('Start baking')}
+          {resumeStep ? t('Resume at step {n}', { n: resumeStep + 1 }) : t(recipe.cook ? 'Start cooking' : 'Start baking')}
         </Button>
         {resumeStep > 0 && (
           <Button size="xl" variant="secondary" onClick={() => start(0)}>
