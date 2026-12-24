@@ -8,7 +8,7 @@ import { TimerDock } from './Timers';
 import { cn } from './ui';
 
 const NAV = [
-  { to: '/', label: 'Cakes', icon: CakeSlice, end: true },
+  { to: '/', label: 'Home', icon: CakeSlice, end: true },
   { to: '/favorites', label: 'Favorites', icon: Heart },
   { to: '/shopping', label: 'Shopping', icon: ShoppingBasket },
   { to: '/tools', label: 'Tools', icon: Calculator },

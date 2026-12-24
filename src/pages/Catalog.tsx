@@ -1,37 +1,50 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { useMemo, useState, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import Fuse from 'fuse.js';
-import { Crown, Globe, Search, SearchX, Sparkles } from 'lucide-react';
+import { Globe, Search, SearchX } from 'lucide-react';
 import { RECIPES } from '../data/recipes';
-import { CATEGORIES, CATEGORY_OF, type Category } from '../data/meta';
-import type { Difficulty, Recipe } from '../types';
-import { RecipeCard, RecipeHero } from '../components/RecipeCard';
-import { DifficultyBadge } from '../components/badges';
-import { Chip, EmptyState, Segmented, buttonClass } from '../components/ui';
+import { CAKE_KINDS, CLASSES, cakeKindOf, classOf, type BakeClass, type CakeKind } from '../data/meta';
+import type { Difficulty } from '../types';
+import { RecipeCard } from '../components/RecipeCard';
+import { PhotoImg } from '../components/Photo';
+import { Chip, EmptyState, Segmented, buttonClass, cn } from '../components/ui';
 import { InstallBanner } from '../pwa/InstallBanner';
-import { formatMinutes } from '../lib/time';
 import { useT } from '../i18n';
-
-const byCategory = (c: Category) => RECIPES.filter((r) => CATEGORY_OF[r.type] === c);
 
 export default function Catalog() {
   const t = useT();
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<Category | 'all'>('all');
   const [difficulty, setDifficulty] = useState<Difficulty | 'all'>('all');
+
+  // The open class lives in the address, so Back from a recipe returns to the same shelf.
+  const [params, setParams] = useSearchParams();
+  const current = CLASSES.find((c) => c.id === params.get('class')) ?? CLASSES[0];
+  const kind = current.id === 'cakes' ? CAKE_KINDS.find((k) => k.id === params.get('kind'))?.id : undefined;
+  const open = (cls: BakeClass, k?: CakeKind) =>
+    setParams({ class: cls, ...(k && { kind: k }) }, { replace: true, preventScrollReset: true });
 
   const fuse = useMemo(
     () => new Fuse(RECIPES, { keys: ['name', 'description', 'flavors', 'type'], threshold: 0.35, ignoreLocation: true }),
     [],
   );
 
-  const filtering = query.trim() !== '' || category !== 'all' || difficulty !== 'all';
-  const results = useMemo(() => {
-    let list = query.trim() ? fuse.search(query.trim()).map((r) => r.item) : RECIPES;
-    if (category !== 'all') list = list.filter((r) => CATEGORY_OF[r.type] === category);
-    if (difficulty !== 'all') list = list.filter((r) => r.difficulty === difficulty);
-    return list;
-  }, [fuse, query, category, difficulty]);
+  const searching = query.trim() !== '';
+  const matches = useMemo(() => {
+    const list = query.trim() ? fuse.search(query.trim()).map((r) => r.item) : RECIPES;
+    return difficulty === 'all' ? list : list.filter((r) => r.difficulty === difficulty);
+  }, [fuse, query, difficulty]);
+
+  // Searching looks everywhere but keeps the classes apart; otherwise only the open class is shown.
+  const shelves = searching
+    ? CLASSES.map((c) => ({ id: c.id as string, label: c.label, blurb: '', recipes: matches.filter((r) => classOf(r) === c.id) }))
+    : current.id === 'cakes'
+      ? CAKE_KINDS.filter((k) => !kind || k.id === kind).map((k) => ({
+          ...k,
+          id: k.id as string,
+          recipes: matches.filter((r) => cakeKindOf(r) === k.id),
+        }))
+      : [{ ...current, id: current.id as string, recipes: matches.filter((r) => classOf(r) === current.id) }];
+  const filled = shelves.filter((s) => s.recipes.length > 0);
 
   return (
     <div className="space-y-6">
@@ -39,9 +52,23 @@ export default function Catalog() {
 
       <div>
         <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t('What are we baking today?')}</h1>
-        <p className="mt-1 text-muted">
-          {t('Celebration cakes, everyday cakes, muffins, breads and cookies. Every step, timer and measurement is guided.')}
-        </p>
+        <p className="mt-1 text-muted">{t('Choose cakes, biscuits or breads. Every step, timer and measurement is guided.')}</p>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 sm:gap-4" role="group" aria-label="Class">
+        {CLASSES.map((c) => (
+          <ClassTile
+            key={c.id}
+            label={t(c.label)}
+            count={t('{n} recipes', { n: RECIPES.filter((r) => classOf(r) === c.id).length })}
+            photo={c.photo}
+            active={!searching && c.id === current.id}
+            onClick={() => {
+              setQuery('');
+              open(c.id);
+            }}
+          />
+        ))}
       </div>
 
       <label className="relative block">
@@ -57,17 +84,18 @@ export default function Catalog() {
       </label>
 
       <div className="space-y-3">
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4" role="group" aria-label="Category">
-          <Chip active={category === 'all'} onClick={() => setCategory('all')}>
-            {t('Everything')}
-          </Chip>
-          {CATEGORIES.map((c) => (
-            <Chip key={c.id} active={category === c.id} onClick={() => setCategory(c.id)}>
-              {c.id === 'celebration' && <Crown className="mr-1 inline size-4 align-[-2px]" aria-hidden />}
-              {t(c.label)}
+        {!searching && current.id === 'cakes' && (
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Kind of cake">
+            <Chip active={!kind} onClick={() => open('cakes')}>
+              {t('All cakes')}
             </Chip>
-          ))}
-        </div>
+            {CAKE_KINDS.map((k) => (
+              <Chip key={k.id} active={kind === k.id} onClick={() => open('cakes', k.id)}>
+                {t(k.label)}
+              </Chip>
+            ))}
+          </div>
+        )}
         <Segmented<Difficulty | 'all'>
           label="Difficulty"
           size="sm"
@@ -80,37 +108,20 @@ export default function Catalog() {
             { value: 'hard', label: t('Challenging') },
           ]}
         />
-        {category !== 'all' && <p className="text-sm text-muted">{t(CATEGORIES.find((c) => c.id === category)?.blurb ?? '')}</p>}
       </div>
 
-      {filtering ? (
-        results.length ? (
-          <Grid recipes={results} />
-        ) : (
-          <EmptyState icon={<SearchX className="size-10" />} title={t('Nothing matches')}>
-            {t('Try another search or clear the filters.')}
-          </EmptyState>
-        )
+      {filled.length ? (
+        filled.map((s) => (
+          <Shelf key={s.id} id={s.id} title={t(s.label)} blurb={s.blurb && t(s.blurb)}>
+            {s.recipes.map((r) => (
+              <RecipeCard key={r.id} recipe={r} />
+            ))}
+          </Shelf>
+        ))
       ) : (
-        <>
-          <CelebrationFeature onSeeAll={() => setCategory('celebration')} />
-          {CATEGORIES.filter((c) => c.id !== 'celebration').map((c) => (
-            <section key={c.id} aria-labelledby={`cat-${c.id}`} className="space-y-3">
-              <div className="flex items-end justify-between gap-3">
-                <div>
-                  <h2 id={`cat-${c.id}`} className="font-display text-2xl font-extrabold">
-                    {t(c.label)}
-                  </h2>
-                  <p className="text-sm text-muted">{t(c.blurb)}</p>
-                </div>
-                <button type="button" onClick={() => setCategory(c.id)} className="shrink-0 text-sm font-bold text-accent">
-                  {t('See all')}
-                </button>
-              </div>
-              <Grid recipes={byCategory(c.id)} />
-            </section>
-          ))}
-        </>
+        <EmptyState icon={<SearchX className="size-10" />} title={t('Nothing matches')}>
+          {t('Try another search or clear the filters.')}
+        </EmptyState>
       )}
 
       <div className="rounded-3xl border border-line bg-surface-2 p-5 text-center">
@@ -124,58 +135,49 @@ export default function Catalog() {
   );
 }
 
-function Grid({ recipes }: { recipes: Recipe[] }) {
+function ClassTile({
+  label,
+  count,
+  photo,
+  active,
+  onClick,
+}: {
+  label: string;
+  count: string;
+  photo: string;
+  active: boolean;
+  onClick: () => void;
+}) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {recipes.map((r) => (
-        <RecipeCard key={r.id} recipe={r} />
-      ))}
-    </div>
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'group relative aspect-[4/5] overflow-hidden rounded-2xl text-left shadow-sm transition sm:aspect-[16/10] sm:rounded-3xl',
+        'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        active ? 'ring-4 ring-accent' : 'opacity-85 hover:opacity-100',
+      )}
+    >
+      <PhotoImg id={photo} size="sm" sizes="(min-width: 640px) 330px, 45vw" className="absolute inset-0 size-full transition duration-300 group-hover:scale-[1.03]" />
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-2.5 pt-10 text-white sm:p-4 sm:pt-14">
+        <span className="block font-display text-lg leading-tight font-extrabold sm:text-2xl">{label}</span>
+        <span className="block text-xs opacity-90 sm:text-sm">{count}</span>
+      </span>
+    </button>
   );
 }
 
-/** Large featured banner for wedding, birthday and other ceremony cakes. */
-function CelebrationFeature({ onSeeAll }: { onSeeAll: () => void }) {
-  const t = useT();
-  const cakes = byCategory('celebration');
+function Shelf({ id, title, blurb, children }: { id: string; title: string; blurb?: string; children: ReactNode }) {
   return (
-    <section
-      aria-labelledby="cat-celebration"
-      className="-mx-4 space-y-4 bg-gradient-to-br from-caramel/30 via-accent-soft to-bg px-4 py-6 sm:mx-0 sm:rounded-3xl sm:p-6"
-    >
-      <div className="flex items-end justify-between gap-3">
-        <div>
-          <p className="flex items-center gap-1.5 text-sm font-bold tracking-wide text-accent uppercase">
-            <Sparkles className="size-4" aria-hidden /> {t('Featured')}
-          </p>
-          <h2 id="cat-celebration" className="font-display text-3xl font-extrabold">
-            {t('Celebration & ceremony cakes')}
-          </h2>
-          <p className="text-muted">{t('Weddings, birthdays and holidays: showstoppers, guided step by step.')}</p>
-        </div>
-        <button type="button" onClick={onSeeAll} className="shrink-0 text-sm font-bold text-accent">
-          {t('See all')}
-        </button>
+    <section aria-labelledby={`shelf-${id}`} className="space-y-3">
+      <div>
+        <h2 id={`shelf-${id}`} className="font-display text-2xl font-extrabold">
+          {title}
+        </h2>
+        {blurb && <p className="text-sm text-muted">{blurb}</p>}
       </div>
-      <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
-        {cakes.map((r) => (
-          <li key={r.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
-            <Link
-              to={`/cake/${r.id}`}
-              className="group relative block overflow-hidden rounded-3xl shadow-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <RecipeHero recipe={r} className="h-72 transition duration-300 group-hover:scale-[1.03]" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-4 pt-16 text-white">
-                <DifficultyBadge difficulty={r.difficulty} className="bg-white/90" />
-                <h3 className="mt-1.5 font-display text-xl leading-tight font-extrabold">{r.name}</h3>
-                <p className="text-sm opacity-90">
-                  {t('Serves')} {r.servings} · {formatMinutes(r.prepMin + r.bakeMin)}
-                </p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
     </section>
   );
 }

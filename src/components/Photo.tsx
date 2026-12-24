@@ -6,11 +6,14 @@ import { X } from 'lucide-react';
 import { PHOTOS, photoUrl } from '../data/photos';
 import { cn } from './ui';
 
-/** A reference photo. Uses the large file when online, falling back to the small one (always cached offline). */
+/**
+ * A reference photo. The browser picks a file that is sharp on its screen; offline it falls back to
+ * the small one, which is always cached. Cards use size "sm", which stops at the medium file to save data.
+ */
 export function PhotoImg({
   id,
   size = 'lg',
-  sizes = '(min-width: 768px) 720px, 100vw',
+  sizes = size === 'sm' ? '(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw' : '(min-width: 768px) 720px, 100vw',
   className,
 }: {
   id: string;
@@ -22,20 +25,22 @@ export function PhotoImg({
   const [fallback, setFallback] = useState(false);
   if (!photo) return null;
   const sm = photoUrl(photo, 'sm');
+  const md = photoUrl(photo, 'md');
   const lg = photoUrl(photo, 'lg');
-  const useSmall = size === 'sm' || fallback;
   return (
     <img
-      src={useSmall ? sm : lg}
-      srcSet={useSmall ? undefined : `${sm} 480w, ${lg} 1200w`}
-      sizes={useSmall ? undefined : sizes}
+      src={fallback ? sm : size === 'sm' ? md : lg}
+      srcSet={fallback ? undefined : `${sm} 480w, ${md} 800w${size === 'lg' ? `, ${lg} 1200w` : ''}`}
+      sizes={fallback ? undefined : sizes}
       alt={photo.alt}
       width={photo.width}
       height={photo.height}
       loading="lazy"
       decoding="async"
       onError={() => setFallback(true)}
-      className={cn('bg-surface-2 object-cover', className)}
+      // The small copy is already saved on the device, so it shows at once while the sharp one loads.
+      style={{ backgroundImage: `url(${sm})` }}
+      className={cn('bg-surface-2 bg-cover bg-center object-cover', className)}
     />
   );
 }

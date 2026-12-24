@@ -5,7 +5,7 @@ import { PHOTOS } from '../data/photos';
 import { PhotoImg } from './Photo';
 import { formatMinutes } from '../lib/time';
 import type { Recipe } from '../types';
-import { DifficultyBadge, TypeBadge } from './badges';
+import { DifficultyBadge, GroupBadge } from './badges';
 import { cn } from './ui';
 
 export function RecipeHero({
@@ -71,10 +71,10 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         to={`/cake/${recipe.id}`}
         className="block rounded-3xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <RecipeHero recipe={recipe} className="h-44" />
+        <RecipeHero recipe={recipe} className="aspect-[4/3]" />
         <div className="space-y-2 p-4">
           <div className="flex flex-wrap gap-1.5">
-            <TypeBadge type={recipe.type} />
+            <GroupBadge recipe={recipe} />
             <DifficultyBadge difficulty={recipe.difficulty} />
           </div>
           <h2 className="font-display text-xl leading-tight font-bold">{recipe.name}</h2>

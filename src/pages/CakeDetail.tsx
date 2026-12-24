@@ -12,7 +12,7 @@ import { formatMinutes } from '../lib/time';
 import { FAN_OFFSET_C, formatTemp } from '../lib/units';
 import { useT } from '../i18n';
 import type { Recipe } from '../types';
-import { DifficultyBadge, TypeBadge } from '../components/badges';
+import { DifficultyBadge, GroupBadge } from '../components/badges';
 import { IngredientList } from '../components/IngredientList';
 import { FavoriteButton, RecipeHero } from '../components/RecipeCard';
 import { ScalePicker } from '../components/ScalePicker';
@@ -63,7 +63,7 @@ function Detail({ recipe }: { recipe: Recipe }) {
     <article className="space-y-5">
       {/* Hero */}
       <div className="relative -mx-4 -mt-5 sm:mx-0 sm:mt-0 sm:overflow-hidden sm:rounded-3xl">
-        <RecipeHero recipe={recipe} size="lg" className="h-64 sm:h-80" />
+        <RecipeHero recipe={recipe} size="lg" className="aspect-[4/3] sm:aspect-[16/9]" />
         <IconButton
           label={t('Back')}
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
@@ -76,7 +76,7 @@ function Detail({ recipe }: { recipe: Recipe }) {
 
       <header className="space-y-2">
         <div className="flex flex-wrap gap-1.5">
-          <TypeBadge type={recipe.type} />
+          <GroupBadge recipe={recipe} />
           <DifficultyBadge difficulty={recipe.difficulty} />
           {recipe.flavors.map((f) => (
             <span key={f} className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-muted">

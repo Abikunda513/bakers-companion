@@ -11,6 +11,7 @@ import type { Lang } from './lib/units';
 
 const RW: Record<string, string> = {
   // Navigation & shell
+  Home: 'Ahabanza',
   Cakes: 'Keke',
   Favorites: 'Ibyo nkunda',
   Shopping: 'Guhaha',
@@ -20,24 +21,29 @@ const RW: Record<string, string> = {
 
   // Catalog
   'What are we baking today?': 'Uyu munsi turateka iki?',
-  'Celebration cakes, everyday cakes, muffins, breads and cookies. Every step, timer and measurement is guided.':
-    "Keke z'ibirori, keke za buri munsi, muffins, imigati na biscuits. Intambwe zose, igihe n'ibipimo byose biraguyobora.",
+  'Choose cakes, biscuits or breads. Every step, timer and measurement is guided.':
+    "Hitamo keke, biscuits cyangwa imigati. Intambwe zose, igihe n'ibipimo byose biraguyobora.",
   'Search: wedding, chocolate, bread, cookies…': 'Shakisha: ubukwe, shokola, umugati, biscuit…',
-  Everything: 'Byose',
   'Any level': 'Urwego urwo ari rwo rwose',
   Easy: 'Byoroshye',
   Medium: 'Biringaniye',
   Challenging: 'Bikomeye',
-  Featured: 'Byatoranyijwe',
-  'Celebration & ceremony cakes': "Keke z'ibirori n'imihango",
-  'Weddings, birthdays and holidays: showstoppers, guided step by step.':
-    "Ubukwe, isabukuru n'iminsi mikuru: keke nziza, ziyoborwa intambwe ku yindi.",
-  'See all': 'Reba byose',
-  'Celebration & ceremony': "Ibirori n'imihango",
-  'Everyday cakes': 'Keke za buri munsi',
-  'Muffins & cupcakes': 'Muffins na cupcakes',
+  Biscuits: 'Biscuits',
   Breads: 'Imigati',
-  'Cookies & biscuits': 'Biscuits na cookies',
+  'All cakes': 'Keke zose',
+  '{n} recipes': 'Ubwoko {n}',
+  'Anniversary & celebration': "Isabukuru n'ibirori",
+  'Cupcakes & muffins': 'Cupcakes na muffins',
+  'Chocolate cakes': 'Keke za shokola',
+  'Vanilla & butter cakes': 'Keke za vanila na beurre',
+  'Fruit, lemon & carrot cakes': "Keke z'imbuto, indimu na karoti",
+  Cheesecakes: 'Cheesecakes',
+  'Anniversary cakes, cupcakes, chocolate, vanilla and more.': "Keke z'isabukuru, cupcakes, shokola, vanila n'izindi.",
+  'For anniversaries, weddings, birthdays and ceremonies.': "Z'isabukuru, ubukwe, amavuko n'imihango.",
+  'Dark, rich cakes made with cocoa.': 'Keke zikungahaye zikozwe muri cacao.',
+  'Soft, golden classics.': "Keke zoroshye, z'ibara rya zahabu.",
+  'Fresh and moist, made with real fruit.': "Zoroshye, zikozwe mu mbuto z'umwimerere.",
+  'Rich and creamy.': 'Zuzuye cream, ziryoshye.',
   'Nothing matches': 'Nta kibonetse',
   'Try another search or clear the filters.': 'Gerageza irindi jambo cyangwa ukureho amahitamo.',
   Serves: 'Abantu',

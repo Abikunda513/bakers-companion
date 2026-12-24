@@ -145,6 +145,6 @@ const CAKE_PHOTOS: Record<string, Photo> = {
 /** Every reference photo: the original cakes plus the celebration cakes, muffins, breads and cookies. */
 export const PHOTOS: Record<string, Photo> = { ...CAKE_PHOTOS, ...BAKE_PHOTOS, ...UNSPLASH_PHOTOS, ...CUPCAKE_BREAD_PHOTOS };
 
-export function photoUrl(photo: Photo, size: 'sm' | 'lg'): string {
-  return `/images/${photo.file}${size === 'sm' ? '-sm' : ''}.webp`;
+export function photoUrl(photo: Photo, size: 'sm' | 'md' | 'lg'): string {
+  return `/images/${photo.file}${size === 'lg' ? '' : `-${size}`}.webp`;
 }

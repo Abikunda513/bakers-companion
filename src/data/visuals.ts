@@ -259,7 +259,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
 
   'banana-snack-cake': {
     photo: 'banana-snack-cake',
-    look: 'An even, golden-brown top with a sugary crackle, and a soft, moist crumb flecked with banana.',
+    look: 'An even, golden-brown top with a sugary crackle, and a soft, moist crumb flecked with banana. The frosting in the photo is optional.',
     steps: {
       'Get ready': { photo: 'tech-melted-butter', look: 'Pan lined, butter melted and slightly cooled.' },
       'Mash the bananas': { photo: 'tech-mashed-banana', look: 'Mostly smooth with a few small lumps.' },
@@ -290,15 +290,15 @@ export const VISUALS: Record<string, RecipeVisuals> = {
   },
   'rich-fruit-cake': {
     photo: 'rich-fruit-cake',
-    look: 'A level top, and when cut, a dark, moist crumb packed with evenly spread fruit. Once iced, smooth white sides.',
+    look: 'A level top, and when cut, a dark, moist crumb packed with evenly spread fruit. Once iced, smooth white sides. The photo shows a lighter fruit cake baked in a loaf pan; yours will be round and darker.',
     steps: {
       'Line the pan': { photo: 'tech-lined-pan' },
-      'Feed and store': { photo: 'rich-fruit-cake', look: 'Iced: smooth white marzipan and icing over a dark, fruit-studded cake.' },
+      'Feed and store': { look: 'Iced: smooth white marzipan and icing over a dark, fruit-studded cake.' },
     },
   },
   'birthday-cake': {
     photo: 'birthday-cake',
-    look: 'Fluffy buttercream covered in bright sprinkles; leave it white or tint it like the photo. Inside: soft vanilla layers speckled with colour.',
+    look: 'Fluffy buttercream covered in bright sprinkles; leave it white or tint it like the photo. Inside: soft vanilla layers speckled with colour. The pink drip and ice-cream cone in the photo are optional.',
     steps: {
       'Get ready': { photo: 'tech-lined-pan' },
       'Cream butter and sugar': { photo: 'tech-creamed-butter-sugar' },
@@ -310,7 +310,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
   },
   'black-forest': {
     photo: 'black-forest',
-    look: 'Tall layers of dark chocolate sponge, white cream and cherries; chocolate curls on the sides and cherry-topped rosettes.',
+    look: 'Tall layers of dark chocolate sponge, white cream and cherries; chocolate curls on the sides and cherry-topped rosettes. The photo shows another way to finish it, wrapped in chocolate shards.',
     steps: {
       'Whip the cream': { photo: 'tech-whipped-cream' },
       'Cover and decorate': { photo: 'black-forest' },
@@ -346,7 +346,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
   },
   'dinner-rolls': {
     photo: 'dinner-rolls',
-    look: 'Even, glossy, golden rolls; soft and feathery when pulled apart.',
+    look: 'Even, glossy, golden rolls; soft and feathery when pulled apart. The slashes and sugar on top in the photo are optional.',
     steps: {
       Knead: { photo: 'tech-kneading' },
       'First rise': { photo: 'tech-risen-dough' },
@@ -377,7 +377,7 @@ export const VISUALS: Record<string, RecipeVisuals> = {
   },
   shortbread: {
     photo: 'shortbread',
-    look: 'Pale, sandy-gold fingers with neat fork pricks and a sugary sparkle; crumbly and melting.',
+    look: 'Pale, sandy-gold fingers with neat fork pricks and a sugary sparkle; crumbly and melting. The photo shows round ones dusted with powdered sugar; yours will be fingers.',
     steps: { 'Sugar and cut': { photo: 'tech-cutting-shortbread' } },
   },
   'oatmeal-raisin-cookies': {

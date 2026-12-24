@@ -1,6 +1,6 @@
-import { DIFFICULTY_LABEL, TYPE_LABEL } from '../data/meta';
+import { DIFFICULTY_LABEL, groupLabel } from '../data/meta';
 import { useT } from '../i18n';
-import type { CakeType, Difficulty } from '../types';
+import type { Difficulty, Recipe } from '../types';
 import { Badge, cn } from './ui';
 
 const DIFF_CLASS: Record<Difficulty, string> = {
@@ -14,7 +14,8 @@ export function DifficultyBadge({ difficulty, className }: { difficulty: Difficu
   return <Badge className={cn(DIFF_CLASS[difficulty], className)}>{t(DIFFICULTY_LABEL[difficulty])}</Badge>;
 }
 
-export function TypeBadge({ type, className }: { type: CakeType; className?: string }) {
+/** The kind of cake, or the class for biscuits and breads. */
+export function GroupBadge({ recipe, className }: { recipe: Pick<Recipe, 'id' | 'type'>; className?: string }) {
   const t = useT();
-  return <Badge className={cn('bg-accent-soft text-accent', className)}>{t(TYPE_LABEL[type])}</Badge>;
+  return <Badge className={cn('bg-accent-soft text-accent', className)}>{t(groupLabel(recipe))}</Badge>;
 }
