@@ -44,6 +44,9 @@ export default defineConfig({
         // Small (480px) photos are precached so every recipe has pictures
         // offline; the large versions are cached on first view (see below).
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,txt}', 'images/*-sm.webp'],
+        // Lets a new version replace old copies that waited for a tap on "Update".
+        importScripts: ['sw-takeover.js'],
+        globIgnores: ['**/node_modules/**/*', 'sw-takeover.js'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         runtimeCaching: [

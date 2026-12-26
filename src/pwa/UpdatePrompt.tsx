@@ -31,7 +31,11 @@ export function UpdatePrompt() {
     window.addEventListener('online', check);
     const id = window.setInterval(check, 60 * 60 * 1000);
     // Older versions kept replaced photos here for a year.
-    if ('caches' in window) void caches.delete('photos-lg');
+    if ('caches' in window) {
+      void caches.delete('photos-lg');
+      // Tells public/sw-takeover.js that this version installs updates by itself.
+      void caches.open('app-updates-itself');
+    }
     return () => {
       document.removeEventListener('visibilitychange', check);
       window.removeEventListener('online', check);
