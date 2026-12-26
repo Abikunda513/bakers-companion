@@ -351,7 +351,7 @@ function Baking({ recipe }: { recipe: Recipe }) {
       </main>
 
       {/* Bottom: timers + navigation */}
-      <footer className="sticky bottom-0 z-20 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <footer className="bottom-bar sticky bottom-0 z-20 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
         <TimerDock className="mx-auto max-w-3xl px-3 pt-2" />
         <div className="mx-auto flex max-w-3xl gap-3 p-3">
           <Button size="xl" variant="secondary" onClick={() => go(-1)} disabled={step === 0} className="w-1/3">

@@ -51,7 +51,7 @@ export function Layout() {
 
       <div className="fixed inset-x-0 bottom-0 z-30">
         <TimerDock className="mx-auto max-w-5xl px-3 pb-2" />
-        <nav aria-label="Main" className="border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <nav aria-label="Main" className="bottom-bar border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
           <ul className="mx-auto grid max-w-lg grid-cols-5">
             {NAV.map(({ to, label, icon: Icon, end }) => (
               <li key={to}>

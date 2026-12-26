@@ -94,3 +94,11 @@ label,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Netlify's free plan shows a "Powered by Netlify" badge in the bottom-right corner.
+   Lift the bottom buttons above it so the badge never covers them. */
+@media (max-width: 1180px) {
+  body:has(#nl-badge-frame) .bottom-bar {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+}
